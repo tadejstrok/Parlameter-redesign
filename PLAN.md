@@ -16,7 +16,7 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | | `/seja/:id/glasovanje/:vid` ✅ (`glasovanje.html?id=`) | vote/single |
 | | `/seja/:id/dnevni-red` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026), zato ga ni s čim primerjati | session/agenda-items |
 | | `/seja/:id/zakonodaja` ✅ (`seja.html?id=&zavihek=zakonodaja`; privzeti zavihek, če seja ima zakonodajo) | session/legislation |
-| | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`); citiranja izbranega besedila še ni | session/speeches, session/tfidf |
+| | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`), s citiranjem izbranega besedila (POST `speech/quote`, odpre kartico citata) | session/speeches, session/tfidf |
 | | `/seja/:id/zapisnik` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026) | session/minutes |
 | **Poslanci** | `/poslanci` ✅ (`poslanci.html`) | misc/members |
 | | `/poslanec/:slug/pregled` ✅ (`poslanec.html?id=<slug>`) | person/basic-information, recent-activity, monthly-vote-attendance, questions, number-of-questions, vote-attendance, memberships |

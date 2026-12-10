@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* stran 404 se lahko prikaže na poljubni poti: sorodne naslove usmerimo v koren strani (na github.io je to mapa repozitorija) */
-document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">');
+/* stran 404 se lahko prikaže na poljubni poti: sorodne naslove usmerimo v koren strani (na github.io je to mapa repozitorija).
+   Slogi in skripte so zapisani tukaj, da jih brskalnik ne začne nalagati z napačne poti, še preden pozna <base>. */
+document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">' +
+  '<link rel="stylesheet" href="assets/parlameter.css?v=20261214a">' +
+  '<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261214a">' +
+  '<link rel="stylesheet" href="assets/kartice.css?v=20261214a">');
 </script>
 <title>Ni take strani – Parlameter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&family=Roboto+Slab:wght@300;500;700&display=swap">
-<link rel="stylesheet" href="assets/parlameter.css?v=20261213b">
-<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261213b">
-<link rel="stylesheet" href="assets/kartice.css?v=20261213b">
 </head>
 <body>
 <div class="topbar" aria-hidden="true"></div>
@@ -39,8 +40,7 @@ document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' 
   </main>
   <footer class="site"></footer>
 </div>
-<script src="assets/parlameter.js?v=20261213b"></script>
-<script src="assets/kartice.js?v=20261213b"></script>
+<script>document.write('<script src="assets/parlameter.js?v=20261214a"><\/script><script src="assets/kartice.js?v=20261214a"><\/script>');</script>
 <script>PM.mandate().then(mandate => PM.globalSearch('search', {mandate}));</script>
 </body>
 </html>

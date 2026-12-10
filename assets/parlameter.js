@@ -59,7 +59,7 @@ function stamp(el) {
 /* sklic: sestava DZ in opis mandata (enkrat na stran) */
 let seatsP;
 const seats = () => seatsP || (seatsP = get(`/misc/seats/?id=${HOUSE}`).then(d => {
-  const p = $('period'); if (p && d.mandate?.description) p.textContent = d.mandate.description;
+  const p = $('period'); if (p && d.mandate?.description) p.title = d.mandate.description;
   return d;
 }));
 const mandate = () => seats().then(d => d.mandate?.id || 4, () => 4);
@@ -165,14 +165,17 @@ function voteBlock(v, label = 'Končno glasovanje') {
 const SEARCH_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 22 22" stroke-linecap="round"/></svg>';
 const NAV = [['seje', 'Seje', url.sessions()], ['poslanci', 'Poslanci', url.members()], ['skupine', 'Poslanske skupine', url.groups()],
   ['zakonodaja', 'Zakonodaja', url.legislation()], ['orodja', 'Orodja', url.tools()]];
+/* sklici kot v izbirniku na parlameter.si: starejši sklici so ločene strani */
+const MANDATES = [['', '2026–2030'], ['https://ix.parlameter.si', '2022–2026'], ['https://viii.parlameter.si', '2018–2022'], ['https://vii.parlameter.si', '2014–2018']];
 function chrome() {
   const h = document.querySelector('header.site');
   if (h) {
     const active = h.dataset.active;
     h.innerHTML = `<div class="brand"><a href="${url.home()}" aria-label="Parlameter – domov"><img src="logo-parlameter.svg" alt="Parlameter"></a>
-      <span class="period" id="period">10. sklic DZ</span></div>
+      <div class="period"><select class="mandate-select" id="period" aria-label="Sklic" title="10. sklic DZ">${MANDATES.map(([u, t]) => `<option value="${u}"${u ? '' : ' selected'}>${t}</option>`).join('')}</select></div></div>
       <nav class="main" aria-label="Glavni meni">${NAV.map(([k, t, u]) => `<a href="${u}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <a class="iconbtn" href="${url.search()}" aria-label="Iskanje">${SEARCH_ICO}</a>`;
+    h.querySelector('.mandate-select').addEventListener('change', e => { if (e.target.value) location.href = e.target.value; });
     h.insertAdjacentHTML('beforebegin', '<a class="skip" href="#main">Preskoči na vsebino</a>');
   }
   const f = document.querySelector('footer.site');

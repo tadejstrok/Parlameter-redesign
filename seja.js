@@ -194,9 +194,78 @@ function speechHtml(sp, perPage) {
   const page = Math.floor(((sp.the_order || 1) - 1) / perPage) + 1;
   // .speech-text ima white-space: pre-line, zato med odstavki ne sme biti prelomov vrstic
   return `<div id="${esc(sp.id)}" class="speech-holder"><div class="person-session"><div class="person">${person}</div></div>` +
-    `<div class="everything"><div class="speech-text">${String(sp.content || '').split('\n').map(par => `<p>${esc(par)}</p>`).join('')}</div>${votes}</div>` +
+    `<div class="everything"><div class="speech-text">${String(sp.content || '').split('\n').map(par => `<p>${esc(par)}</p>`).join('')}<div class="quote-button"></div></div>${votes}</div>` +
     `<div class="links"><a href="${url.sessionTab(id, 'transkript')}${page > 1 ? `&page=${page}` : ''}#${esc(sp.id)}" class="link" title="Povezava do govora v transkriptu" aria-label="Povezava do govora v transkriptu"></a>` +
     `<a href="https://kartica.parlameter.si/speech/single/?id=${encodeURIComponent(sp.id)}&locale=sl&template=share" class="share" title="Povezava do kartice govora" aria-label="Povezava do kartice govora"></a></div></div>`;
+}
+/* citiranje izbranega besedila (parlacards: _directives/quotable.js): izbor v govoru pokaže gumb z narekovajem,
+   klik nanj shrani citat prek API-ja in odpre kartico citata */
+function textFromRange(container, range) {
+  let before = '', text = '', node = container.childNodes[0];
+  while (node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (node === range.startContainer) {
+        text += node.textContent.slice(0, range.startOffset); before = text; text = '';
+        if (node === range.endContainer) { text += node.textContent.slice(range.startOffset, range.endOffset); break; }
+        text += node.textContent.slice(range.startOffset);
+      } else if (node === range.endContainer) { text += node.textContent.slice(0, range.endOffset); break; }
+      else text += node.textContent;
+    } else {
+      if (node === range.startContainer) { before = text; text = ''; }
+      if (node === range.endContainer) break;
+      if (node.nodeType === Node.ELEMENT_NODE && node.nodeName === 'P' && text.length) text += '\n';
+      node = node.childNodes[0];
+      continue;
+    }
+    let next = node.nextSibling;
+    if (!next && node.parentNode !== range.commonAncestorContainer) next = node.parentNode.nextSibling;
+    node = next;
+  }
+  return [text, before.length];
+}
+function selectionIn(container) {
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.rangeCount === 1 && container.contains(sel.anchorNode) && container.contains(sel.focusNode)) {
+    const range = sel.getRangeAt(0);
+    return [range, ...textFromRange(container, range)];
+  }
+  return [null, '', 0];
+}
+function quotable(out) {
+  const parts = t => { const el = t.closest?.('.speech-holder'); return el && out.contains(el) ? [el, el.querySelector('.speech-text'), el.querySelector('.everything .quote-button')] : []; };
+  out.addEventListener('mouseup', e => {
+    const [el, textEl, button] = parts(e.target);
+    if (!el || !textEl || !button) return;
+    e.preventDefault();
+    const [range] = selectionIn(textEl);
+    if (range) {
+      const textRect = textEl.getBoundingClientRect(), selRect = range.getBoundingClientRect();
+      button.style.top = `${selRect.top - textRect.top + selRect.height / 2}px`;
+      button.style.display = 'block';
+    } else button.style.display = 'none';
+  });
+  out.addEventListener('mousedown', e => { if (e.target.closest('.quote-button')) e.preventDefault(); });   // klik na gumb ne sme preklicati izbora
+  out.addEventListener('click', e => {
+    const button = e.target.closest('.quote-button');
+    if (!button) return;
+    const [el, textEl] = parts(button);
+    const [range, quote, start] = el ? selectionIn(textEl) : [null];
+    if (!range || !quote) return;
+    fetch(`${PM.API}/speech/quote/`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({speech: Number(el.id), start_index: start, end_index: start + quote.length, quote_content: quote})})
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+      .then(d => { window.open(`https://kartica.parlameter.si/speech/quote/?id=${d.id}&locale=sl&template=share`); }, () => {});
+  });
+  /* klik zunaj govora skrije njegov gumb */
+  let downTarget = null;
+  document.addEventListener('mousedown', e => { downTarget = e.target; });
+  document.addEventListener('click', e => {
+    out.querySelectorAll('.quote-button').forEach(b => {
+      if (b.style.display !== 'block') return;
+      const el = b.closest('.speech-holder');
+      if (downTarget && !el.contains(downTarget) && !el.contains(e.target)) b.style.display = 'none';
+    });
+  });
 }
 function renderSpeeches(front, box) {
   const st = {page: Math.max(1, Number(params.get('page')) || 1), count: 0, perPage: 10, req: 0};
@@ -219,6 +288,7 @@ function renderSpeeches(front, box) {
       if (!toTarget() && scroll) box.scrollIntoView();
     }, () => { if (req === st.req) PM.failIn(out, () => load()); });
   }
+  quotable(out);
   out.addEventListener('click', e => {
     const a = e.target.closest('.pagination a');
     if (!a) return;
