@@ -84,81 +84,102 @@ const mandate = () => seats().then(d => d.mandate?.id || MANDATE.id, () => MANDA
 /* ---------- postopek in faze ---------- */
 const PROC = {redni: 'Redni postopek', 'skrajšani': 'Skrajšani postopek', nujni: 'Nujni postopek', enofazni: 'Enofazni postopek', ratifikacija: 'Ratifikacija'};
 const STATUS = {in_procedure: ['V obravnavi', '#0a6f9c'], enacted: ['Sprejet', '#1e6a85'], rejected: ['Zavrnjen', '#b52a12']};
-function phaseLabel(name) {
+/* Faza postopka -> stalno mesto v sledi (postopek | 1 | mdt | dz | 3 | konec); neznane faze vrnejo null. */
+function phaseKey(name) {
   const n = (name || '').toLowerCase();
-  if (n.startsWith('prva obravnava')) return '1. obr.';
-  if (n.startsWith('obravnava postopka')) return 'Postopek';
-  if (n.startsWith('druga obravnava')) return n.includes('mdt') ? '2. obr. MDT' : '2. obr. DZ';
-  if (n.startsWith('tretja obravnava')) return '3. obr.';
-  if (n.startsWith('obravnava')) return n.includes('mdt') ? 'Obr. MDT' : n.includes('dz') ? 'Obr. DZ' : 'Obravnava';
-  if (n.startsWith('sprejet')) return 'Sprejet';
-  if (n.startsWith('konec')) return 'Konec';
-  return name.length > 10 ? name.slice(0, 9) + '…' : name;
+  if (n.startsWith('obravnava postopka')) return 'postopek';
+  if (n.startsWith('prva obravnava')) return '1';
+  if (n.startsWith('tretja obravnava')) return '3';
+  if (n.startsWith('sprejet') || n.startsWith('konec')) return 'konec';
+  if (n.includes('obravnava') && /\bmdt\b/.test(n)) return 'mdt';
+  if (n.includes('obravnava') && /\bdz\b/.test(n)) return 'dz';
+  return null;
 }
-/* daljše ime faze za veliko različico indikatorja */
-function phaseLong(name) {
-  const n = (name || '').toLowerCase();
-  if (n.startsWith('prva obravnava')) return 'Prva obravnava';
-  if (n.startsWith('obravnava postopka')) return 'Odločitev o postopku';
-  if (n.startsWith('druga obravnava')) return n.includes('mdt') ? 'Druga obravnava na odboru' : 'Druga obravnava v DZ';
-  if (n.startsWith('tretja obravnava')) return 'Tretja obravnava';
-  if (n.startsWith('obravnava')) return n.includes('mdt') ? 'Obravnava na odboru' : n.includes('dz') ? 'Obravnava v DZ' : 'Obravnava';
-  if (n.startsWith('sprejet')) return 'Sprejet';
-  if (n.startsWith('konec')) return 'Konec postopka';
-  return name.replace(/ - (redni|skrajšani|nujni) postopek$/i, '');
-}
-/* kadar API ne vrne prihodnjih faz, jih dopolnimo po vzorcu postopka */
+/* mesto: [kratko ime, dolgo ime, tožilnik za »Čaka na …«] */
+const PHASE = {
+  postopek: ['Postopek', 'Odločitev o postopku', 'odločitev o postopku'],
+  1: ['1. obr.', 'Prva obravnava', 'prvo obravnavo'],
+  mdt: ['Odbor', 'Obravnava na odboru', 'odbor'],
+  dz: ['Seja DZ', 'Obravnava v DZ', 'sejo DZ'],
+  3: ['3. obr.', 'Tretja obravnava', 'tretjo obravnavo'],
+  konec: ['Odločitev', 'Odločitev', 'odločitev']
+};
+const PHASE_ORDER = ['postopek', '1', 'mdt', 'dz', '3', 'konec'];
+/* stalna mesta po vrsti postopka; faza, ki je zakon ni imel, se pokaže kot preskočena */
 const TEMPLATE = {
-  redni: ['prva obravnava', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  'skrajšani': ['obravnava postopka', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  nujni: ['obravnava postopka', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  enofazni: ['obravnava - MDT', 'obravnava - DZ', 'sprejet predlog']
+  redni: ['1', 'mdt', 'dz', '3', 'konec'],
+  'skrajšani': ['postopek', 'mdt', 'dz', '3', 'konec'],
+  nujni: ['postopek', 'mdt', 'dz', '3', 'konec'],
+  enofazni: ['mdt', 'dz', 'konec'],
+  ratifikacija: ['mdt', 'dz', 'konec']
 };
 const ICON = {
   done: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0a8fc7"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  current: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#0a8fc7" stroke-width="3"/><circle cx="9" cy="9" r="3" fill="#0a8fc7"/></svg>',
   future: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#bdbdbd" stroke-width="2"/></svg>',
+  skipped: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="3.2 3.08"/></svg>',
   rejected: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9381e"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
-const WORD = {done: 'opravljena', current: 'naslednja faza', future: 'še ni na vrsti', rejected: 'postopek se je ustavil'};
+ICON.next = ICON.future; // faza, na katero se čaka, ni pobarvana: pobarvana je le črta do nje
+const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrsti', skipped: 'preskočena', rejected: 'postopek se je ustavil'};
 
-/** Indikator faz. status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
-    opts.big: velika različica s polnimi imeni faz in datumi; opts.head: pokaži vrstico s statusom in postopkom. */
-/* opravljene faze v logičnem vrstnem redu postopka (API jih včasih vrne premešane, »sprejet« je lahko brez datuma);
-   faze, ki jih ne poznamo, razvrstimo po datumu */
-const PHASE_RANK = ['Postopek', '1. obr.', 'Obr. MDT', '2. obr. MDT', 'Obr. DZ', '2. obr. DZ', '3. obr.', 'Sprejet', 'Konec'];
-const sortConsiderations = list => [...list].sort((a, b) => {
-  const ra = PHASE_RANK.indexOf(phaseLabel(a.name)), rb = PHASE_RANK.indexOf(phaseLabel(b.name));
-  if (ra >= 0 && rb >= 0 && ra !== rb) return ra - rb;
-  return (a.timestamp || '9999').slice(0, 10).localeCompare((b.timestamp || '9999').slice(0, 10));
-});
-
+/** Indikator faz (zakonodajna sled). status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
+    opts.big: velika različica s polnimi imeni faz in datumi; opts.head: pokaži vrstico z naslednjim korakom in postopkom. */
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function stepper(status, proc, opts = {}) {
   const {big = false, head = true} = opts;
-  let items = [...sortConsiderations(proc.considerations), ...proc.future_considerations].map(c => ({name: c.name, ts: c.timestamp}));
-  const done = proc.considerations.length;
+  const cons = proc.considerations || [], fut = proc.future_considerations || [];
+  const ts = c => (c.timestamp || '').slice(0, 10);
+  const byKey = new Map(), extra = [];
+  cons.forEach(c => {
+    const k = phaseKey(c.name);
+    if (!k) extra.push(c); else if (!byKey.has(k) || ts(c) >= ts(byKey.get(k))) byKey.set(k, c);
+  });
   const tpl = TEMPLATE[proc.procedure_type];
-  if (status === 'in_procedure' && !proc.future_considerations.length && tpl) {
-    const have = new Set(items.map(c => phaseLabel(c.name)));
-    items = items.concat(tpl.filter(t => !have.has(phaseLabel(t))).map(name => ({name})));
-  }
-  if (!items.length) items = [{name: 'Obravnava'}];
-  const n = items.length;
-  const stop = status === 'rejected' ? Math.max(0, done - 1) : -1;
-  const kind = i => status === 'enacted' ? 'done' : status === 'rejected' ? (i < stop ? 'done' : i === stop ? 'rejected' : 'future')
-    : i < done ? 'done' : i === done ? 'current' : 'future';
+  const keys = PHASE_ORDER.filter(k => byKey.has(k) || (tpl ? tpl.includes(k) : fut.some(f => phaseKey(f.name) === k)));
+  let items = keys.map(key => ({key, c: byKey.get(key)}));
+  /* opravljene faze, ki jih ne poznamo, gredo na svoje mesto po datumu */
+  extra.sort((a, b) => (ts(a) || '9999').localeCompare(ts(b) || '9999')).forEach(c => {
+    let at = 0;
+    items.forEach((it, i) => { if (it.c && (ts(it.c) || '9999') <= (ts(c) || '9999')) at = i + 1; });
+    items.splice(at, 0, {key: null, c});
+  });
+  if (!tpl) fut.filter(f => !phaseKey(f.name)).forEach(f => items.push({key: null, name: f.name}));
+  if (!items.length) items.push({key: null, name: 'obravnava'});
+  const final = items.find(it => it.key === 'konec');
+  if (status === 'enacted' && final && !final.c) final.c = {name: 'sprejet predlog'};
+  const lastDone = () => items.reduce((l, it, i) => it.c ? i : l, -1);
+  let last = lastDone();
+  /* manjka več kot ena faza: postopek ni tekel po vzorcu, zato pokažemo le to, kar se je zgodilo */
+  if (items.filter((it, i) => !it.c && i < last).length > 1) { items = items.filter((it, i) => it.c || i > last); last = lastDone(); }
+  const ended = final && final.c;
+  const kind = i => items[i].c ? (status === 'rejected' && i === last ? 'rejected' : 'done')
+    : i < last ? 'skipped' : status === 'in_procedure' && i === last + 1 ? 'next' : 'future';
   const line = k => k === 'future' ? '#dadada' : k === 'rejected' ? '#d9381e' : '#0a8fc7';
-  const lis = items.map((c, i) => {
-    const k = kind(i);
-    const label = big ? phaseLong(c.name) : phaseLabel(c.name);
-    const when = big && c.ts && k !== 'future' ? `<span class="when">${fmtDate(c.ts)}</span>` : '';
-    return `<li title="${esc(c.name)}" aria-label="${esc(c.name)}${c.ts && k !== 'future' ? ', ' + fmtDate(c.ts) : ''} – ${WORD[k]}"><div class="dot">` +
+  const full = it => it.c ? it.c.name : it.key ? PHASE[it.key][1] : it.name;
+  const label = (it, k) => {
+    if (it.key === 'konec') return k === 'done' ? (/^konec/i.test(it.c.name) ? (big ? 'Konec postopka' : 'Konec') : 'Sprejet') : k === 'rejected' ? 'Zavrnjen' : 'Odločitev';
+    if (it.key) return PHASE[it.key][big ? 1 : 0];
+    const n = full(it).replace(/ - (redni|skrajšani|nujni) postopek$/i, '');
+    return !big && /referendum/i.test(n) ? 'Referendum' : cap(n);
+  };
+  const n = items.length;
+  const lis = items.map((it, i) => {
+    const k = kind(i), d = it.c && it.c.timestamp ? fmtDate(it.c.timestamp) : '';
+    const sub = k === 'skipped' ? 'preskočeno' : big && d ? d : '';
+    return `<li title="${esc(full(it))}" aria-label="${esc(full(it))}${d ? ', ' + d : ''} – ${WORD[k]}"><div class="dot">` +
       (i ? `<span class="ln ln-a" style="background:${line(k)}"></span>` : '') +
       (i < n - 1 ? `<span class="ln ln-b" style="background:${line(kind(i + 1))}"></span>` : '') +
-      `${ICON[k]}</div><small style="color:${k === 'future' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'current' || k === 'rejected' ? 700 : 400}">${esc(label)}${when}</small></li>`;
+      `${ICON[k]}</div><small style="color:${k === 'future' || k === 'skipped' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
+      `${sub ? `<span class="when">${sub}</span>` : ''}</small></li>`;
   }).join('');
-  const [lbl, col] = STATUS[status] || STATUS.in_procedure;
-  return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b><span>${esc(PROC[proc.procedure_type] || '')}</span></div>` : '') +
+  let [lbl, col] = STATUS[status] || STATUS.in_procedure;
+  if (status === 'in_procedure') {
+    const nx = items[last + 1];
+    /* sled ima že zadnjo fazo, status pa še ne: verjamemo sledi */
+    if (ended) lbl = /^konec/i.test(final.c.name) ? 'Postopek končan' : 'Sprejet v DZ';
+    else if (nx && nx.key) lbl = 'Čaka na ' + PHASE[nx.key][2];
+  }
+  return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b><span>${esc(PROC[proc.procedure_type] || cap(proc.procedure_type || ''))}</span></div>` : '') +
     `<ol class="stp${big ? ' big' : ''}" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
 }
 
@@ -210,5 +231,5 @@ function chrome() {
 chrome();
 
 window.PM = {API, SITE, HOUSE, MANDATE, MANDATES, withMandate, url, $, esc, get, pad, fmtDate, fmtTime, plural, nplural, norm, skelLi, fail, stamp, seats, mandate,
-  PROC, STATUS, phaseLabel, phaseLong, TEMPLATE, ICON, sortConsiderations, stepper, VOTE_COLORS, finalVote, voteBlock};
+  PROC, STATUS, phaseKey, PHASE, TEMPLATE, ICON, stepper, VOTE_COLORS, finalVote, voteBlock};
 })();

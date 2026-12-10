@@ -7,9 +7,9 @@
 /* stran 404 se lahko prikaže na poljubni poti: sorodne naslove usmerimo v koren strani (na github.io je to mapa repozitorija).
    Slogi in skripte so zapisani tukaj, da jih brskalnik ne začne nalagati z napačne poti, še preden pozna <base>. */
 document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">' +
-  '<link rel="stylesheet" href="assets/parlameter.css?v=20261215b">' +
-  '<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261215b">' +
-  '<link rel="stylesheet" href="assets/kartice.css?v=20261215b">');
+  '<link rel="stylesheet" href="assets/parlameter.css?v=20261216c">' +
+  '<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261216c">' +
+  '<link rel="stylesheet" href="assets/kartice.css?v=20261216c">');
 </script>
 <title>Ni take strani – Parlameter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@ document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' 
   </main>
   <footer class="site"></footer>
 </div>
-<script>document.write('<script src="assets/parlameter.js?v=20261215b"><\/script><script src="assets/kartice.js?v=20261215b"><\/script>');</script>
+<script>document.write('<script src="assets/parlameter.js?v=20261216c"><\/script><script src="assets/kartice.js?v=20261216c"><\/script>');</script>
 <script>PM.mandate().then(mandate => PM.globalSearch('search', {mandate}));</script>
 </body>
 </html>

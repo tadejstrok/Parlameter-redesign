@@ -39,18 +39,20 @@ nav.main a{color:#333}nav.main a[aria-current]{color:#0a7db3}
 .stp-h{display:flex;gap:8px;font-size:12px;line-height:1.2;flex-wrap:wrap;margin-bottom:7px}
 .stp-h span{color:#5f5f5f}
 .stp{display:flex;list-style:none;margin:0;padding:0}
-.stp li{width:66px;flex:none;padding:0;border:0;display:flex;flex-direction:column;align-items:center;gap:5px}
-.stp .dot{position:relative;width:100%;height:18px;display:flex;justify-content:center;flex:none}
-.stp .ln{position:absolute;top:8px;height:2px;width:50%}
-.stp .ln-a{left:0}.stp .ln-b{right:0}
+.stp li{width:66px;flex:none;padding:0;border:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.stp .dot{position:relative;width:100%;height:18px;display:flex;justify-content:flex-start;flex:none}
+.stp .ln{position:absolute;top:8px;height:2px}
+.stp .ln-a{display:none}.stp .ln-b{left:18px;right:0}
 .stp svg{position:relative}
-.stp small{font-size:11px;line-height:1.2;white-space:nowrap}
-.stp .when{display:block;font-size:12px;color:#5f5f5f;font-weight:400;margin-top:3px}
-/* velika različica (stran zakona) */
-.stp.big li{flex:1 1 0;width:auto;gap:10px}
-.stp.big .dot{height:26px}.stp.big .ln{top:12px;height:3px}
+.stp small{font-size:12px;line-height:1.2;padding-right:6px;overflow-wrap:anywhere}
+.stp .when{display:block;font-size:11px;color:#5f5f5f;font-weight:400;margin-top:2px}
+/* velika različica: pike na sredini, polna imena in datumi */
+.stp.big li{flex:1 1 0;width:auto;gap:10px;align-items:center}
+.stp.big .dot{height:26px;justify-content:center}.stp.big .ln{top:12px;height:3px;width:50%}
+.stp.big .ln-a{display:block;left:0}.stp.big .ln-b{left:auto;right:0}
 .stp.big svg{width:26px;height:26px}
-.stp.big small{font-size:14px;white-space:normal;text-align:center;padding:0 6px}
+.stp.big small{font-size:14px;text-align:center;padding:0 6px}
+.stp.big .when{font-size:12px;margin-top:3px}
 
 /* ---------- izid glasovanja ---------- */
 div.bar{display:flex;height:7px;background:#eee}
