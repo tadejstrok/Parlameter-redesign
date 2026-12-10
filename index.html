@@ -6,7 +6,7 @@
 <title>Parlameter – vstopna stran</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400&display=swap">
-<link rel="stylesheet" href="assets/parlameter.css?v=20261217a">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261217b">
 <style>
 /* vstopna stran */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 20px 20px}
@@ -41,6 +41,7 @@ figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px;p
 #ses tr{position:relative;transition:background-color .12s}
 @media (prefers-reduced-motion:reduce){.card ul>li,#ses tr{transition:none}}
 .meta{font-size:12px;color:#5f5f5f;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ok.no{color:#b52a12}
 .ok{display:inline-flex;align-items:center;gap:5px;color:#1e6a85;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .ttl{font:300 15px/1.4 'Roboto Slab',serif}
 #sessions{margin-top:20px}
@@ -91,9 +92,9 @@ td.num{white-space:nowrap}
 
   <div class="grid2">
     <section class="card" aria-labelledby="h-pass">
-      <div class="card-h"><h2 id="h-pass">Zadnje sprejeto</h2></div>
+      <div class="card-h"><h2 id="h-pass">Zadnje sprejeto ali zavrnjeno</h2></div>
       <ul id="passed"></ul>
-      <a class="more" href="zakonodaja.html#sprejet">Vsa sprejeta zakonodaja →</a>
+      <a class="more" href="zakonodaja.html#sprejet+zavrnjen">Vsa sprejeta in zavrnjena zakonodaja →</a>
       <div class="card-f"><a href="https://parlameter.org/sl/" aria-label="O Parlametru">i</a></div>
     </section>
     <section class="card" aria-labelledby="h-pend">
@@ -119,7 +120,7 @@ td.num{white-space:nowrap}
   <footer class="site"></footer>
 </div>
 
-<script src="assets/parlameter.js?v=20261217a"></script>
-<script src="vstopna.js?v=20261217a"></script>
+<script src="assets/parlameter.js?v=20261217b"></script>
+<script src="vstopna.js?v=20261217b"></script>
 </body>
 </html>

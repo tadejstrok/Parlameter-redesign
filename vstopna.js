@@ -75,25 +75,27 @@ async function loadSeats() {
 
 /* ---------- zakonodaja ---------- */
 const OK_ICO = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0a8fc7"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO_ICO = '<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9381e"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 async function loadLegislation(mandate) {
   const retry = () => loadLegislation(mandate);
   $('passed').innerHTML = skelLi(N); $('pending').innerHTML = skelLi(N);
   let all;
   try { all = (await get(`/misc/legislation/?id=${mandate}&legislation:per_page=1000`)).results.legislation; }
   catch (e) { fail($('passed'), retry, 'li'); fail($('pending'), retry, 'li'); return; }
-  const recent = (st, cls, k) => all.filter(x => x.status === st && x.last_consideration && (!cls || x.classification === cls))
+  const recent = (st, cls, k) => all.filter(x => [].concat(st).includes(x.status) && x.last_consideration && (!cls || x.classification === cls))
     .sort((a, b) => b.last_consideration.localeCompare(a.last_consideration) || b.id - a.id).slice(0, k);
 
-  /* kandidati za »Zadnje sprejeto«: razvrsti po datumu končnega glasovanja, ki ga kartica tudi prikaže */
-  Promise.all(recent('enacted', null, N * 2).map(async x => {
+  /* kandidati za »Zadnje sprejeto ali zavrnjeno«: razvrsti po datumu končnega glasovanja, ki ga kartica tudi prikaže */
+  Promise.all(recent(['enacted', 'rejected'], null, N * 2).map(async x => {
     const v = await get(`/legislation/votes/?id=${x.id}`).catch(() => null);
     const fv = v && Array.isArray(v.results) && v.results.length ? finalVote(v.results) : null;
     return {x, fv, when: fv ? fv.timestamp : x.last_consideration};
   })).then(c => Promise.all(c.sort((a, b) => b.when.localeCompare(a.when)).slice(0, N).map(async ({x, fv}) => {
     const p = await get(`/legislation/procedure/?id=${x.id}`).catch(() => null);
     const pt = PROC[p?.results?.procedure_type] || '';
-    return `<li><div class="meta"><span class="ok">${OK_ICO}Sprejet</span><span>${fmtDate(fv ? fv.timestamp : x.last_consideration)}${pt ? ' · ' + esc(pt) : ''}</span></div>
-      <a class="ttl" href="${url.law(x.id)}">${esc(x.text)}</a>${voteBlock(fv)}</li>`;
+    const no = x.status === 'rejected';
+    return `<li><div class="meta"><span class="ok${no ? ' no' : ''}">${no ? NO_ICO + 'Zavrnjen' : OK_ICO + 'Sprejet'}</span><span>${fmtDate(fv ? fv.timestamp : x.last_consideration)}${pt ? ' · ' + esc(pt) : ''}</span></div>
+      <a class="ttl" href="${url.law(x.id)}">${esc(x.text)}</a>${voteBlock(fv, no ? 'Glasovanje o predlogu' : undefined)}</li>`;
   }))).then(h => { $('passed').innerHTML = h.join(''); }, () => fail($('passed'), retry, 'li'));
 
   Promise.all(recent('in_procedure', 'law', N).map(async x => {

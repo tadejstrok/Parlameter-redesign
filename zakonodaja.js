@@ -5,11 +5,10 @@ const PER = 10;
 const st = {all: [], status: new Set(), kind: new Set(), q: '', asc: false, page: 1};
 const procCache = new Map();
 
-/* stanje filtrov v naslovu (#sprejet, #v-obravnavi, #zavrnjen) */
+/* stanje filtrov v naslovu (#sprejet, #v-obravnavi, #zavrnjen; več hkrati s +, npr. #sprejet+zavrnjen) */
 const HASH = {'v-obravnavi': 'in_procedure', sprejet: 'enacted', zavrnjen: 'rejected'};
 function fromHash() {
-  const v = HASH[location.hash.slice(1)];
-  st.status = new Set(v ? [v] : []);
+  st.status = new Set(decodeURIComponent(location.hash.slice(1)).split('+').map(h => HASH[h]).filter(Boolean));
   document.querySelectorAll('#fStatus button').forEach(b => b.setAttribute('aria-pressed', st.status.has(b.dataset.v)));
 }
 
