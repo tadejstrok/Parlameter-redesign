@@ -1,8 +1,9 @@
-/* Seja: seja.html?id=<id seje>[&zavihek=zakonodaja|glasovanja]
-   Kopija parlameter.si/seja/:id/zakonodaja in /glasovanja – glava seje ter kartice session/legislation,
-   session/group-attendance in session/votes (parlacards: _components/Legislation.vue,
-   cards/session/votes/card.vue, _components/AttendanceByGroups.vue). Brez zavihka se odpre privzeti,
-   kot na izvirniku: Zakonodaja, če jo seja ima, sicer Glasovanja. */
+/* Seja: seja.html?id=<id seje>[&zavihek=zakonodaja|glasovanja|transkript][&page=<stran transkripta>][#<id govora>]
+   Kopija parlameter.si/seja/:id/zakonodaja, /glasovanja in /transkript – glava seje ter kartice session/legislation,
+   session/group-attendance, session/votes, session/tfidf in session/speeches (parlacards: _components/Legislation.vue,
+   cards/session/votes/card.vue, _components/AttendanceByGroups.vue, cards/session/tfidf/card.vue, _components/BarChart.vue,
+   cards/session/speeches/card.vue, _components/Speech.vue). Brez zavihka se odpre privzeti, kot na izvirniku:
+   Zakonodaja, sicer Glasovanja, sicer Transkript. Citiranja izbranega besedila (gumb z narekovajem) pri nas ni. */
 (() => {
 const {$, esc, get, url, empty, percent, fmtDate} = PM;
 const params = new URLSearchParams(location.search), id = params.get('id');
@@ -22,7 +23,7 @@ const INFO_LEGISLATION = `<h1>Seznam vseh zakonov in aktov, o katerih se je glas
 
 /* ---------- Zakonodaja: iskanje, filter, razvrščanje in strani na strežniku ---------- */
 const CLASSIFICATION = {law: 'Zakon', act: 'Akt', decree: 'Odlok'};
-const STATUS = {enacted: 'Sprejet', adopted: 'Sprejet', rejected: 'Zavrnjen', retracted: 'Umaknjen', submitted: 'Vložen',
+const STATUS = {enacted: 'Sprejet', adopted: 'Sprejet', rejected: 'Zavrnjen', retracted: 'Umaknjen', submitted: 'Oddan',
   received: 'Prejet', in_procedure: 'V obravnavi', suspended: 'Ustavljen'};
 const PER_PAGE = 10;
 function renderLegislation(front, box) {
@@ -158,6 +159,76 @@ function renderVotes(front) {
   search();
 }
 
+/* ---------- Transkript: besede, ki so zaznamovale sejo (tf-idf) ---------- */
+const INFO_TFIDF = `<h1>Izpis 10 besed in besednih zvez, ki so bile na seji uporabljene pogosteje kot na vseh drugih sejah.</h1>
+<p>Analizo izvajamo po statistiki <a href="https://en.wikipedia.org/wiki/Tf-idf" target="_blank" rel="noopener">tf-idf</a>. Iz analize umikamo t. i. <em>stopwords</em>, torej tiste besede, ki se pojavljajo zelo pogosto in zato izgubijo svojo reprezentativnost (npr. povedati, napisati, bistvo …), ali pa same zase ne nosijo nobenega pomena (npr. vezniki, mašila …). Seznam teh besed je dostopen <a href="https://github.com/danesjenovdan/parladata/commit/3f6ee924ddd33ce71f392fefa4dde9c4fe64f82a" target="_blank" rel="noopener">tukaj</a>.</p>
+<p>Osnovo analize (korpus) predstavljajo vsi govori v DZ, dokument pa vsi govori na obravnavani seji.</p>`;
+const INFO_SPEECHES = `<h1>Transkript vseh govorov poslank in poslancev na izbrani seji.</h1>
+<p>Transkript seje, ki je v obliki HTML dokumenta objavljen na spletnem mestu <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>, strojno razbijemo na posamezne govorne nastope in jih v izvirnem vrstnem redu združimo v kartico transkript.</p>`;
+
+function renderTfidf(front, results) {
+  // API vrne nerazvrščene vrednosti; vzamemo največ 10 najvišjih, širina stolpca je glede na najvišjo
+  const top = (results || []).slice().sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 10);
+  if (!top.length) { front.innerHTML = empty('Brez podatka'); return; }
+  const max = Math.max(...top.map(t => t.value || 0)) * 5000;
+  const rows = top.map(t => ({label: t.token, value: Math.round(t.value * 5000)}));
+  const chart = list => `<div class="word-list"><div class="column-label">${list.map(r => `<div class="column chart-label"><div class="label-container"><a href="${url.search(r.label)}" class="funblue-light-hover">${esc(r.label)}</a></div></div>`).join('')}</div>` +
+    `<div class="column-bar">${list.map(r => `<div class="column chart"><div class="progress hugebar"><div style="width:${r.value / max * 100}%;" class="progress-bar funblue"></div></div></div>`).join('')}</div></div>`;
+  front.innerHTML = `<div class="columns">${chart(rows.slice(0, 5))}${chart(rows.slice(5, 10))}</div>`;
+}
+
+/* ---------- Transkript: govori po straneh ---------- */
+const personName = p => !p?.name ? 'Unknown Name' : [p.honorific_prefix, p.name, p.honorific_suffix].filter(Boolean).join(' ');
+function speechHtml(sp, perPage) {
+  const p = sp.person || {}, link = p.slug ? url.member(p.slug) : null;
+  const img = `<img src="${esc(p.image || 'assets/icons/null.png')}" class="portrait" alt=""${p.group ? ` style="border:2px solid ${esc(p.group.color || '#333')};"` : ''}>`;
+  const person = link ? `<a href="${link}" tabindex="-1" aria-hidden="true">${img}</a><a href="${link}" class="funblue-light-hover"><span class="name">${esc(personName(p))}</span></a>`
+    : `${img}<span class="name">${esc(personName(p))}</span>`;
+  const votes = sp.votes?.length ? `<div class="votes">${sp.votes.map(v => {
+    const passed = v.result?.passed;
+    return `<div class="vote"><div class="title-col"><div class="vote-title">${esc(v.title)}</div><div class="vote-link"><a href="${url.vote(id, v.id)}" class="funblue-light-hover">Poimensko glasovanje &gt;&gt;&gt;</a></div></div><div class="result-col">` +
+      (passed === true ? '<i class="accepted glyphicon glyphicon-ok"></i><div class="text">Sprejet</div>'
+        : passed === false ? '<i class="not-accepted glyphicon glyphicon-remove"></i><div class="text">Zavrnjen</div>'
+        : '<i class="glyphicon parlaicon-unknown"></i><div class="text">Neznano</div>') + '</div></div>';
+  }).join('')}</div>` : '';
+  const page = Math.floor(((sp.the_order || 1) - 1) / perPage) + 1;
+  // .speech-text ima white-space: pre-line, zato med odstavki ne sme biti prelomov vrstic
+  return `<div id="${esc(sp.id)}" class="speech-holder"><div class="person-session"><div class="person">${person}</div></div>` +
+    `<div class="everything"><div class="speech-text">${String(sp.content || '').split('\n').map(par => `<p>${esc(par)}</p>`).join('')}</div>${votes}</div>` +
+    `<div class="links"><a href="${url.sessionTab(id, 'transkript')}${page > 1 ? `&page=${page}` : ''}#${esc(sp.id)}" class="link" title="Povezava do govora v transkriptu" aria-label="Povezava do govora v transkriptu"></a>` +
+    `<a href="https://kartica.parlameter.si/speech/single/?id=${encodeURIComponent(sp.id)}&locale=sl&template=share" class="share" title="Povezava do kartice govora" aria-label="Povezava do kartice govora"></a></div></div>`;
+}
+function renderSpeeches(front, box) {
+  const st = {page: Math.max(1, Number(params.get('page')) || 1), count: 0, perPage: 10, req: 0};
+  front.innerHTML = '<div class="multiple-speeches"></div>';
+  const out = front.firstChild;
+  document.body.style.overflowAnchor = 'none';
+  const toTarget = () => {            // dinamično naložen govor: ponastavi :target in se pomakni nanj
+    const hash = location.hash;
+    if (hash.length > 1 && document.getElementById(hash.slice(1))) { location.hash = ''; location.hash = hash; return true; }
+    return false;
+  };
+  function load(scroll) {
+    const req = ++st.req, nav = PM.pagination(st.page, st.count, st.perPage);
+    out.innerHTML = nav + '<div class="nalagalnik" style="position:relative"><div class="loading">Nalagam …</div></div>';
+    get(`/session/speeches/?id=${id}&page=${st.page}`).then(d => {
+      if (req !== st.req) return;
+      st.count = d.count ?? (d.results || []).length; st.perPage = d.per_page || 10; st.page = d.page || 1;
+      const speeches = d.results || [], pager = PM.pagination(st.page, st.count, st.perPage);
+      out.innerHTML = pager + (speeches.length ? speeches.map(sp => speechHtml(sp, st.perPage)).join('') + pager : `<div class="empty-container">${empty('Brez podatka')}</div>`);
+      if (!toTarget() && scroll) box.scrollIntoView();
+    }, () => { if (req === st.req) PM.failIn(out, () => load()); });
+  }
+  out.addEventListener('click', e => {
+    const a = e.target.closest('.pagination a');
+    if (!a) return;
+    e.preventDefault();
+    if (a.parentElement.classList.contains('disabled') || a.parentElement.classList.contains('active')) return;
+    st.page = Number(a.dataset.page); box.scrollIntoView(); load(true);
+  });
+  load();
+}
+
 /* ---------- nalaganje ---------- */
 function notFound(msg) {
   $('s-name').textContent = msg;
@@ -172,14 +243,26 @@ async function main() {
     return;
   }
   /* zavihek: zahtevani, če ga seja ima, sicer privzeti (vrstni red kot parlasite: routes/seja.js) */
-  const has = {zakonodaja: s.has_legislation, glasovanja: s.has_votes};
-  const tab = has[params.get('zavihek')] ? params.get('zavihek') : has.zakonodaja ? 'zakonodaja' : has.glasovanja ? 'glasovanja' : null;
-  if (!tab) { location.replace(`${PM.SITE}/seja/${id}`); return; }   // npr. seja s samim transkriptom: teh zavihkov pri nas še ni
-  document.title = `${s.joint_data?.length ? 'Skupna seja' : s.name} - ${tab === 'zakonodaja' ? 'Zakonodaja' : 'Glasovanja'} – Parlameter`;
+  const TABS = {zakonodaja: ['Zakonodaja', s.has_legislation], glasovanja: ['Glasovanja', s.has_votes], transkript: ['Transkript', s.has_transcript]};
+  const wanted = params.get('zavihek');
+  const tab = TABS[wanted]?.[1] ? wanted : Object.keys(TABS).find(t => TABS[t][1]) || null;
+  document.title = `${s.joint_data?.length ? 'Skupna seja' : s.name}${tab ? ' - ' + TABS[tab][0] : ''} – Parlameter`;
   PM.sessionHeader({...s, id}, tab);
+  if (!tab) {      // seja brez podatkov (parlasite: views/seja/ni-podatkov.ejs)
+    $('c-empty').hidden = false;
+    $('c-empty').innerHTML = '<div class="empty-state-session-no-data"><img src="assets/icons/empty.svg" class="no-data-icon" alt=""><p class="no-data-text">Za to sejo (še) nimamo podatkov.</p></div>';
+    return;
+  }
   if (tab === 'zakonodaja') {
     const slot = $('c-legislation'); slot.hidden = false;
     renderLegislation(PM.card(slot.id, {name: 'session/legislation', id, title: 'Zakonodaja', full: false, buttons: ['export', 'share', 'embed', 'info'], info: INFO_LEGISLATION}), slot);
+    return;
+  }
+  if (tab === 'transkript') {
+    const slot = $('c-speeches'); $('c-tfidf').hidden = slot.hidden = false;
+    PM.run('c-tfidf', {name: 'session/tfidf', id, title: 'Besede, ki so zaznamovale sejo', full: false, info: INFO_TFIDF, cls: 'session-tfidf'},
+      () => get(`/session/tfidf/?id=${id}`).then(d => d.results || []), renderTfidf);
+    renderSpeeches(PM.card(slot.id, {name: 'session/speeches', id, title: 'Transkript seje', full: false, buttons: ['export', 'share', 'embed', 'info'], info: INFO_SPEECHES}), slot);
     return;
   }
   $('c-attendance').hidden = $('c-votes').hidden = false;

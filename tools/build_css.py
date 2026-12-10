@@ -9,7 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'vir-css')
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'assets', 'parlameter-kartice.css')
 lines = open(src + '/style_split.css', encoding='utf-8').read().split('\n')
-ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567)]
+ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567),(404,406),(466,466)]
 parts = ['/* Izvlečeno iz https://files.parlameter.si/scss/style.css (Danes je nov dan, Unlicense) */']
 for a,b in ranges:
     parts += lines[a-1:b]
@@ -58,20 +58,35 @@ def scope_rules(css, scopes, default):
         for x in sel.split(','):
             m = re.search(r'\[data-v-([0-9a-f]+)\]', x)
             pre = scopes.get(m.group(1), default) if m else default
-            parts.append(pre + ' ' + re.sub(r'\[data-v-[0-9a-f]+\]', '', x).strip())
+            if x.strip().startswith(pre):
+                # pravilo se že začne s korenskim razredom: ostane, data-v pa nadomesti :not([v]) (enaka specifičnost)
+                parts.append(re.sub(r'\[data-v-[0-9a-f]+\]', ':not([v])', x).strip())
+            else:
+                parts.append(pre + ' ' + re.sub(r'\[data-v-[0-9a-f]+\]', '', x).strip())
         out.append(','.join(parts) + css[j:k + 1]); i = k + 1
     return ''.join(out)
 
 # vote/single: 84ad0ca5 kartica, 6716ac80 Poslanci, 494b6b0d PoslanskeSkupine, 2cf78491 Result, 67480657 DonutChart
 VOTE = {'6716ac80': '.vote-single .vs-mps', '494b6b0d': '.vote-single .vs-parties'}
-scoped = [('single-BEtsm7EC', VOTE, '.vote-single'), ('Tabs-DhLzaslh', {}, '.vote-single')]
-sc = ['/* Kartica vote/single, omejeno na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine) */']
+scoped = [('single-BEtsm7EC', VOTE, '.vote-single'), ('Tabs-DhLzaslh', {}, '.vote-single'),
+          # transkript seje: govor (Speech.vue) omejen na .speech-holder, kartica session/speeches na .multiple-speeches,
+          # kartica session/tfidf na ovojni razred .session-tfidf
+          ('Speech-D8sCyAe1', {}, '.speech-holder'), ('speeches-C6lFl32h', {}, '.multiple-speeches'), ('tfidf-ql2svan3', {}, '.session-tfidf')]
+sc = ['/* Komponente z generičnimi imeni razredov, omejene na korenski razred: kartica vote/single na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine), govor na .speech-holder, session/speeches na .multiple-speeches, session/tfidf na .session-tfidf */']
 for c, scopes, default in scoped:
     t = open(f'{src}/{c}.css', encoding='utf-8').read()
     t = t.replace('url(https://files.parlameter.si/icons/', 'url(icons/')
     t = t.replace('url(https://files.parlameter.si/img/icons/', 'url(icons/')
     sc.append(scope_rules(t, scopes, default))
 scoped_css = '\n'.join(sc).replace('}', '}\n')
+
+# Stolpčni graf (BarChart.vue) mora biti za kartico session/tfidf: pravili za .column-label imata
+# enako specifičnost in na izvirniku zmaga BarChart, ki se naloži pozneje
+t = open(f'{src}/BarChart-CXQ1XVk0.css', encoding='utf-8').read()
+t = re.sub(r'\[data-v-[0-9a-f]+\]', ':not([v])', t)
+# pravili brez korenskega razreda veljata na izvirniku le znotraj grafa
+t = t.replace('.progress_number:not([v])', '.word-list .progress_number').replace('.progress.hugebar:not([v])', '.word-list .progress.hugebar')
+scoped_css += '\n/* Stolpčni graf (BarChart.vue) */\n' + t.replace('}', '}\n')
 
 open(out, 'w', encoding='utf-8', newline='\n').write(base + '\n' + comp + '\n' + scoped_css)
 s = base + comp + scoped_css

@@ -1,6 +1,6 @@
 # Načrt: celoten redesign parlameter.si
 
-Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihkoma Zakonodaja in Glasovanja** (`seja.html?id=`) in **seznam sej** (`seje.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) in **seznam sej** (`seje.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
 
 ## 1. Kaj vse ima parlameter.si
 
@@ -16,7 +16,7 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | | `/seja/:id/glasovanje/:vid` ✅ (`glasovanje.html?id=`) | vote/single |
 | | `/seja/:id/dnevni-red` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026), zato ga ni s čim primerjati | session/agenda-items |
 | | `/seja/:id/zakonodaja` ✅ (`seja.html?id=&zavihek=zakonodaja`; privzeti zavihek, če seja ima zakonodajo) | session/legislation |
-| | `/seja/:id/transkript` | session/speeches, session/tfidf |
+| | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`); citiranja izbranega besedila še ni | session/speeches, session/tfidf |
 | | `/seja/:id/zapisnik` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026) | session/minutes |
 | **Poslanci** | `/poslanci` | misc/members |
 | | `/poslanec/:slug/pregled` | person/basic-information, recent-activity, questions, number-of-questions, vote-attendance, memberships |

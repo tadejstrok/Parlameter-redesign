@@ -43,6 +43,10 @@ main.bs .col-xs-offset-1{margin-left:8.33333%}
 main.bs .btn{display:inline-block;text-align:center;vertical-align:middle;cursor:pointer;text-decoration:none}
 main.bs input,main.bs button,main.bs select,main.bs textarea{color:inherit;font-family:inherit;font-size:inherit;line-height:inherit}
 main.bs img{vertical-align:middle}
+main.bs .glyphicon{position:relative;top:1px;display:inline-block;font-style:normal;font-weight:400;line-height:1}
+main.bs .glyphicon-ok::before,main.bs .glyphicon-remove::before{content:"";display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--gi) no-repeat 50%/contain;mask:var(--gi) no-repeat 50%/contain}
+main.bs .glyphicon-ok{--gi:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 337 258'%3e%3cpath d='M337 44L293 0 123 169 44 91 0 135l123 123L337 44z'/%3e%3c/svg%3e")}
+main.bs .glyphicon-remove{--gi:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 134'%3e%3cpath d='M0 21L21 0l46 46 46-46 21 21-47 46 47 46-21 21-46-47-46 47-21-21 46-46z'/%3e%3c/svg%3e")}
 }
 /* prilagoditve zunaj plasti */
 :where(main.bs) a{color:#197197}
