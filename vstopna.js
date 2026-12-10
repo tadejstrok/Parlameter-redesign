@@ -25,7 +25,7 @@ function drawSeats(groups) {
   }).join('');
   const free = total - groups.reduce((s, g) => s + g.n, 0);
   $('seats').setAttribute('aria-label', 'Sestava Državnega zbora: ' + groups.map(g => `${g.name} ${g.n}`).join(', ') + (free ? `, nepovezani ${free}` : ''));
-  $('legend').innerHTML = groups.map(g => `<span><i style="background:${esc(g.color)}"></i><a href="${url.group(esc(g.slug))}">${esc(g.name)}</a> (${g.n})</span>`).join('');
+  $('legend').innerHTML = groups.map(g => `<span><i style="background:${esc(g.color)}"></i><a href="${esc(url.group(g.slug))}">${esc(g.name)}</a> (${g.n})</span>`).join('');
 }
 async function loadSeats() {
   try {

@@ -4,6 +4,7 @@
    slogi Parlametra (zunaj plasti) pa jih vedno preglasijo, tako kot na izvirniku, kjer se Bootstrap naloži prvi. */
 @layer bootstrap {
 main.bs h1,main.bs h2,main.bs h3{font-family:inherit;font-weight:500;line-height:1.1;margin:20px 0 10px}
+main.bs h4{font-family:inherit;font-weight:500;line-height:1.1;font-size:18px;margin:10px 0}
 main.bs p{margin:0 0 10px}
 main.bs ul{margin:0 0 10px}
 main.bs b,main.bs strong{font-weight:700}
@@ -23,7 +24,7 @@ main.bs .img-responsive{display:block;max-width:100%;height:auto}
 main.bs .show{display:block!important}
 main.bs .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
 main.bs .progress{display:flex;overflow:hidden;height:20px}
-main.bs .progress-bar{height:100%;flex:none;font-size:12px;line-height:20px;color:#fff;text-align:center}
+main.bs .progress-bar{height:100%;flex:none;font-size:12px;line-height:20px;color:#fff;text-align:center;transition:width .6s ease}
 main.bs .invisible{visibility:hidden}
 main.bs .media-object{display:block}
 main.bs .form-control{display:block;width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857;color:#555;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.075)}

@@ -290,6 +290,20 @@
 .empty-state-session-no-data .no-data-icon{display:inline-block;width:100px;max-width:100%;margin-bottom:12px}
 .empty-state-session-no-data .no-data-text{font-size:16px;font-weight:300}
 .party-list,.word-list{margin:0 0 15px;padding:0;list-style:none}
+.party-list .labeled-chart,.word-list .labeled-chart{line-height:1.1em}
+.party-list .labeled-chart .column,.word-list .labeled-chart .column{font-family:Roboto,sans-serif;font-size:18px;font-weight:300;margin:0;text-align:left}
+.party-list .labeled-chart .column.chart,.word-list .labeled-chart .column.chart{line-height:30px;margin-left:10px}
+.party-list .loader{padding:10px 0;text-align:center}
+.party-list .loader .nalagalnik,.person-list .loader .nalagalnik{height:300px}
+.party-list .labeled-chart{padding:5px 0}
+.party-list .labeled-chart .column.chart-label{flex:none;width:170px}
+@media(max-width:767px){.party-list .labeled-chart .column,.word-list .labeled-chart .column{font-size:14px}
+.party-list .labeled-chart .column.chart-label{width:60px}
+.party-list .labeled-chart{padding:4px 0}
+}
+.word-list .labeled-chart{padding:9px 0}
+.word-list .labeled-chart .column.chart-label{flex:1}
+.word-list .labeled-chart .column.chart{flex:1 0}
 .progress_flex .progress_bar .progress.smallbar .progress_number{font-size:20px;font-weight:500}
 @media(max-width:767px){.progress_flex .progress_bar .progress.smallbar .progress_number{font-size:16px}
 }
@@ -364,6 +378,11 @@
 .indicator.noblue,.progress.smallbar .noblue{background:#88dcff}
 .indicator.fontblue,.progress.smallbar .fontblue{background:#197197}
 .indicator.funblue-light,.progress.smallbar .funblue-light{background:#d9e7ed}
+.group-container{height:100%;left:0;margin-left:-9px;margin-right:-9px;margin-top:20px;overflow:hidden;padding:0 20px;position:relative;top:0}
+.group-container .header{margin-bottom:20px}
+.group-container .header .group-extra-info{margin-bottom:30px}
+.group-container .header .group-extra-info a{color:#197197}
+.group-container .header .group-extra-info a:focus-visible{border-radius:2px;outline:2px solid #197197;outline-offset:2px}
 /* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */
 .card-back-info:not([v]){max-width:600px;margin:0 auto}
 :not([v]) .card-back-info h1,:not([v]) .card-back-info h2,:not([v]) .card-back-info h3,:not([v]) .card-back-info h4,:not([v]) .card-back-info h5,:not([v]) .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
@@ -377,20 +396,6 @@ textarea.form-control:not([v]){resize:vertical}
 .card-content__empty:not([v]){height:40vh}
 .card-content.is-loading:not([v]){position:relative;overflow-y:hidden}
 .card-content.is-loading:not([v]):before{content:"";z-index:1;background-color:#ffffffb3;background-image:none;background-position:50%;background-repeat:no-repeat;position:absolute;inset:0}
-
-
-.parlaicon-container:not([v]){padding:10px 16px}
-@media (width>=768px){.parlaicon-container:not([v]){min-width:70px}
-}
-.bordertop:not([v]){border-top:1px solid #f0f0f0;margin:5px 0;padding:10px 0}
-.bordertop0:not([v]){border-top:1px solid #f0f0f0;margin:0;padding:0}
-.bordertop:not([v]),.bordertop0:not([v]){flex:1}
-.zakon h3:not([v]){font-weight:400}
-.osnovne-informacije-zakona:not([v]){flex-direction:column;height:100%;display:flex}
-.osnovne-informacije-zakona .row:not([v]){flex:1;min-height:fit-content;margin:0;display:flex}
-.osnovne-informacije-zakona .row>div:not([v]){flex-direction:column;justify-content:center;display:flex}
-.osnovne-informacije-zakona .row .key:not([v]){color:#333}
-.osnovne-informacije-zakona .row .badge:not([v]){color:#333;background-color:#0000;border:1px solid #333;border-radius:0;margin-left:4px;font-size:14px;font-weight:400;display:inline-block}
 
 
 .legislation-procedure-card:not([v]){flex-direction:column;height:100%;display:flex}
@@ -708,6 +713,20 @@ textarea.form-control:not([v]){resize:vertical}
 
 
 /* Komponente z generičnimi imeni razredov, omejene na korenski razred: kartica vote/single na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine), govor na .speech-holder, session/speeches na .multiple-speeches, session/tfidf na .session-tfidf */
+.osnovne-informacije-zakona .parlaicon-container{padding:10px 16px}
+@media (width>=768px){.osnovne-informacije-zakona .parlaicon-container{min-width:70px}
+}
+.osnovne-informacije-zakona .bordertop{border-top:1px solid #f0f0f0;margin:5px 0;padding:10px 0}
+.osnovne-informacije-zakona .bordertop0{border-top:1px solid #f0f0f0;margin:0;padding:0}
+.osnovne-informacije-zakona .bordertop,.osnovne-informacije-zakona .bordertop0{flex:1}
+.osnovne-informacije-zakona.zakon h3:not([v]){font-weight:400}
+.osnovne-informacije-zakona:not([v]){flex-direction:column;height:100%;display:flex}
+.osnovne-informacije-zakona .row:not([v]){flex:1;min-height:fit-content;margin:0;display:flex}
+.osnovne-informacije-zakona .row>div:not([v]){flex-direction:column;justify-content:center;display:flex}
+.osnovne-informacije-zakona .row .key:not([v]){color:#333}
+.osnovne-informacije-zakona .row .badge:not([v]){color:#333;background-color:#0000;border:1px solid #333;border-radius:0;margin-left:4px;font-size:14px;font-weight:400;display:inline-block}
+
+
 .vote-single .data-not-published{flex-direction:column;justify-content:center;min-height:320px;display:flex}
 .vote-single .data-not-published .icon-empty-state{background-image:url(icons/icon-empty-state.png);background-repeat:no-repeat;width:68px;height:53px;margin:0 auto 40px}
 .vote-single .data-not-published p{text-align:center;font-family:Roboto Slab,Times New Roman,serif;font-size:18px;font-style:italic;font-weight:300;line-height:1.5}
@@ -1160,6 +1179,46 @@ textarea.form-control:not([v]){resize:vertical}
 .prisotnost-chart:not([v]) svg .prisotnost-bar-noData{fill:url(#noDataPattern);opacity:.4}
 .prisotnost-chart:not([v]) svg .prisotnost-bar-noData.hovered{opacity:.8}
 .prisotnost-chart:not([v]) svg .chart-tooltip rect{color:#fff;background-color:#c8c8c8;border:0;border-radius:3px;padding:2px 10px}
+
+
+.misc-groups .card-content{min-height:265px}
+.misc-groups .buttons-row{margin-top:14px}
+@media (width<=767px){.misc-groups .party-list .labeled-chart{flex-direction:column}
+}
+.misc-groups .party-list .labeled-chart .column.chart-label{width:100px;margin-top:0;margin-bottom:0;line-height:1.1}
+@media (width<=767px){.misc-groups .party-list .labeled-chart .column.chart-label{width:100%}
+.misc-groups .party-list .labeled-chart .column.chart{width:100%;margin-left:0}
+}
+
+
+.group-basic-information .row{flex:1;min-height:fit-content;margin:0;display:flex}
+.group-basic-information .row>div{flex-direction:column;justify-content:center;display:flex}
+.group-basic-information .row .key{color:#333}
+.group-basic-information .verticalmember{width:100%}
+.group-basic-information .verticalmember .member_data{text-align:left}
+.group-basic-information .verticalmember .member_data h3{font-weight:300}
+.group-basic-information .verticalmember .member_data h4{margin:5px 0}
+.group-basic-information .verticalmember .img-responsive{object-fit:cover;width:40px;height:40px;margin:10px 15px 10px 0}
+@media (width>=768px){.group-basic-information .verticalmember .img-responsive{margin-right:25px}
+}
+.group-basic-information .parlaicon-namestnik{background-image:url(icons/namestnik.svg)}
+.group-basic-information .parlaicon-sedezi{background-image:url(icons/sedezi.svg)}
+.group-basic-information .parlaicon-omrezja{width:30px;height:30px;line-height:normal}
+.group-basic-information .parlaicon-container{padding:10px 16px}
+@media (width>=768px){.group-basic-information .parlaicon-container{min-width:70px}
+}
+.group-basic-information .parlaicon-container.parlaicon-top{padding-top:27px;justify-content:flex-start!important}
+.group-basic-information .bordertop{border-top:1px solid #f0f0f0;flex:1;padding:10px 0}
+.group-basic-information .poslanec{padding:0}
+.group-basic-information .socialicon-container{margin-right:10px}
+.group-basic-information .osnovne-informacije-poslanca{flex-direction:column;height:100%;max-height:544px;display:flex;overflow-y:auto}
+.group-basic-information .osnovne-informacije-poslanca .row{flex:1;min-height:fit-content;margin:0;display:flex}
+.group-basic-information .osnovne-informacije-poslanca .row>div{flex-direction:column;justify-content:center;display:flex}
+.group-basic-information .osnovne-informacije-poslanca .row .key{color:#333}
+.group-basic-information .contact-container{overflow:hidden}
+.group-basic-information .contact-container .key{text-overflow:ellipsis;overflow:hidden}
+.group-basic-information .nalagalnik__wrapper{z-index:4;background:#ffffffb3;position:absolute;inset:0}
+.group-basic-information .nalagalnik__wrapper .nalagalnik{position:absolute;top:calc(50% - 50px)}
 
 
 /* Stolpčni graf (BarChart.vue) */

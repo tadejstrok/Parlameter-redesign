@@ -1,6 +1,6 @@
 # Načrt: celoten redesign parlameter.si
 
-Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) **seznam sej** (`seje.html`), **seznam poslancev** (`poslanci.html`) in **stran poslanca z zavihki Pregled, Glasovanja in Govori** (`poslanec.html?id=`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) **seznam sej** (`seje.html`), **seznam poslancev** (`poslanci.html`), **stran poslanca z zavihki Pregled, Glasovanja in Govori** (`poslanec.html?id=`), **seznam poslanskih skupin** (`skupine.html`) in **stran poslanske skupine z zavihki Pregled, Glasovanja in Govori** (`skupina.html?id=`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
 
 ## 1. Kaj vse ima parlameter.si
 
@@ -22,10 +22,10 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | | `/poslanec/:slug/pregled` ✅ (`poslanec.html?id=<slug>`) | person/basic-information, recent-activity, monthly-vote-attendance, questions, number-of-questions, vote-attendance, memberships |
 | | `/poslanec/:slug/glasovanja` ✅ (`poslanec.html?id=<slug>&zavihek=glasovanja`) | person/votes, most-votes-in-common, least-votes-in-common, agreement-with-group |
 | | `/poslanec/:slug/govori` ✅ (`poslanec.html?id=<slug>&zavihek=govori`) | person/speeches, tfidf, number-of-spoken-words, average-number-of-speeches-per-session (vocabulary-size in style-scores na živi strani nista prikazana) |
-| **Poslanske skupine** | `/poslanske-skupine` | misc/groups |
-| | `/poslanska-skupina/:slug/pregled` | group/basic-information, monthly-vote-attendance, number-of-introduced-amendments, number-of-questions, vote-attendance, questions |
-| | `/poslanska-skupina/:slug/glasovanja` | group/votes, most/least-votes-in-common, deviation-from-group, discord |
-| | `/poslanska-skupina/:slug/govori` | group/speeches, tfidf, vocabulary-size, style-scores |
+| **Poslanske skupine** | `/poslanske-skupine` ✅ (`skupine.html`) | misc/groups |
+| | `/poslanska-skupina/:slug/pregled` ✅ (`skupina.html?id=<slug>`) | group/basic-information, number-of-questions, vote-attendance, monthly-vote-attendance, questions |
+| | `/poslanska-skupina/:slug/glasovanja` ✅ (`skupina.html?id=<slug>&zavihek=glasovanja`) | group/votes, most-votes-in-common, least-votes-in-common, agreement-with-group, unity |
+| | `/poslanska-skupina/:slug/govori` ✅ (`skupina.html?id=<slug>&zavihek=govori`) | group/speeches, tfidf |
 | **Iskanje** | `/seje/isci?q=` | misc/search, search/speeches, search/legislation, search/votes, search/usage-through-time, search/most-used-by-people, search/usage-by-group |
 | **Orodja** | `/orodja` + 5 orodij | tool/comparator (primerjalnik glasovanj), tool/discord (raziskovalec neenotnosti), tool/compass (parlamentarni kompas), tool/word-groups (skupine besed), tool/notifications (obvestila) |
 | **Statične** | o projektu, pravno obvestilo, za medije, 404 | – |
@@ -56,7 +56,7 @@ Slogi kartic so v `assets/parlameter-kartice.css`, izvlečeni iz `files.parlamet
 | 1 ✅ | **Posamezni zakon** (po zgledu `/zakonodaja/new/8729`) | seznam zakonodaje in vstopna stran že vodita nanj |
 | 2 ✅ | **Seje**: seznam sej, seja z zavihki, posamezno glasovanje | glasovanje je jedro Parlametra; vstopna stran kaže zadnje seje |
 | 3 ✅ | **Poslanci**: seznam in profil (pregled, glasovanja, govori) | glasovanje vodi do poslancev |
-| 4 | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
+| 4 ✅ | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
 | 5 | **Iskanje** | rabi rezultate (govori, glasovanja, zakoni), ki jih do takrat že znamo prikazati |
 | 6 | **Orodja** | najbolj interaktivna, podatkovni dostop še neraziskan |
 | 7 | Statične strani, 404, deljenje (OG slike), dostopnost, hitrost, končni pregled na mobilnih | zaključek |
