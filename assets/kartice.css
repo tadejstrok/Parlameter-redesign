@@ -1,5 +1,7 @@
 /* Osnova za strani, ki so kopije parlameter.si: kar tam prinaša Bootstrap 3,
-   in prilagoditve gumbov (namesto Vue elementov). Slogi kartic so v parlameter-kartice.css. */
+   in prilagoditve gumbov (namesto Vue elementov). Slogi kartic so v parlameter-kartice.css.
+   Bootstrapovi razredi so v :where(...) (specifičnost 0), da jih slogi Parlametra vedno preglasijo,
+   tako kot na izvirniku, kjer se Bootstrap naloži pred njimi. */
 main.bs{font-size:14px;line-height:1.42857;color:#333}
 :where(main.bs) h1,:where(main.bs) h2,:where(main.bs) h3{font-family:inherit;font-weight:500;line-height:1.1;margin:20px 0 10px}
 :where(main.bs) p{margin:0 0 10px}
@@ -7,22 +9,23 @@ main.bs{font-size:14px;line-height:1.42857;color:#333}
 :where(main.bs) b,:where(main.bs) strong{font-weight:700}
 :where(main.bs) a{color:#197197}
 :where(main.bs) code{padding:2px 4px;font-size:90%;color:#c7254e;background-color:#f9f2f4;border-radius:4px;font-family:Menlo,Monaco,Consolas,"Courier New",monospace}
-:where(main.bs) .row{margin-left:-15px;margin-right:-15px}
-:where(main.bs) .row::after,:where(main.bs) .clearfix::after{content:"";display:table;clear:both}
-:where(main.bs) [class*="col-"]{position:relative;min-height:1px;padding-left:15px;padding-right:15px}
-:where(main.bs) .col-xs-3{float:left;width:25%}
+:where(main.bs .row){margin-left:-15px;margin-right:-15px}
+:where(main.bs .row)::before,:where(main.bs .clearfix)::before{content:" ";display:table}
+:where(main.bs .row)::after,:where(main.bs .clearfix)::after{content:"";display:table;clear:both}
+:where(main.bs [class*="col-"]){position:relative;min-height:1px;padding-left:15px;padding-right:15px}
+:where(main.bs .col-xs-3){float:left;width:25%}
 @media (min-width:992px){
-  :where(main.bs) .col-md-1,:where(main.bs) .col-md-6,:where(main.bs) .col-md-11,:where(main.bs) .col-md-12{float:left}
-  :where(main.bs) .col-md-1{width:8.33333%}:where(main.bs) .col-md-6{width:50%}:where(main.bs) .col-md-11{width:91.66667%}:where(main.bs) .col-md-12{width:100%}
+  :where(main.bs .col-md-1),:where(main.bs .col-md-6),:where(main.bs .col-md-11),:where(main.bs .col-md-12){float:left}
+  :where(main.bs .col-md-1){width:8.33333%}:where(main.bs .col-md-6){width:50%}:where(main.bs .col-md-11){width:91.66667%}:where(main.bs .col-md-12){width:100%}
 }
-:where(main.bs) .text-center{text-align:center}
-:where(main.bs) .img-circle{border-radius:50%}
-:where(main.bs) .img-responsive{display:block;max-width:100%;height:auto}
-:where(main.bs) .show{display:block!important}
-:where(main.bs) .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
-:where(main.bs) .progress{display:flex;overflow:hidden;height:20px;margin-bottom:20px}
-:where(main.bs) .progress-bar{height:100%;flex:none}
-:where(main.bs) .form-control{display:block;width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857;color:#555;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.075)}
+:where(main.bs .text-center){text-align:center}
+:where(main.bs .img-circle){border-radius:50%}
+:where(main.bs .img-responsive){display:block;max-width:100%;height:auto}
+:where(main.bs .show){display:block!important}
+:where(main.bs .sr-only){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+:where(main.bs .progress){display:flex;overflow:hidden;height:20px}
+:where(main.bs .progress-bar){height:100%;flex:none}
+:where(main.bs .form-control){display:block;width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857;color:#555;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.075)}
 :where(main.bs) textarea.form-control{height:auto;font-family:Menlo,Monaco,Consolas,monospace;font-size:12px}
 :where(main.bs) label{display:inline-block;max-width:100%;margin-bottom:5px;font-weight:400}
 /* Glyphicon ok/remove (Bootstrap) kot SVG */
@@ -39,14 +42,14 @@ main.bs{font-size:14px;line-height:1.42857;color:#333}
 :where(main.bs) .card-content-share,:where(main.bs) .card-content-embed,:where(main.bs) .card-content-info{padding-top:4px}
 :where(main.bs) .loading{position:absolute;inset:0;display:grid;place-items:center;color:#8a8a8a;font-style:italic}
 :where(main.bs) .state button{margin-left:10px}
-:where(main.bs) .col-xs-2{float:left;width:16.66667%}
-:where(main.bs) .col-xs-4{float:left;width:33.33333%}
-:where(main.bs) .col-xs-6{float:left;width:50%}
-:where(main.bs) .col-xs-offset-1{margin-left:8.33333%}
-@media (min-width:992px){:where(main.bs) .col-md-offset-3{margin-left:25%}}
-@media (max-width:767px){:where(main.bs) .hidden-xs{display:none!important}}
-@media (min-width:768px){:where(main.bs) .visible-xs{display:none!important}}
-:where(main.bs) .btn{display:inline-block;text-align:center;vertical-align:middle;cursor:pointer;text-decoration:none}
+:where(main.bs .col-xs-2){float:left;width:16.66667%}
+:where(main.bs .col-xs-4){float:left;width:33.33333%}
+:where(main.bs .col-xs-6){float:left;width:50%}
+:where(main.bs .col-xs-offset-1){margin-left:8.33333%}
+@media (min-width:992px){:where(main.bs .col-md-offset-3){margin-left:25%}}
+@media (max-width:767px){:where(main.bs .hidden-xs){display:none!important}}
+@media (min-width:768px){:where(main.bs .visible-xs){display:none!important}}
+:where(main.bs .btn){display:inline-block;text-align:center;vertical-align:middle;cursor:pointer;text-decoration:none}
 :where(main.bs) a.btn-parlameter{color:#fff;line-height:34px}
 :where(main.bs) .export-content .btn-parlameter{margin-bottom:6px}
 :where(main.bs) .card-back-info h1{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}

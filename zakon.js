@@ -130,26 +130,7 @@ function renderSummary(front, s) {
 }
 
 /* ---------- Glasovanja ---------- */
-function voteItem(v) {
-  const a = v.all_votes || {}, n = k => a[k] || 0;
-  const total = n('for') + n('against') + n('abstain') + n('absent') + n('did not vote') || 1;
-  const pct = k => n(k) / total * 100;
-  const bar = (k, cls, sr) => `<div style="width:${pct(k)}%;" class="progress-bar ${cls}"><span class="sr-only">${pct(k)}% ${sr}</span></div>`;
-  const col = (k, label, cls) => `<div class="col-xs-3">${n(k)} <div class="type">${label}</div><div class="indicator ${cls}"></div></div>`;
-  const icon = v.passed === true ? '<div class="accepted aye"><p><i class="gi gi-ok" aria-label="Sprejet"></i></p></div>'
-    : v.passed === false ? '<div class="accepted nay"><p><i class="gi gi-remove" aria-label="Zavrnjen"></i></p></div>'
-    : '<div class="accepted"><p><i class="parlaicon parlaicon-unknown" aria-label="Neznano"></i></p></div>';
-  return `<div class="session_voting"><div class="clearfix single_voting"><div class="vote-badges"></div>
-    <a href="${url.vote(v.session?.id, v.id)}" class="show clearfix">
-      <div class="col-md-1 icon-col">${icon}</div>
-      <div class="col-md-11 border-left">
-        <div class="col-md-6"><div class="session_title"><p>${esc(v.title)}</p></div></div>
-        <div class="col-md-6"><div class="session_votes">
-          <div class="progress smallbar">${bar('for', 'aye', 'votes for')}${bar('against', 'ney', 'votes against')}${bar('abstain', 'abstention', 'votes abstained')}${bar('absent', 'not', 'not present')}${bar('did not vote', 'none', 'did not vote')}</div>
-          <div class="row">${col('for', 'Za', 'aye')}${col('against', 'Proti', 'ney')}${col('abstain', 'Vzdržani', 'abstention')}${col('absent', 'Odsotni', 'not')}</div>
-        </div></div>
-      </div></a></div></div>`;
-}
+const voteItem = v => PM.voteItem(v);
 function renderVotes(front, votes) {
   front.innerHTML = `<div class="votes-list"><div class="filters">
       <div class="filter text-filter"><div class="filter-label"><label for="vq">Išči po naslovu</label></div><input id="vq" placeholder="" class="search-field search-field--has-icon" type="text"></div>

@@ -1,0 +1,73 @@
+"""Zgradi assets/parlameter-kartice.css iz slogov parlameter.si (Danes je nov dan, Unlicense).
+
+Zagon iz mape vstopna:  python tools/build_css.py
+Viri so v tools/vir-css: style_split.css je files.parlameter.si/scss/style.css z vsakim pravilom
+v svoji vrstici (izbor vrstic je spodaj v `ranges`), ostalo so slogi komponent s files.parlameter.si/assets/.
+"""
+import os, re, sys
+here = os.path.dirname(os.path.abspath(__file__))
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'vir-css')
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'assets', 'parlameter-kartice.css')
+lines = open(src + '/style_split.css', encoding='utf-8').read().split('\n')
+ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821)]
+parts = ['/* Izvlečeno iz https://files.parlameter.si/scss/style.css (Danes je nov dan, Unlicense) */']
+for a,b in ranges:
+    parts += lines[a-1:b]
+base = '\n'.join(parts)
+base = base.replace('url(/icons/', 'url(icons/')
+comps = ['common-CFrqyOt_','info-CSUukZ8R','procedure-CVA6kAPq','summary-CObHJl4z','EmptyState-BSH-3TMs','votes-BUWkloUy','ScrollShadow-DS62bp0F','StripedButton-B8Ic15HJ','SearchField-Qm0XgI8U','VoteListItem-CZts76lr','Documents-C_vLQhR1','documents-D2HdBawR','group-attendance-l-rxNRtv','AttendanceByGroups-Cm2uxlaf']
+cs = ['/* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */']
+for c in comps:
+    t = open(f'{src}/{c}.css', encoding='utf-8').read()
+    # oznako data-v nadomesti selektor enake specifičnosti, ki vedno velja (noben element nima atributa v)
+    t = re.sub(r'\[data-v-[0-9a-f]+\]', ':not([v])', t)
+    t = t.replace('url(https://files.parlameter.si/icons/', 'url(icons/')
+    t = t.replace('url(https://files.parlameter.si/img/loader.gif)', 'none')
+    if c.startswith('procedure'):
+        t = re.sub(r'(-?\d*\.?\d+)rem', lambda m: f'{float(m.group(1))*10:g}px', t)
+        # anchor positioning nadomesti JS (zakon.js: connectors)
+        t = re.sub(r'top:anchor\([^;]*\)\);?', '', t)
+        t = re.sub(r'bottom:anchor\([^;]*\)\);?', '', t)
+        t = re.sub(r'anchor-scope:[^;]*;', '', t)
+        t = re.sub(r'anchor-name:[^;]*;', '', t)
+    t = t.replace('.session-logo:not([v]){margin-left:0}', '.card-header .session-logo:not([v]){margin-left:0}')
+    cs.append(t)
+comp = '\n'.join(cs).replace('}', '}\n')
+
+# komponente z generičnimi imeni razredov (.name, .votes, .filters ...): namesto oznak data-v
+# vsako pravilo omejimo na korenski razred svoje komponente (po zgoščenki data-v)
+def scope_rules(css, scopes, default):
+    out, i = [], 0
+    while i < len(css):
+        j = css.find('{', i)
+        if j < 0:
+            out.append(css[i:]); break
+        sel = css[i:j].strip()
+        if sel.startswith('@media') or sel.startswith('@supports'):
+            d, k = 1, j + 1
+            while d:
+                d += {'{': 1, '}': -1}.get(css[k], 0); k += 1
+            out.append(sel + '{' + scope_rules(css[j + 1:k - 1], scopes, default) + '}'); i = k; continue
+        k = css.find('}', j)
+        parts = []
+        for x in sel.split(','):
+            m = re.search(r'\[data-v-([0-9a-f]+)\]', x)
+            pre = scopes.get(m.group(1), default) if m else default
+            parts.append(pre + ' ' + re.sub(r'\[data-v-[0-9a-f]+\]', '', x).strip())
+        out.append(','.join(parts) + css[j:k + 1]); i = k + 1
+    return ''.join(out)
+
+# vote/single: 84ad0ca5 kartica, 6716ac80 Poslanci, 494b6b0d PoslanskeSkupine, 2cf78491 Result, 67480657 DonutChart
+VOTE = {'6716ac80': '.vote-single .vs-mps', '494b6b0d': '.vote-single .vs-parties'}
+scoped = [('single-BEtsm7EC', VOTE, '.vote-single'), ('Tabs-DhLzaslh', {}, '.vote-single')]
+sc = ['/* Kartica vote/single, omejeno na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine) */']
+for c, scopes, default in scoped:
+    t = open(f'{src}/{c}.css', encoding='utf-8').read()
+    t = t.replace('url(https://files.parlameter.si/icons/', 'url(icons/')
+    t = t.replace('url(https://files.parlameter.si/img/icons/', 'url(icons/')
+    sc.append(scope_rules(t, scopes, default))
+scoped_css = '\n'.join(sc).replace('}', '}\n')
+
+open(out, 'w', encoding='utf-8', newline='\n').write(base + '\n' + comp + '\n' + scoped_css)
+s = base + comp + scoped_css
+print('bytes', len(s), 'balance', s.count('{') - s.count('}'), 'anchor left:', 'anchor(' in s)

@@ -13,7 +13,7 @@ const url = {
   law: id => `zakon.html?id=${encodeURIComponent(id)}`,
   sessions: () => `${SITE}/seje`,
   session: id => `${SITE}/seja/${id}`,
-  sessionTab: (id, tab) => `${SITE}/seja/${id}/${tab}`,
+  sessionTab: (id, tab) => tab === 'glasovanja' ? `seja.html?id=${encodeURIComponent(id)}` : `${SITE}/seja/${id}/${tab}`,
   vote: (sid, vid) => `glasovanje.html?id=${encodeURIComponent(vid)}`,
   member: slug => `${SITE}/poslanec/${slug}`,
   party: slug => `${SITE}/poslanska-skupina/${slug}`,

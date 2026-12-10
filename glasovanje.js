@@ -5,7 +5,6 @@
 const {$, esc, get, url, fmtDate, empty, percent} = PM;
 const id = new URLSearchParams(location.search).get('id');
 
-const ICON = {regular: 'seja-redna', irregular: 'seja-izredna', correspondent: 'seja-na-daljavo'};
 const OPTION_LABEL = {for: 'Za', against: 'Proti', abstain: 'Vzdržani', absent: 'Odsotni', 'did not vote': 'Brez glasu'};
 const RESULT_TEXT = {for: 'Za', against: 'Proti', abstain: 'Vzdržani', absent: 'Odsotni', cant_compute: 'Ni večinskega glasu'};
 const VOTED = {
@@ -59,20 +58,6 @@ function wire(root) {
   root.addEventListener('mouseover', e => e.target.closest('.striped-button:not(.is-disabled)')?.classList.add('is-hovered'));
   root.addEventListener('mouseout', e => e.target.closest('.striped-button')?.classList.remove('is-hovered'));
   root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.striped-button')) { e.preventDefault(); e.target.click(); } });
-}
-
-/* ---------- glava seje ---------- */
-function renderSession(s) {
-  document.title = `${s.name} - Glasovanje – Parlameter`;
-  $('s-icon').src = `assets/icons/${ICON[s.classification] || 'seja-neznana'}.svg`;
-  $('s-name').textContent = s.name;
-  $('s-org').textContent = s.organizations?.[0]?.name || '';
-  $('s-date').textContent = fmtDate(s.start_time);
-  const tab = (path, label, icon) => `<li><a href="${url.sessionTab(s.id, path)}" class=" nav-icon nav-icon-${icon}">${label}</a></li>`;
-  $('s-menu').innerHTML = (s.has_legislation ? tab('zakonodaja', 'Zakonodaja', 'overview') : '') +
-    (s.has_minutes ? tab('dnevni-red', 'Dnevni red', 'overview') : '') + tab('glasovanja', 'Glasovanja', 'votings') +
-    (s.has_transcript ? tab('transkript', 'Transkript', 'transcripts') : '') +
-    (!s.has_transcript && s.has_minutes ? tab('zapisnik', 'Zapisnik', 'transcripts') : '');
 }
 
 /* ---------- kartica vote/single ---------- */
@@ -208,7 +193,12 @@ async function main() {
     $('s-name').textContent = 'Glasovanja ni bilo mogoče naložiti.'; PM.failIn(front, () => location.reload()); return;
   }
   const r = data.results || {};
-  if (r.session) renderSession(r.session);
+  if (r.session) {
+    document.title = `${r.session.name} - Glasovanje – Parlameter`;
+    PM.sessionHeader({has_votes: true, ...r.session}, null);
+    /* zavihki seje so v session/single (vote/single jih nima vseh) */
+    get(`/session/single/?id=${r.session.id}`).then(d => PM.sessionHeader({...d.results, id: r.session.id}, null), () => {});
+  }
   renderVote(front, r);
 }
 main();

@@ -56,7 +56,7 @@ function card(slot, {name, id, title, full = true, buttons = ['share', 'embed', 
   return front;
 }
 
-const empty = text => `<div class="empty"><div class="circle empty-icon">${esc(text)}</div></div>`;
+const empty = (text, small) => `<div class="empty"><div class="circle empty-icon${small ? " small" : ""}">${esc(text)}</div></div>`;
 function failIn(front, retry) {
   front.innerHTML = '<div class="state">Podatkov ni bilo mogoče naložiti.<button type="button">Poskusi znova</button></div>';
   front.querySelector('button').onclick = retry;
@@ -71,5 +71,45 @@ function run(slot, opts, load, render) {
 /* odstotek kot na parlameter.si (Intl, sl): »61 %« */
 const percent = n => new Intl.NumberFormat('sl', {style: 'percent', maximumFractionDigits: 0, useGrouping: false}).format((n || 0) / 100);
 
-Object.assign(PM, {card, empty, failIn, run, percent});
+/* ---------- glava seje (parlasite: views/seja/_header.ejs), podatki iz session/single ---------- */
+const SESSION_ICON = {regular: 'seja-redna', irregular: 'seja-izredna', correspondent: 'seja-na-daljavo'};
+function sessionHeader(s, active) {
+  const joint = s.joint_data?.length ? s.joint_data : null;
+  PM.$('s-icon').src = `assets/icons/${SESSION_ICON[s.classification] || 'seja-neznana'}.svg`;
+  PM.$('s-name').textContent = joint ? 'Skupna seja' : s.name;
+  PM.$('s-info').innerHTML = (joint ? joint.map(j => (j.name ? `<h2 class="session-extra-name">${esc(j.name)}</h2>` : '') + (j.organization?.name ? `<h2>${esc(j.organization.name)}</h2>` : '')).join('')
+    : `<h2>${esc(s.organizations?.[0]?.name || '')}</h2>`) + `<h3>${PM.fmtDate(s.start_time)}</h3>`;
+  const tab = (path, label, icon) => `<li><a href="${PM.url.sessionTab(s.id, path)}" class="${active === path ? 'active' : ''} nav-icon nav-icon-${icon}"${active === path ? ' aria-current="page"' : ''}>${label}</a></li>`;
+  PM.$('s-menu').innerHTML = (s.has_legislation ? tab('zakonodaja', 'Zakonodaja', 'overview') : '') +
+    (s.has_agenda_items ? tab('dnevni-red', 'Dnevni red', 'overview') : '') +
+    (s.has_votes ? tab('glasovanja', 'Glasovanja', 'votings') : '') +
+    (s.has_transcript ? tab('transkript', 'Transkript', 'transcripts') : '') +
+    (!s.has_transcript && s.has_minutes ? tab('zapisnik', 'Zapisnik', 'transcripts') : '');
+}
+
+/* ---------- vrstica glasovanja v seznamu (parlacards: _components/VoteListItem.vue) ---------- */
+function voteItem(v, sessionId) {
+  const a = v.all_votes || {}, n = k => a[k] || 0;
+  const total = n('for') + n('against') + n('abstain') + n('absent') + n('did not vote') || 1;
+  const pct = k => n(k) / total * 100;
+  const bar = (k, cls, sr) => `<div style="width:${pct(k)}%;" class="progress-bar ${cls}"><span class="sr-only">${pct(k)}% ${sr}</span></div>`;
+  const col = (k, label, cls) => `<div class="col-xs-3">${n(k)} <div class="type">${label}</div><div class="indicator ${cls}"></div></div>`;
+  const icon = v.passed === true ? '<div class="accepted aye"><p><i class="gi gi-ok" aria-label="Sprejet"></i></p></div>'
+    : v.passed === false ? '<div class="accepted nay"><p><i class="gi gi-remove" aria-label="Zavrnjen"></i></p></div>'
+    : '<div class="accepted"><p><i class="parlaicon parlaicon-unknown" aria-label="Neznano"></i></p></div>';
+  const badges = (v.is_outlier ? '<div class="fire-badge"></div>' : '') + (v.has_outliers ? '<div class="lightning-badge"></div>' : '') +
+    (v.has_named_votes === false ? '<div class="hand-badge"></div>' : '');
+  return `<div class="session_voting"><div class="clearfix single_voting"><div class="vote-badges">${badges}</div>
+    <a href="${PM.url.vote(sessionId ?? v.session?.id, v.id)}" class="show clearfix">
+      <div class="col-md-1 icon-col">${icon}</div>
+      <div class="col-md-11 border-left">
+        <div class="col-md-6"><div class="session_title"><p>${esc(v.title)}</p></div></div>
+        <div class="col-md-6"><div class="session_votes">
+          <div class="progress smallbar">${bar('for', 'aye', 'votes for')}${bar('against', 'ney', 'votes against')}${bar('abstain', 'abstention', 'votes abstained')}${bar('absent', 'not', 'not present')}${bar('did not vote', 'none', 'did not vote')}</div>
+          <div class="row">${col('for', 'Za', 'aye')}${col('against', 'Proti', 'ney')}${col('abstain', 'Vzdržani', 'abstention')}${col('absent', 'Odsotni', 'not')}</div>
+        </div></div>
+      </div></a></div></div>`;
+}
+
+Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem});
 })();

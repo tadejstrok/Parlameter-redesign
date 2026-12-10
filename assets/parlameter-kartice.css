@@ -159,219 +159,243 @@
 .parlaicon-legislation-procedure{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 60 60'%3e%0a  %3cpath fill='%23333333' d='M11 19.5c-5.515 0-10 4.486-10 10s4.486 10 10 10 10-4.486 10-10-4.486-10-10-10m0 17.546c-4.16 0-7.546-3.386-7.546-7.546S6.84 21.955 11 21.955s7.546 3.385 7.546 7.545S15.16 37.046 11 37.046M49 19.5c-5.515 0-10 4.486-10 10s4.486 10 10 10 10-4.486 10-10-4.486-10-10-10m0 17.546c-4.16 0-7.545-3.386-7.545-7.546S44.84 21.955 49 21.955s7.545 3.385 7.545 7.545S53.16 37.046 49 37.046M33.895 25.738a.87.87 0 0 0-1.194 0 .794.794 0 0 0 0 1.15l2.34 2.255H23.845c-.467 0-.845.364-.845.814s.378.813.845.813h11.352l-2.429 2.342a.794.794 0 0 0 0 1.15c.166.16.38.238.597.238s.432-.08.596-.237l3.792-3.654a.794.794 0 0 0 0-1.15l-3.858-3.718z'/%3e%0a%3c/svg%3e%0a")}
 .parlaicon-legislation-proposer{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 47 60'%3e%0a  %3cpath fill='%23333333' d='m46.529 54.161-7.085-4.088a.94.94 0 0 0-.468-.126H4.346A4.35 4.35 0 0 0 0 54.292v1.363A4.35 4.35 0 0 0 4.346 60h34.63a.94.94 0 0 0 .468-.125l7.085-4.09a.938.938 0 0 0 0-1.624M1.876 55.654v-1.363a2.473 2.473 0 0 1 2.47-2.47h33.692v6.303H4.346a2.473 2.473 0 0 1-2.47-2.47m38.037 1.784v-4.93l4.272 2.465zm2.125-24.393a26 26 0 0 0-3.555-.622c1.778-1.132 3.002-3.454 3.002-6.13 0-3.473-2.088-5.63-5.449-5.63q-.843.001-1.576.178v-3.492c0-2.375-1.807-4.186-4.959-4.967a26 26 0 0 0-3.555-.622c1.778-1.132 3.002-3.454 3.002-6.13C28.948 2.157 26.86 0 23.5 0c-3.362 0-5.449 2.157-5.449 5.63 0 2.67 1.218 4.988 2.99 6.122q-1.79.18-3.55.632c-3.194.82-4.952 2.583-4.952 4.965v3.492a6.8 6.8 0 0 0-1.576-.178c-3.362 0-5.449 2.157-5.449 5.63 0 2.67 1.218 4.987 2.99 6.121q-1.79.18-3.55.632C1.76 33.866.001 35.63.001 38.011v9.103c0 .518.42.938.937.938h20.048c.517 0 .938-.42.938-.938v-9.102c0-2.375-1.808-4.186-4.96-4.967a26 26 0 0 0-3.555-.622c1.53-.973 2.648-2.83 2.93-5.033h14.32c.281 2.198 1.394 4.05 2.918 5.025q-1.79.18-3.55.632c-3.193.82-4.952 2.584-4.952 4.965v9.103c0 .517.42.937.938.937h20.048c.517 0 .938-.42.938-.937v-9.103c-.003-2.375-1.81-4.185-4.962-4.967M19.926 5.63c0-3.268 2.238-3.755 3.573-3.755s3.573.487 3.573 3.755c0 2.75-1.603 4.99-3.573 4.99s-3.573-2.24-3.573-4.99m.121 32.38v8.166h-2.68v-6.072a.938.938 0 0 0-1.875 0v6.072H6.43v-6.072a.938.938 0 0 0-1.876 0v6.072H1.875v-8.165c0-1.85 1.926-2.734 3.543-3.149 3.612-.928 7.344-.928 11.093.002 1.32.327 3.536 1.172 3.536 3.147m-9.086-6.729c-1.97 0-3.573-2.238-3.573-4.989 0-3.267 2.238-3.755 3.573-3.755s3.573.488 3.573 3.755c0 2.751-1.602 4.99-3.573 4.99m19.665-5.767h-.72v-6.072a.938.938 0 0 0-1.876 0v6.072h-9.062v-6.072a.938.938 0 0 0-1.876 0v6.072h-.721c-.162-1.666-.85-2.973-1.959-3.808V17.35c0-1.85 1.927-2.734 3.544-3.148 3.611-.929 7.343-.928 11.093.002 1.32.327 3.536 1.171 3.536 3.147v4.356c-1.108.835-1.797 2.142-1.959 3.808m1.838.778c0-3.267 2.238-3.755 3.573-3.755s3.573.488 3.573 3.755c0 2.75-1.603 4.99-3.573 4.99-1.971 0-3.573-2.239-3.573-4.99m12.658 19.885h-2.678v-6.073a.938.938 0 0 0-1.876 0v6.073h-9.062v-6.073a.938.938 0 0 0-1.876 0v6.073h-2.68v-8.165c0-1.85 1.927-2.734 3.544-3.15 3.611-.928 7.343-.927 11.093.003 1.32.327 3.536 1.171 3.536 3.147z'/%3e%0a%3c/svg%3e%0a")}
 .parlaicon-legislation-tags{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 52 62'%3e%0a  %3cpath stroke='%23333333' stroke-linejoin='round' stroke-width='2' d='M1 61V1h50v60L27.19 45.602z'/%3e%0a  %3cpath fill='%23333333' d='m26.5 9 3.704 11.401h11.988l-9.698 7.047 3.705 11.4-9.699-7.046-9.698 7.047 3.704-11.401-9.698-7.047h11.988z'/%3e%0a%3c/svg%3e%0a")}
+.single_voting .fire-badge,.single_voting .hand-badge,.single_voting .lightning-badge{position:absolute;left:0}
+.single_voting .fire-badge:before,.single_voting .hand-badge:before,.single_voting .lightning-badge:before{background-color:#c8c8c8;border-radius:50%;content:"";height:31px;position:absolute;top:-7px;width:31px;background-position:50%;background-repeat:no-repeat}
+.single_voting .lightning-badge:before{left:30px;background-image:url(icons/strela.svg);background-size:11px 19px}
+.single_voting .fire-badge:before{left:-6px;background-image:url(icons/ogenj.svg);background-size:40px 40px}
+.single_voting .hand-badge:before{left:-6px;background-image:url(icons/hand.svg);background-size:21px 21px}
 /* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */
-.card-back-info{max-width:600px;margin:0 auto}
- .card-back-info h1, .card-back-info h2, .card-back-info h3, .card-back-info h4, .card-back-info h5, .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
-textarea.form-control{resize:vertical}
-.card-header .session-logo{margin-left:0}
-.card-footer>a{background:#fff;border-radius:2px;margin:-3px;padding:3px;display:inline-block}
-.card-footer>a img{width:auto;height:32px}
-.card-info:not(.card-exit):before{content:"i";font-weight:100}
-.card-previous:before{content:"p";font-weight:100}
-.card-exit:before{content:"×"}
-.card-content__empty{height:40vh}
-.card-content.is-loading{position:relative;overflow-y:hidden}
-.card-content.is-loading:before{content:"";z-index:1;background-color:#ffffffb3;background-image:none;background-position:50%;background-repeat:no-repeat;position:absolute;inset:0}
+.card-back-info:not([v]){max-width:600px;margin:0 auto}
+:not([v]) .card-back-info h1,:not([v]) .card-back-info h2,:not([v]) .card-back-info h3,:not([v]) .card-back-info h4,:not([v]) .card-back-info h5,:not([v]) .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
+textarea.form-control:not([v]){resize:vertical}
+.card-header .session-logo:not([v]){margin-left:0}
+.card-footer>a:not([v]){background:#fff;border-radius:2px;margin:-3px;padding:3px;display:inline-block}
+.card-footer>a img:not([v]){width:auto;height:32px}
+.card-info:not([v]):not(.card-exit):before{content:"i";font-weight:100}
+.card-previous:not([v]):before{content:"p";font-weight:100}
+.card-exit:not([v]):before{content:"×"}
+.card-content__empty:not([v]){height:40vh}
+.card-content.is-loading:not([v]){position:relative;overflow-y:hidden}
+.card-content.is-loading:not([v]):before{content:"";z-index:1;background-color:#ffffffb3;background-image:none;background-position:50%;background-repeat:no-repeat;position:absolute;inset:0}
 
 
-.parlaicon-container{padding:10px 16px}
-@media (width>=768px){.parlaicon-container{min-width:70px}
+.parlaicon-container:not([v]){padding:10px 16px}
+@media (width>=768px){.parlaicon-container:not([v]){min-width:70px}
 }
-.bordertop{border-top:1px solid #f0f0f0;margin:5px 0;padding:10px 0}
-.bordertop0{border-top:1px solid #f0f0f0;margin:0;padding:0}
-.bordertop,.bordertop0{flex:1}
-.zakon h3{font-weight:400}
-.osnovne-informacije-zakona{flex-direction:column;height:100%;display:flex}
-.osnovne-informacije-zakona .row{flex:1;min-height:fit-content;margin:0;display:flex}
-.osnovne-informacije-zakona .row>div{flex-direction:column;justify-content:center;display:flex}
-.osnovne-informacije-zakona .row .key{color:#333}
-.osnovne-informacije-zakona .row .badge{color:#333;background-color:#0000;border:1px solid #333;border-radius:0;margin-left:4px;font-size:14px;font-weight:400;display:inline-block}
+.bordertop:not([v]){border-top:1px solid #f0f0f0;margin:5px 0;padding:10px 0}
+.bordertop0:not([v]){border-top:1px solid #f0f0f0;margin:0;padding:0}
+.bordertop:not([v]),.bordertop0:not([v]){flex:1}
+.zakon h3:not([v]){font-weight:400}
+.osnovne-informacije-zakona:not([v]){flex-direction:column;height:100%;display:flex}
+.osnovne-informacije-zakona .row:not([v]){flex:1;min-height:fit-content;margin:0;display:flex}
+.osnovne-informacije-zakona .row>div:not([v]){flex-direction:column;justify-content:center;display:flex}
+.osnovne-informacije-zakona .row .key:not([v]){color:#333}
+.osnovne-informacije-zakona .row .badge:not([v]){color:#333;background-color:#0000;border:1px solid #333;border-radius:0;margin-left:4px;font-size:14px;font-weight:400;display:inline-block}
 
 
-.legislation-procedure-card{flex-direction:column;height:100%;display:flex}
-.legislation-procedure-card .procedure-info{background-color:#f0f0f0;justify-content:space-between;align-items:center;width:100%;padding:10px 12.5px;font-weight:500;display:flex}
-.legislation-procedure-card .procedure-info svg{height:20px;margin-block:-5px;display:block}
-.legislation-procedure-card .procedure-timeline{width:100%;padding:0 10px;overflow:hidden scroll}
-.legislation-procedure-card .procedure-timeline .considerations{flex-direction:column;gap:40px;padding-block:20px;display:flex;position:relative}
-.legislation-procedure-card .procedure-timeline .considerations .consideration{align-items:center;gap:20px;display:flex}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col{flex-shrink:0;flex-basis:40px}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col .consideration-circle{background-color:#d9e7ed;border:1px solid #333;border-radius:50%;place-items:center;width:40px;height:40px;padding:7px;display:grid}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col .consideration-circle svg{fill:#009cdd;stroke:#333;width:100%;height:100%}
-.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--rejected .consideration-icon-col .consideration-circle{padding:8px}
-.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--rejected .consideration-icon-col .consideration-circle svg{fill:#ff5e41;stroke-width:5px}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col{flex:1}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col .consideration-name{font-size:16px;font-weight:500}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col .consideration-timestamp{font-family:Roboto Slab;font-size:14px}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-connector{z-index:-1;background-color:#009cdd;border:1px solid #333;width:8px;padding:1px;position:absolute;left:20px;transform:translate(-50%)}
-.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-connector .consideration-connector-line{width:100%;height:100%}
-.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future) .consideration-connector{background-color:#f0f0f0}
-.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future) .consideration-connector .consideration-connector-line{background-image:url("data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"%3E%3Crect width=\"4\" height=\"4\" fill=\"%23009cdd\"/%3E%3C/svg%3E");background-repeat:repeat-y}
-.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future).consideration--rejected .consideration-connector .consideration-connector-line{background:0 0}
-.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-circle{background-color:#fff}
-.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-circle svg{fill:#f0f0f0}
-.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-connector{background-color:#f0f0f0}
-.legislation-procedure-card .procedure-timeline .considerations .consideration:last-child .consideration-connector{display:none}
+.legislation-procedure-card:not([v]){flex-direction:column;height:100%;display:flex}
+.legislation-procedure-card .procedure-info:not([v]){background-color:#f0f0f0;justify-content:space-between;align-items:center;width:100%;padding:10px 12.5px;font-weight:500;display:flex}
+.legislation-procedure-card .procedure-info svg:not([v]){height:20px;margin-block:-5px;display:block}
+.legislation-procedure-card .procedure-timeline:not([v]){width:100%;padding:0 10px;overflow:hidden scroll}
+.legislation-procedure-card .procedure-timeline .considerations:not([v]){flex-direction:column;gap:40px;padding-block:20px;display:flex;position:relative}
+.legislation-procedure-card .procedure-timeline .considerations .consideration:not([v]){align-items:center;gap:20px;display:flex}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col:not([v]){flex-shrink:0;flex-basis:40px}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col .consideration-circle:not([v]){background-color:#d9e7ed;border:1px solid #333;border-radius:50%;place-items:center;width:40px;height:40px;padding:7px;display:grid}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-icon-col .consideration-circle svg:not([v]){fill:#009cdd;stroke:#333;width:100%;height:100%}
+.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--rejected .consideration-icon-col .consideration-circle:not([v]){padding:8px}
+.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--rejected .consideration-icon-col .consideration-circle svg:not([v]){fill:#ff5e41;stroke-width:5px}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col:not([v]){flex:1}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col .consideration-name:not([v]){font-size:16px;font-weight:500}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-text-col .consideration-timestamp:not([v]){font-family:Roboto Slab;font-size:14px}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-connector:not([v]){z-index:-1;background-color:#009cdd;border:1px solid #333;width:8px;padding:1px;position:absolute;left:20px;transform:translate(-50%)}
+.legislation-procedure-card .procedure-timeline .considerations .consideration .consideration-connector .consideration-connector-line:not([v]){width:100%;height:100%}
+.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future) .consideration-connector:not([v]){background-color:#f0f0f0}
+.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future) .consideration-connector .consideration-connector-line:not([v]){background-image:url("data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"%3E%3Crect width=\"4\" height=\"4\" fill=\"%23009cdd\"/%3E%3C/svg%3E");background-repeat:repeat-y}
+.legislation-procedure-card .procedure-timeline .considerations .consideration:not(.consideration--future):has(+.consideration--future).consideration--rejected .consideration-connector .consideration-connector-line:not([v]){background:0 0}
+.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-circle:not([v]){background-color:#fff}
+.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-circle svg:not([v]){fill:#f0f0f0}
+.legislation-procedure-card .procedure-timeline .considerations .consideration.consideration--future .consideration-connector:not([v]){background-color:#f0f0f0}
+.legislation-procedure-card .procedure-timeline .considerations .consideration:last-child .consideration-connector:not([v]){display:none}
 
 
-.excerpt{--_font-size:16px;min-height:180px;font-family:Roboto Slab,serif;font-size:var(--_font-size);background:#f0f0f0;flex-direction:column;margin-bottom:20px;padding:40px;font-weight:300;line-height:1.5;display:flex}
-@media (width<=767px){.excerpt{--_font-size:14px;padding:20px}
+.excerpt:not([v]){--_font-size:16px;min-height:180px;font-family:Roboto Slab,serif;font-size:var(--_font-size);background:#f0f0f0;flex-direction:column;margin-bottom:20px;padding:40px;font-weight:300;line-height:1.5;display:flex}
+@media (width<=767px){.excerpt:not([v]){--_font-size:14px;padding:20px}
 }
-.excerpt .markdown-content>:first-child{margin-top:0}
-.excerpt .markdown-content>:last-child{margin-bottom:0}
-.excerpt .markdown-content h1{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.5em;font-weight:500}
-.excerpt .markdown-content h2{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.25em;font-weight:500}
-.excerpt .markdown-content h3,.excerpt .markdown-content h4,.excerpt .markdown-content h5,.excerpt .markdown-content h6{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.125em;font-weight:500}
-.excerpt .markdown-content p,.excerpt .markdown-content ul,.excerpt .markdown-content ol{margin-bottom:var(--_font-size);font-size:1em}
-.excerpt .markdown-content ul,.excerpt .markdown-content ol{padding-left:2em}
-.excerpt .markdown-content ul li::marker{font-variant-numeric:tabular-nums}
-.excerpt .markdown-content ol li::marker{font-variant-numeric:tabular-nums}
-.excerpt .markdown-content ul li ul,.excerpt .markdown-content ul li ol,.excerpt .markdown-content ol li ul,.excerpt .markdown-content ol li ol{margin-bottom:0}
-.excerpt .markdown-content strong,.excerpt .markdown-content b{font-weight:500}
-.legislation-summary{min-height:265px}
-.legislation-summary .summary-info{margin-bottom:20px;font-size:12px;font-weight:400}
-.legislation-summary .summary-info .date{font-weight:600}
+.excerpt:not([v]) .markdown-content>:first-child{margin-top:0}
+.excerpt:not([v]) .markdown-content>:last-child{margin-bottom:0}
+.excerpt:not([v]) .markdown-content h1{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.5em;font-weight:500}
+.excerpt:not([v]) .markdown-content h2{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.25em;font-weight:500}
+.excerpt:not([v]) .markdown-content h3,.excerpt:not([v]) .markdown-content h4,.excerpt:not([v]) .markdown-content h5,.excerpt:not([v]) .markdown-content h6{margin-top:1em;margin-bottom:var(--_font-size);font-size:1.125em;font-weight:500}
+.excerpt:not([v]) .markdown-content p,.excerpt:not([v]) .markdown-content ul,.excerpt:not([v]) .markdown-content ol{margin-bottom:var(--_font-size);font-size:1em}
+.excerpt:not([v]) .markdown-content ul,.excerpt:not([v]) .markdown-content ol{padding-left:2em}
+.excerpt:not([v]) .markdown-content ul li::marker{font-variant-numeric:tabular-nums}
+.excerpt:not([v]) .markdown-content ol li::marker{font-variant-numeric:tabular-nums}
+.excerpt:not([v]) .markdown-content ul li ul,.excerpt:not([v]) .markdown-content ul li ol,.excerpt:not([v]) .markdown-content ol li ul,.excerpt:not([v]) .markdown-content ol li ol{margin-bottom:0}
+.excerpt:not([v]) .markdown-content strong,.excerpt:not([v]) .markdown-content b{font-weight:500}
+.legislation-summary:not([v]){min-height:265px}
+.legislation-summary .summary-info:not([v]){margin-bottom:20px;font-size:12px;font-weight:400}
+.legislation-summary .summary-info .date:not([v]){font-weight:600}
 
 
-.empty{position:absolute;inset:0}
-.empty .circle{text-align:center;background-color:#f1f5f7;background-position:50% 44px;background-repeat:no-repeat;background-size:73.3333px;border-radius:50%;width:220px;height:220px;padding:137.5px 27.5px 0;font-size:17px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 110px);left:calc(50% - 110px)}
-.empty .circle.small{text-align:center;background-color:#f1f5f7;background-position:50% 36px;background-repeat:no-repeat;background-size:60px;border-radius:50%;width:180px;height:180px;padding:112.5px 22.5px 0;font-size:13.9091px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 90px);left:calc(50% - 90px)}
-@media (width<=767px){.empty .circle,.empty .circle.small{text-align:center;background-color:#f1f5f7;background-position:50% 30px;background-repeat:no-repeat;background-size:50px;border-radius:50%;width:150px;height:150px;padding:93.75px 18.75px 0;font-size:11.5909px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 75px);left:calc(50% - 75px)}
-}
-
-
-.votes-list .filters{padding-bottom:12px;display:flex}
-@media (width>=768px){.votes-list .filters .filter{margin-right:10px}
-}
-@media (width<=767px){.votes-list .filters .filter{width:100%}
-}
-.votes-list .filters .filter:last-child{margin-right:0}
-.votes-list .filters .filter-label{height:20px;overflow:hidden}
-.votes-list .filters .text-filter{width:100%}
-@media (width>=768px){.votes-list .filters .text-filter{width:50%}
-}
-.votes-list .filters .buttons-filter{align-items:flex-end;gap:3px;display:flex}
-@media (width<=767px){.votes-list .filters .buttons-filter{display:none}
-}
-.votes-list .filters .buttons-filter .striped-button{width:120px}
-.votes-list .votes-list-shadow{height:544px;overflow:hidden auto}
-.votes-list .votes-list-shadow.has-filters{height:472px}
-.votes-list .nalagalnik__wrapper{z-index:4;background:#ffffffb3;position:absolute;inset:0}
-.votes-list .nalagalnik__wrapper .nalagalnik{position:absolute;top:calc(50% - 50px)}
-
-
-.scroll-shadow-top{margin-left:-20px;margin-right:-20px;padding:0 20px;position:relative}
-.scroll-shadow-top:after{content:"";pointer-events:none;opacity:0;z-index:3;width:100%;height:6px;display:block;position:absolute;top:0;left:0;box-shadow:inset 0 11.5px 4px -10px #0000003d,inset 0 11.5px 6px -10px #0000003d}
-.scroll-shadow-top--enabled:after{opacity:1}
-
-
-.striped-button{cursor:default;text-align:center;-webkit-user-select:none;user-select:none;padding-top:6px;background:#fff;border:1px solid #333;justify-content:center;align-items:center;gap:4px;height:40px;padding-inline:8px;line-height:1;display:flex;position:relative}
-.striped-button.is-selected,.striped-button.is-hovered:not(.is-disabled){color:#fff}
-.striped-button:not(.is-disabled){cursor:pointer}
-.striped-button .stripe{border-bottom:1px solid #333;height:6px;position:absolute;top:0;left:0;right:0}
-.striped-button .small-text{font-size:10px;line-height:1}
-@media (width>=768px){.striped-button .small-text{font-size:12px}
-}
-.striped-button .small-text.is-uppercase{text-transform:uppercase}
-.striped-button .text{margin-top:-.05em;font-size:20px;line-height:1}
-@media (width>=768px){.striped-button .text{font-size:24px}
-}
-.striped-button.for.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.for.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.for .stripe{background:#009cdd}
-.striped-button.against.is-selected{color:#fff;background-color:#ff5e41b3}
-.striped-button.against.is-hovered:not(.is-disabled){color:#333;background-color:#ffdfd9}
-.striped-button.against .stripe{background:#ff5e41}
-.striped-button.absent.is-selected{color:#fff;background-color:#003c55b3}
-.striped-button.absent.is-hovered:not(.is-disabled){color:#333;background-color:#ccd8dd}
-.striped-button.absent .stripe{background:#003c55}
-.striped-button.abstain.is-selected{color:#333;background-color:#88dcffb3}
-.striped-button.abstain.is-hovered:not(.is-disabled){color:#333;background-color:#e7f8ff}
-.striped-button.abstain .stripe{background:#88dcff}
-.striped-button.did-not-vote.is-selected{color:#333;background-color:#c8c8c8}
-.striped-button.did-not-vote.is-hovered:not(.is-disabled){color:#333;background-color:#e8e8e8}
-.striped-button.did-not-vote .stripe{background:#8a8a8a}
-.striped-button.binary-for.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.binary-for.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.binary-for .stripe{background:#009cdd}
-.striped-button.binary-against.is-selected{color:#fff;background-color:#ff5e41b3}
-.striped-button.binary-against.is-hovered:not(.is-disabled){color:#333;background-color:#ffdfd9}
-.striped-button.binary-against .stripe{background:#ff5e41}
-.striped-button.enacted.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.enacted.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.enacted .stripe{background:#009cdd}
-.striped-button.adopted.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.adopted.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.adopted .stripe{background:#009cdd}
-.striped-button.rejected.is-selected{color:#fff;background-color:#ff5e41b3}
-.striped-button.rejected.is-hovered:not(.is-disabled){color:#333;background-color:#ffdfd9}
-.striped-button.rejected .stripe{background:#ff5e41}
-.striped-button.retracted.is-selected{color:#fff;background-color:#ff5e41b3}
-.striped-button.retracted.is-hovered:not(.is-disabled){color:#333;background-color:#ffdfd9}
-.striped-button.retracted .stripe{background:#ff5e41}
-.striped-button.submitted.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.submitted.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.submitted .stripe{background:#009cdd}
-.striped-button.received.is-selected{color:#fff;background-color:#009cddb3}
-.striped-button.received.is-hovered:not(.is-disabled){color:#333;background-color:#ccebf8}
-.striped-button.received .stripe{background:#009cdd}
-.striped-button.in_procedure.is-selected{color:#fff;background-color:#333333b3}
-.striped-button.in_procedure.is-hovered:not(.is-disabled){color:#333;background-color:#d6d6d6}
-.striped-button.in_procedure .stripe{background:#333}
-.striped-button.suspended.is-selected{color:#fff;background-color:#333333b3}
-.striped-button.suspended.is-hovered:not(.is-disabled){color:#333;background-color:#d6d6d6}
-.striped-button.suspended .stripe{background:#333}
-
-
-.search-field{background-color:#fff;border:1px solid #333;outline:none;width:100%;height:40px;padding:12px 14px;font-size:14px;line-height:27px}
-.search-field.search-field--has-icon{background-image:url(icons/search.svg);background-position:right 9px center;background-repeat:no-repeat;background-size:18px 18px;padding:6px 30px 6px 9px}
-.search-field::placeholder{color:#333333b3}
-
-
-.session_voting{margin:12px 0;padding:0}
-.session_voting:first-child{margin-top:0}
-.single_voting{margin-bottom:0;position:relative}
-.single_voting .vote-badges{z-index:2;position:absolute;top:-8px;left:2px}
-.single_voting .vote-badges .fire-badge,.single_voting .vote-badges .hand-badge,.single_voting .vote-badges .lightning-badge{width:31px;height:31px;margin-right:2px;display:inline-block;position:relative}
-.single_voting .vote-badges .fire-badge:before,.single_voting .vote-badges .hand-badge:before,.single_voting .vote-badges .lightning-badge:before{position:absolute;inset:0 auto auto 0}
-.single_voting .session_votes .progress.smallbar{height:15px}
-.single_voting .session_votes{margin:15px 0 10px;font-size:30px;line-height:40px}
-.single_voting .session_votes .type{text-transform:uppercase;font-size:14px;line-height:20px}
-@media (width<=767px){.single_voting .session_votes .type{font-size:10px}
-}
-.single_voting .accepted{height:95px;line-height:normal}
-.single_voting .accepted p{text-align:center;margin:6px 0 0;line-height:30px;position:relative;top:50%;transform:translateY(-50%)}
-.single_voting .accepted p .parlaicon-unknown{background-position:50%;background-repeat:no-repeat;background-size:contain;width:24px;height:28px}
-.single_voting .accepted p .parlaicon-unknown:before{content:"?";color:#333;font-family:sans-serif;font-size:1.2em;font-weight:900}
-.single_voting .session_title{flex-direction:column;justify-content:center;height:95px;margin:3px 0;display:flex}
-@media (width<=767px){.single_voting .session_title{margin-top:15px;margin-bottom:10px}
-}
-.single_voting .session_title p{-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;margin:6px 0;font-size:14px;font-weight:300;line-height:1.4;display:-webkit-box;overflow:hidden}
-.single_voting a:hover{color:#197197;background-color:#d9e7ed;text-decoration:none}
-@media (width<=991px){.single_voting .session_title{height:93px}
-.single_voting .accepted{height:60px}
-.border-left{border-left:none}
-.single_voting{padding-bottom:15px}
-.single_voting .icon-col{float:left;margin-top:18px;margin-left:15px;margin-right:15px}
-}
-@media (width<=767px){.single_voting .session_title{height:80px;margin:15px 0}
-.single_voting .session_title p{max-height:80px;margin:0;overflow:hidden}
-.single_voting .session_votes{margin:15px 0}
-.single_voting .session_votes .row{font-size:21px}
-.border-left{border-left:none;padding-inline:0}
-.single_voting{padding-bottom:0}
-.single_voting .icon-col{margin-top:21px}
+.empty:not([v]){position:absolute;inset:0}
+.empty .circle:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 44px;background-repeat:no-repeat;background-size:73.3333px;border-radius:50%;width:220px;height:220px;padding:137.5px 27.5px 0;font-size:17px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 110px);left:calc(50% - 110px)}
+.empty .circle.small:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 36px;background-repeat:no-repeat;background-size:60px;border-radius:50%;width:180px;height:180px;padding:112.5px 22.5px 0;font-size:13.9091px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 90px);left:calc(50% - 90px)}
+@media (width<=767px){.empty .circle:not([v]),.empty .circle.small:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 30px;background-repeat:no-repeat;background-size:50px;border-radius:50%;width:150px;height:150px;padding:93.75px 18.75px 0;font-size:11.5909px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 75px);left:calc(50% - 75px)}
 }
 
 
-.documents{height:453px;margin-top:13px;overflow-y:auto}
-.documents .section-name{background-color:#f0f0f0;padding:10px;font-weight:700}
-.documents .links{margin:0;padding:0;list-style:none}
-.documents .links .link{border-bottom:1px solid #f0f0f0;align-items:center;padding:15px 0;font-size:16px;list-style:none;display:flex}
-.documents .links .link:last-child{border-bottom:0}
-.documents .links .link .icon{padding:12px;display:flex}
+.votes-list .filters:not([v]){padding-bottom:12px;display:flex}
+@media (width>=768px){.votes-list .filters .filter:not([v]){margin-right:10px}
+}
+@media (width<=767px){.votes-list .filters .filter:not([v]){width:100%}
+}
+.votes-list .filters .filter:not([v]):last-child{margin-right:0}
+.votes-list .filters .filter-label:not([v]){height:20px;overflow:hidden}
+.votes-list .filters .text-filter:not([v]){width:100%}
+@media (width>=768px){.votes-list .filters .text-filter:not([v]){width:50%}
+}
+.votes-list .filters .buttons-filter:not([v]){align-items:flex-end;gap:3px;display:flex}
+@media (width<=767px){.votes-list .filters .buttons-filter:not([v]){display:none}
+}
+.votes-list .filters .buttons-filter .striped-button:not([v]){width:120px}
+.votes-list .votes-list-shadow:not([v]){height:544px;overflow:hidden auto}
+.votes-list .votes-list-shadow.has-filters:not([v]){height:472px}
+.votes-list .nalagalnik__wrapper:not([v]){z-index:4;background:#ffffffb3;position:absolute;inset:0}
+.votes-list .nalagalnik__wrapper .nalagalnik:not([v]){position:absolute;top:calc(50% - 50px)}
 
 
-.legislation-documents .documents{height:544px;margin-top:0}
+.scroll-shadow-top:not([v]){margin-left:-20px;margin-right:-20px;padding:0 20px;position:relative}
+.scroll-shadow-top:not([v]):after{content:"";pointer-events:none;opacity:0;z-index:3;width:100%;height:6px;display:block;position:absolute;top:0;left:0;box-shadow:inset 0 11.5px 4px -10px #0000003d,inset 0 11.5px 6px -10px #0000003d}
+.scroll-shadow-top--enabled:not([v]):after{opacity:1}
+
+
+.striped-button:not([v]){cursor:default;text-align:center;-webkit-user-select:none;user-select:none;padding-top:6px;background:#fff;border:1px solid #333;justify-content:center;align-items:center;gap:4px;height:40px;padding-inline:8px;line-height:1;display:flex;position:relative}
+.striped-button.is-selected:not([v]),.striped-button.is-hovered:not([v]):not(.is-disabled){color:#fff}
+.striped-button:not([v]):not(.is-disabled){cursor:pointer}
+.striped-button .stripe:not([v]){border-bottom:1px solid #333;height:6px;position:absolute;top:0;left:0;right:0}
+.striped-button .small-text:not([v]){font-size:10px;line-height:1}
+@media (width>=768px){.striped-button .small-text:not([v]){font-size:12px}
+}
+.striped-button .small-text.is-uppercase:not([v]){text-transform:uppercase}
+.striped-button .text:not([v]){margin-top:-.05em;font-size:20px;line-height:1}
+@media (width>=768px){.striped-button .text:not([v]){font-size:24px}
+}
+.striped-button.for.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.for.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.for .stripe:not([v]){background:#009cdd}
+.striped-button.against.is-selected:not([v]){color:#fff;background-color:#ff5e41b3}
+.striped-button.against.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ffdfd9}
+.striped-button.against .stripe:not([v]){background:#ff5e41}
+.striped-button.absent.is-selected:not([v]){color:#fff;background-color:#003c55b3}
+.striped-button.absent.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccd8dd}
+.striped-button.absent .stripe:not([v]){background:#003c55}
+.striped-button.abstain.is-selected:not([v]){color:#333;background-color:#88dcffb3}
+.striped-button.abstain.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#e7f8ff}
+.striped-button.abstain .stripe:not([v]){background:#88dcff}
+.striped-button.did-not-vote.is-selected:not([v]){color:#333;background-color:#c8c8c8}
+.striped-button.did-not-vote.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#e8e8e8}
+.striped-button.did-not-vote .stripe:not([v]){background:#8a8a8a}
+.striped-button.binary-for.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.binary-for.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.binary-for .stripe:not([v]){background:#009cdd}
+.striped-button.binary-against.is-selected:not([v]){color:#fff;background-color:#ff5e41b3}
+.striped-button.binary-against.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ffdfd9}
+.striped-button.binary-against .stripe:not([v]){background:#ff5e41}
+.striped-button.enacted.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.enacted.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.enacted .stripe:not([v]){background:#009cdd}
+.striped-button.adopted.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.adopted.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.adopted .stripe:not([v]){background:#009cdd}
+.striped-button.rejected.is-selected:not([v]){color:#fff;background-color:#ff5e41b3}
+.striped-button.rejected.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ffdfd9}
+.striped-button.rejected .stripe:not([v]){background:#ff5e41}
+.striped-button.retracted.is-selected:not([v]){color:#fff;background-color:#ff5e41b3}
+.striped-button.retracted.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ffdfd9}
+.striped-button.retracted .stripe:not([v]){background:#ff5e41}
+.striped-button.submitted.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.submitted.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.submitted .stripe:not([v]){background:#009cdd}
+.striped-button.received.is-selected:not([v]){color:#fff;background-color:#009cddb3}
+.striped-button.received.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#ccebf8}
+.striped-button.received .stripe:not([v]){background:#009cdd}
+.striped-button.in_procedure.is-selected:not([v]){color:#fff;background-color:#333333b3}
+.striped-button.in_procedure.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#d6d6d6}
+.striped-button.in_procedure .stripe:not([v]){background:#333}
+.striped-button.suspended.is-selected:not([v]){color:#fff;background-color:#333333b3}
+.striped-button.suspended.is-hovered:not([v]):not(.is-disabled){color:#333;background-color:#d6d6d6}
+.striped-button.suspended .stripe:not([v]){background:#333}
+
+
+.search-field:not([v]){background-color:#fff;border:1px solid #333;outline:none;width:100%;height:40px;padding:12px 14px;font-size:14px;line-height:27px}
+.search-field.search-field--has-icon:not([v]){background-image:url(icons/search.svg);background-position:right 9px center;background-repeat:no-repeat;background-size:18px 18px;padding:6px 30px 6px 9px}
+.search-field:not([v])::placeholder{color:#333333b3}
+
+
+.session_voting:not([v]){margin:12px 0;padding:0}
+.session_voting:not([v]):first-child{margin-top:0}
+.single_voting:not([v]){margin-bottom:0;position:relative}
+.single_voting .vote-badges:not([v]){z-index:2;position:absolute;top:-8px;left:2px}
+.single_voting .vote-badges .fire-badge:not([v]),.single_voting .vote-badges .hand-badge:not([v]),.single_voting .vote-badges .lightning-badge:not([v]){width:31px;height:31px;margin-right:2px;display:inline-block;position:relative}
+.single_voting .vote-badges .fire-badge:not([v]):before,.single_voting .vote-badges .hand-badge:not([v]):before,.single_voting .vote-badges .lightning-badge:not([v]):before{position:absolute;inset:0 auto auto 0}
+.single_voting .session_votes .progress.smallbar:not([v]){height:15px}
+.single_voting .session_votes:not([v]){margin:15px 0 10px;font-size:30px;line-height:40px}
+.single_voting .session_votes .type:not([v]){text-transform:uppercase;font-size:14px;line-height:20px}
+@media (width<=767px){.single_voting .session_votes .type:not([v]){font-size:10px}
+}
+.single_voting .accepted:not([v]){height:95px;line-height:normal}
+.single_voting .accepted p:not([v]){text-align:center;margin:6px 0 0;line-height:30px;position:relative;top:50%;transform:translateY(-50%)}
+.single_voting .accepted p .parlaicon-unknown:not([v]){background-position:50%;background-repeat:no-repeat;background-size:contain;width:24px;height:28px}
+.single_voting .accepted p .parlaicon-unknown:not([v]):before{content:"?";color:#333;font-family:sans-serif;font-size:1.2em;font-weight:900}
+.single_voting .session_title:not([v]){flex-direction:column;justify-content:center;height:95px;margin:3px 0;display:flex}
+@media (width<=767px){.single_voting .session_title:not([v]){margin-top:15px;margin-bottom:10px}
+}
+.single_voting .session_title p:not([v]){-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;margin:6px 0;font-size:14px;font-weight:300;line-height:1.4;display:-webkit-box;overflow:hidden}
+.single_voting a:not([v]):hover{color:#197197;background-color:#d9e7ed;text-decoration:none}
+@media (width<=991px){.single_voting .session_title:not([v]){height:93px}
+.single_voting .accepted:not([v]){height:60px}
+.border-left:not([v]){border-left:none}
+.single_voting:not([v]){padding-bottom:15px}
+.single_voting .icon-col:not([v]){float:left;margin-top:18px;margin-left:15px;margin-right:15px}
+}
+@media (width<=767px){.single_voting .session_title:not([v]){height:80px;margin:15px 0}
+.single_voting .session_title p:not([v]){max-height:80px;margin:0;overflow:hidden}
+.single_voting .session_votes:not([v]){margin:15px 0}
+.single_voting .session_votes .row:not([v]){font-size:21px}
+.border-left:not([v]){border-left:none;padding-inline:0}
+.single_voting:not([v]){padding-bottom:0}
+.single_voting .icon-col:not([v]){margin-top:21px}
+}
+
+
+.documents:not([v]){height:453px;margin-top:13px;overflow-y:auto}
+.documents .section-name:not([v]){background-color:#f0f0f0;padding:10px;font-weight:700}
+.documents .links:not([v]){margin:0;padding:0;list-style:none}
+.documents .links .link:not([v]){border-bottom:1px solid #f0f0f0;align-items:center;padding:15px 0;font-size:16px;list-style:none;display:flex}
+.documents .links .link:not([v]):last-child{border-bottom:0}
+.documents .links .link .icon:not([v]){padding:12px;display:flex}
+
+
+.legislation-documents:not([v]) .documents{height:544px;margin-top:0}
+
+
+.group-attendance:not([v]){min-height:180px;margin-bottom:20px;position:relative}
+
+
+.party-grid:not([v]){grid-template-columns:auto 60px minmax(50%,85%);align-items:center;gap:10px;display:grid}
+@media (width<=767px){.party-grid:not([v]){grid-template-columns:1fr;gap:0}
+}
+.party-grid .grid-item:not([v]){font-family:Roboto,sans-serif;font-size:18px;line-height:1.1}
+@media (width<=767px){.party-grid .grid-item:not([v]){font-size:14px;line-height:1.3}
+}
+.party-grid .grid-item.chart-label:not([v]){font-weight:300}
+.party-grid .grid-item.chart-label .party-name:not([v]){margin-right:20px}
+@media (width<=767px){.party-grid .grid-item.chart-label .party-name:not([v]){margin-right:0}
+}
+.party-grid .grid-item.chart-percent:not([v]){text-align:right;font-weight:500}
+@media (width<=767px){.party-grid .grid-item.chart-percent:not([v]){text-align:left}
+.party-grid .grid-item.chart:not([v]){margin-bottom:10px}
+}
 
 
 /* Kartica vote/single, omejeno na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine) */
