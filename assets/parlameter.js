@@ -11,8 +11,9 @@ const url = {
   home: () => 'index.html',
   legislation: hash => 'zakonodaja.html' + (hash ? '#' + hash : ''),
   law: id => `zakon.html?id=${encodeURIComponent(id)}`,
-  sessions: () => `${SITE}/seje`,
-  session: id => `${SITE}/seja/${id}`,
+  sessions: () => 'seje.html',
+  /* seja: pri nas je za zdaj le zavihek Glasovanja; seje brez glasovanj vodijo na izvirnik */
+  session: s => s && typeof s === 'object' ? (s.has_votes ? `seja.html?id=${encodeURIComponent(s.id)}` : `${SITE}/seja/${s.id}`) : `${SITE}/seja/${s}`,
   sessionTab: (id, tab) => tab === 'glasovanja' ? `seja.html?id=${encodeURIComponent(id)}` : `${SITE}/seja/${id}/${tab}`,
   vote: (sid, vid) => `glasovanje.html?id=${encodeURIComponent(vid)}`,
   member: slug => `${SITE}/poslanec/${slug}`,

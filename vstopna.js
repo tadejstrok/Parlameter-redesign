@@ -84,7 +84,7 @@ async function loadSessions(mandate) {
       const org = s.organizations?.[0]?.name || '';
       const votes = s.votes ? nplural(s.votes, GLAS) : '<span class="muted">še ni glasovanj</span>';
       const laws = lr && lr.length ? nplural(lr.length, PRED) : '<span class="muted">–</span>';
-      return `<tr><td><a class="sname" href="${url.session(s.id)}">${esc(s.name)}</a>${s.date.slice(0, 10) === todayISO ? '<span class="today">DANES</span>' : ''}
+      return `<tr><td><a class="sname" href="${url.session(s)}">${esc(s.name)}</a>${s.date.slice(0, 10) === todayISO ? '<span class="today">DANES</span>' : ''}
         <div class="sorg">${esc(org)}${KIND[s.classification] ? ' · ' + KIND[s.classification] : ''}</div></td>
         <td class="num" data-l="Začetek">${fmtDate(s.date)}${s.start_time ? fmtTime(s.start_time) : ''}</td>
         <td class="num" data-l="Glasovanja">${votes}</td><td class="num" data-l="Zakoni in akti">${laws}</td>

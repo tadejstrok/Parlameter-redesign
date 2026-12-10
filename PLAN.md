@@ -1,6 +1,6 @@
 # Načrt: celoten redesign parlameter.si
 
-Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) in **seja z zavihkom Glasovanja** (`seja.html?id=`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihkom Glasovanja** (`seja.html?id=`) in **seznam sej** (`seje.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
 
 ## 1. Kaj vse ima parlameter.si
 
@@ -11,7 +11,7 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | **Vstopna** ✅ | `/` | misc/seats, misc/sessions, misc/legislation, legislation/procedure, legislation/votes |
 | **Zakonodaja** | `/zakonodaja` ✅ | misc/legislation |
 | | `/zakonodaja/:id` ✅ (`zakon.html?id=`, po zgledu `/zakonodaja/new/:id`) | legislation/info, legislation/procedure, legislation/summary, legislation/votes, legislation/documents |
-| **Seje** | `/seje` | misc/sessions |
+| **Seje** | `/seje` ✅ (`seje.html`) | misc/sessions |
 | | `/seja/:id/glasovanja` ✅ (`seja.html?id=`); ostali zavihki (zakonodaja, dnevni red, transkript, zapisnik) še ne | session/single, session/group-attendance, session/votes |
 | | `/seja/:id/glasovanje/:vid` ✅ (`glasovanje.html?id=`) | vote/single |
 | | `/seja/:id/dnevni-red` | session/agenda-items |

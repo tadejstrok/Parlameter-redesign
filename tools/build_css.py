@@ -9,16 +9,21 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'vir-css')
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'assets', 'parlameter-kartice.css')
 lines = open(src + '/style_split.css', encoding='utf-8').read().split('\n')
-ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821)]
+ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588)]
 parts = ['/* Izvlečeno iz https://files.parlameter.si/scss/style.css (Danes je nov dan, Unlicense) */']
 for a,b in ranges:
     parts += lines[a-1:b]
 base = '\n'.join(parts)
 base = base.replace('url(/icons/', 'url(icons/')
-comps = ['common-CFrqyOt_','info-CSUukZ8R','procedure-CVA6kAPq','summary-CObHJl4z','EmptyState-BSH-3TMs','votes-BUWkloUy','ScrollShadow-DS62bp0F','StripedButton-B8Ic15HJ','SearchField-Qm0XgI8U','VoteListItem-CZts76lr','Documents-C_vLQhR1','documents-D2HdBawR','group-attendance-l-rxNRtv','AttendanceByGroups-Cm2uxlaf']
+comps = ['common-CFrqyOt_','info-CSUukZ8R','procedure-CVA6kAPq','summary-CObHJl4z','EmptyState-BSH-3TMs','votes-BUWkloUy','ScrollShadow-DS62bp0F','StripedButton-B8Ic15HJ','SearchField-Qm0XgI8U','VoteListItem-CZts76lr','Documents-C_vLQhR1','documents-D2HdBawR','group-attendance-l-rxNRtv','AttendanceByGroups-Cm2uxlaf','BlueButtonList-DW51FgI5','Pagination-DRcfc2mG','SearchDropdown-DDJ04DpB','SortableTable-C2-_X3bv','sessions-DxdoIUng']
 cs = ['/* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */']
 for c in comps:
     t = open(f'{src}/{c}.css', encoding='utf-8').read()
+    if c.startswith('SearchDropdown'):
+        # komponenta vsebuje tudi splošna pravila (body, a:focus ...), ki zaradi data-v veljajo le znotraj nje:
+        # obdržimo samo pravila za izbirnik
+        t = t.replace('.up[data-v', '.search-dropdown-options.up[data-v')
+        t = ''.join(r + '}' for r in t.split('}') if 'search-dropdown' in r.split('{')[0])
     # oznako data-v nadomesti selektor enake specifičnosti, ki vedno velja (noben element nima atributa v)
     t = re.sub(r'\[data-v-[0-9a-f]+\]', ':not([v])', t)
     t = t.replace('url(https://files.parlameter.si/icons/', 'url(icons/')
