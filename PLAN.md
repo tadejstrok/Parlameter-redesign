@@ -10,7 +10,7 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 |---|---|---|
 | **Vstopna** ✅ | `/` | misc/seats, misc/sessions, misc/legislation, legislation/procedure, legislation/votes |
 | **Zakonodaja** | `/zakonodaja` ✅ | misc/legislation |
-| | `/zakonodaja/:id` ✅ (`zakon.html?id=`) | legislation/single, legislation/procedure, legislation/votes, legislation/documents |
+| | `/zakonodaja/:id` ✅ (`zakon.html?id=`, po zgledu `/zakonodaja/new/:id`) | legislation/info, legislation/procedure, legislation/summary, legislation/votes, legislation/documents |
 | **Seje** | `/seje` | misc/sessions |
 | | `/seja/:id` (glasovanja) | session/votes |
 | | `/seja/:id/glasovanje/:vid` | vote/single |
@@ -44,12 +44,16 @@ Zdaj ima vsaka od obeh strani svoj CSS in JS. Pri 25 straneh to ne bo vzdržno, 
 
 ## 3. Vrstni red faz
 
-Vsaka faza gre po istem postopku: **osnutek na platnu Claude Design (namizje + mobilno) → tvoj pregled → izvedba z živimi podatki → preverjanje v brskalniku (namizje, mobilno) → objava na Pages.**
+**Odločitev (10. 12. 2026):** vse nadaljnje strani so **zveste kopije trenutnega parlameter.si** – ista razporeditev kartic, besedila, ikone in slogi; brez lastnih oblikovnih rešitev. Vstopna stran in seznam zakonodaje ostaneta prenovljeni. Stran zakona sledi novi različici `parlameter.si/zakonodaja/new/:id`.
+
+Vsaka faza gre po istem postopku: **pregled strani na parlameter.si (oznake HTML, slogi, podatkovne kartice) → izvedba z živimi podatki in istimi slogi → primerjava z izvirnikom v brskalniku (namizje, mobilno) → objava na Pages.**
+
+Slogi kartic so v `assets/parlameter-kartice.css`, izvlečeni iz `files.parlameter.si/scss/style.css` in slogov komponent (`files.parlameter.si/assets/*.css`); koda Parlametra je pod licenco Unlicense. Za nove strani se ta datoteka dopolni z njihovimi komponentami.
 
 | Faza | Kaj | Zakaj v tem vrstnem redu |
 |---|---|---|
 | 0 ✅ | Temelji (zgoraj) | brez tega se vsaka nova stran podvaja |
-| 1 ✅ | **Posamezni zakon** | seznam zakonodaje in vstopna stran že vodita nanj; indikator faz in vrstica glasovanja sta že narejena |
+| 1 ✅ | **Posamezni zakon** (po zgledu `/zakonodaja/new/8729`) | seznam zakonodaje in vstopna stran že vodita nanj |
 | 2 | **Seje**: seznam sej, seja z zavihki, posamezno glasovanje | glasovanje je jedro Parlametra; vstopna stran kaže zadnje seje |
 | 3 | **Poslanci**: seznam in profil (pregled, glasovanja, govori) | glasovanje vodi do poslancev |
 | 4 | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
