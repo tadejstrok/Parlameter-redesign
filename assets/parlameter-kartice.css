@@ -500,7 +500,7 @@ textarea.form-control:not([v]){resize:vertical}
 .legislation-summary .summary-info .date:not([v]){font-weight:600}
 
 
-.empty:not([v]){position:absolute;inset:0}
+div.empty:not([v]){position:absolute;inset:0}
 .empty .circle:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 44px;background-repeat:no-repeat;background-size:73.3333px;border-radius:50%;width:220px;height:220px;padding:137.5px 27.5px 0;font-size:17px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 110px);left:calc(50% - 110px)}
 .empty .circle.small:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 36px;background-repeat:no-repeat;background-size:60px;border-radius:50%;width:180px;height:180px;padding:112.5px 22.5px 0;font-size:13.9091px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 90px);left:calc(50% - 90px)}
 @media (width<=767px){.empty .circle:not([v]),.empty .circle.small:not([v]){text-align:center;background-color:#f1f5f7;background-position:50% 30px;background-repeat:no-repeat;background-size:50px;border-radius:50%;width:150px;height:150px;padding:93.75px 18.75px 0;font-size:11.5909px;font-style:italic;line-height:1.1;position:absolute;top:calc(50% - 75px);left:calc(50% - 75px)}
@@ -714,7 +714,7 @@ textarea.form-control:not([v]){resize:vertical}
 .barchartcontainer:not([v]){flex-flow:row;align-content:space-between;align-items:center;display:flex}
 .value:not([v]){background-color:#fff;flex:0 0 74px;width:74px;font-size:16px;line-height:18px;display:flex}
 .barcontainer:not([v]){flex:1;display:flex}
-.bar:not([v]){background-color:#009cdd;flex-wrap:nowrap;width:100%;height:18px;transition:width .6s;display:flex}
+div.bar:not([v]){background-color:#009cdd;flex-wrap:nowrap;width:100%;height:18px;transition:width .6s;display:flex}
 .card-seznam-zakonov .session-list .item:not([v]){padding:0}
 .card-seznam-zakonov .session-list .headers:not([v]){margin-left:0}
 .card-seznam-zakonov .session-list .headers .column:not([v]){text-align:left;color:#333;padding:0 15px}

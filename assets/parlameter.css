@@ -50,7 +50,7 @@ nav.main a{color:#333}nav.main a[aria-current]{color:#0a7db3}
 .stp.big small{font-size:14px;white-space:normal;text-align:center;padding:0 6px}
 
 /* ---------- izid glasovanja ---------- */
-.bar{display:flex;height:7px;background:#eee}
+div.bar{display:flex;height:7px;background:#eee}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:11px;color:#555;margin-top:6px}
 .nums b{font-size:17px;font-weight:400;color:#222;margin-right:3px}
 

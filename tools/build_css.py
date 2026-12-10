@@ -42,6 +42,10 @@ for c in comps:
         t = re.sub(r'anchor-scope:[^;]*;', '', t)
         t = re.sub(r'anchor-name:[^;]*;', '', t)
     t = t.replace('.session-logo:not([v]){margin-left:0}', '.card-header .session-logo:not([v]){margin-left:0}')
+    # stolpec tabele (SortableTable) ne sme veljati za <rect class="bar"> v grafih SVG: CSS širina in višina bi prepisali atributa
+    t = t.replace('.bar:not([v]){', 'div.bar:not([v]){')
+    # prazno stanje kartice (EmptyState) ne sme veljati za prazen seznam izbirnika (ul.search-dropdown-options.empty), ki bi sicer prekril vnosno polje
+    t = t.replace('.empty:not([v]){position:absolute', 'div.empty:not([v]){position:absolute')
     cs.append(t)
 comp = '\n'.join(cs).replace('}', '}\n')
 
