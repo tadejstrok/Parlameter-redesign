@@ -253,6 +253,39 @@
 .search-dropdown-options li.disabled{opacity:.5;cursor:not-allowed}
 .search-dropdown-options li:not(:last-of-type):not(.selected){border-bottom:1px solid #f0f0f0}
 .search-dropdown-options li .search-dropdown-label{flex:1}
+.legislation-list{flex-direction:column;list-style:none;margin:0;padding:0}
+.legislation-list .loader{padding:10px 0;text-align:center}
+.legislation-list .loader .nalagalnik{height:300px}
+.legislation-list .column.district,.legislation-list .column.optional{display:none}
+@media(min-width:768px){.legislation-list .column.district,.legislation-list .column.optional{display:block}
+}
+.legislation-list .headers{margin-left:0}
+.legislation-list .headers .column{color:#c8c8c8;cursor:pointer;font-size:14px;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.legislation-list .headers .column:first-child,.legislation-list .item .column.name,.legislation-list .person .column.name{text-align:left}
+.legislation-list .item,.legislation-list .person{border-bottom:1px solid #f0f0f0;padding:8px 0}
+.legislation-list .item:last-child,.legislation-list .person:last-child{border:none}
+.legislation-list .item .column.image,.legislation-list .item .column.portrait,.legislation-list .person .column.image,.legislation-list .person .column.portrait{flex:none;margin:0}
+.legislation-list .item .column.image img,.legislation-list .item .column.portrait img,.legislation-list .person .column.image img,.legislation-list .person .column.portrait img{height:0;width:0}
+.legislation-list .item .column.large-number,.legislation-list .person .column.large-number{flex:none;font-size:36px;font-weight:500}
+.legislation-list .item .column .outcome,.legislation-list .person .column .outcome{justify-content:left;margin-right:16px;align-items:center;display:flex;font-size:13px;font-weight:700;line-height:13px;text-align:left}
+.legislation-list .item .column .outcome .text,.legislation-list .person .column .outcome .text{color:#333;font-size:18px;font-weight:300;margin-left:16px}
+.legislation-list .item .column .outcome i,.legislation-list .person .column .outcome i{background-position:50%;background-repeat:no-repeat;background-size:28px;width:29px;font-size:25px;line-height:34px}
+.legislation-list .item .column .outcome i.glyphicon,.legislation-list .person .column .outcome i.glyphicon{font-size:29px}
+.legislation-list .item .column .outcome i.glyphicon-ok,.legislation-list .person .column .outcome i.glyphicon-ok{color:#009cdd}
+.legislation-list .item .column .outcome i.glyphicon-remove,.legislation-list .person .column .outcome i.glyphicon-remove{color:#ff5e41}
+@media(max-width:767px){.legislation-list .headers{margin-left:0}
+.legislation-list .item,.legislation-list .person{padding:6px 0}
+.legislation-list .item .column.image,.legislation-list .item .column.portrait,.legislation-list .person .column.image,.legislation-list .person .column.portrait{margin:0}
+.legislation-list .item .column.image img,.legislation-list .item .column.portrait img,.legislation-list .person .column.image img,.legislation-list .person .column.portrait img{height:0;width:0}
+.legislation-list .item .column.large-number,.legislation-list .person .column.large-number{font-size:30px}
+}
+.legislation-list .item{padding:20px 0}
+.legislation-list .legislation-list{padding:0 15px}
+.legislation-list .outcome{margin-right:0!important}
+.legislation-list .outcome .text{padding-top:5px}
+.legislation-list .column{text-align:left!important}
+.legislation-list .column:first-child{flex:2}
+.legislation-list .column:last-child{padding-right:0;margin-left:50px}
 /* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */
 .card-back-info:not([v]){max-width:600px;margin:0 auto}
 :not([v]) .card-back-info h1,:not([v]) .card-back-info h2,:not([v]) .card-back-info h3,:not([v]) .card-back-info h4,:not([v]) .card-back-info h5,:not([v]) .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
@@ -558,6 +591,42 @@ textarea.form-control:not([v]){resize:vertical}
 }
 :not([v]) .session-list .item .column.organization,:not([v]) .session-list .headers .column.organization{text-align:left}
 :not([v]) .session-list .headers .column.date--start,:not([v]) .session-list .headers .column.date--end{white-space:normal}
+
+
+.buttons-row:not([v]){margin-top:14px}
+.legislation-list-container .filters:not([v]){justify-content:space-between;margin-bottom:12px;padding-bottom:12px;display:flex}
+@media (width<=767px){.legislation-list-container .filters:not([v]){flex-wrap:wrap}
+}
+@media (width>=768px){.legislation-list-container .filters .filter:not([v]){margin-right:10px}
+}
+@media (width<=767px){.legislation-list-container .filters .filter:not([v]){width:100%}
+}
+.legislation-list-container .filters .filter:not([v]):last-child{margin-right:0}
+.legislation-list-container .filters .filter-label:not([v]){height:20px;overflow:hidden}
+.legislation-list-container .filters .text-filter:not([v]){flex-basis:100%}
+@media (width>=768px){.legislation-list-container .filters .text-filter:not([v]){flex-grow:0;flex-basis:50%}
+}
+.legislation-list-container .filters .buttons-filter:not([v]){justify-content:flex-end;align-items:flex-end;gap:3px;display:flex}
+@media (width<=767px){.legislation-list-container .filters .buttons-filter:not([v]){justify-content:center;margin-top:10px}
+}
+.legislation-list-container .filters .buttons-filter .striped-button:not([v]){padding-inline:8px}
+@media (width<=767px){.legislation-list-container .filters .buttons-filter .striped-button:not([v]){flex:1;padding:0}
+}
+.legislation-list-container:not([v]) .legislation-list .column{margin:0}
+.legislation-list-container:not([v]) .legislation-list .column.epa-col{flex:0 0 80px;margin-left:30px}
+@media (width<=767px){.legislation-list-container:not([v]) .legislation-list .column.epa-col{display:none}
+}
+.legislation-list-container:not([v]) .legislation-list .column.date-col{flex:0 0 100px;margin-left:30px}
+@media (width<=767px){.legislation-list-container:not([v]) .legislation-list .column.date-col{display:none}
+}
+.legislation-list-container:not([v]) .legislation-list .column.status-col{flex:0 0 150px;margin-left:30px}
+.legislation-list-container:not([v]) .legislation-list .column.status-col .parlaicon{flex-shrink:0}
+@media (width<=767px){.legislation-list-container:not([v]) .legislation-list .column.status-col{flex:.45}
+.legislation-list-container:not([v]) .legislation-list .column.status-col .outcome .text{display:none}
+}
+.legislation-list-container:not([v]) .legislation-list .headers .column.date-col{white-space:normal}
+.legislation-list-container:not([v]) .legislation-list .item .column.name-col{font-family:Roboto Slab,sans-serif;font-size:14px}
+.legislation-list-container:not([v]) .legislation-list .item .column.name-col a{margin-left:-.3em;padding:.15em .3em;display:inline-block}
 
 
 /* Kartica vote/single, omejeno na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine) */

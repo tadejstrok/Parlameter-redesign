@@ -111,5 +111,22 @@ function voteItem(v, sessionId) {
       </div></a></div></div>`;
 }
 
-Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem});
+/* ---------- strani (parlacards: _components/Pagination.vue); povezave nosijo data-page ---------- */
+function pagesDisplay(page, pages) {
+  const all = Array.from({length: pages}, (_, i) => i + 1);
+  if (pages <= 7) return all;
+  if (page <= 4) return [...all.slice(0, 5), -1, ...all.slice(-1)];
+  if (pages - page < 4) return [...all.slice(0, 1), -1, ...all.slice(-5)];
+  return [1, -1, page - 1, page, page + 1, -2, pages];
+}
+function pagination(page, count, perPage) {
+  if (count <= perPage) return '';
+  const pages = Math.ceil(count / perPage);
+  return `<nav class="pagination-container" aria-label="Strani"><ul class="pagination">
+      <li class="prev${page === 1 ? ' disabled' : ''}"><a href="#" aria-label="Prejšnja stran" data-page="${page - 1}"><span aria-hidden="true">«</span></a></li>` +
+    pagesDisplay(page, pages).map(n => `<li class="${n === page ? 'active' : ''}">${n < 0 ? '<span class="separator">...</span>' : `<a href="#" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</a>`}</li>`).join('') +
+    `<li class="next${page >= pages ? ' disabled' : ''}"><a href="#" aria-label="Naslednja stran" data-page="${page + 1}"><span aria-hidden="true">»</span></a></li></ul></nav>`;
+}
+
+Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem, pagination});
 })();

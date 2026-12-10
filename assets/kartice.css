@@ -41,7 +41,7 @@ main.bs .col-xs-offset-1{margin-left:8.33333%}
 @media (max-width:767px){main.bs .hidden-xs{display:none!important}}
 @media (min-width:768px){main.bs .visible-xs{display:none!important}}
 main.bs .btn{display:inline-block;text-align:center;vertical-align:middle;cursor:pointer;text-decoration:none}
-main.bs input,main.bs button,main.bs select,main.bs textarea{font-family:inherit;font-size:inherit;line-height:inherit}
+main.bs input,main.bs button,main.bs select,main.bs textarea{color:inherit;font-family:inherit;font-size:inherit;line-height:inherit}
 main.bs img{vertical-align:middle}
 }
 /* prilagoditve zunaj plasti */

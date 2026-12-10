@@ -25,13 +25,6 @@ const firstTab = () => st.tab === st.tabs[0]?.id;
 const sessionName = s => s.joint_data?.length ? 'Skupna seja: ' + s.joint_data.map(j => j.name).join(', ') : s.name;
 
 /* ---------- tabela (SortableTable) in strani (Pagination) ---------- */
-function pagesDisplay(page, pages) {
-  const all = Array.from({length: pages}, (_, i) => i + 1);
-  if (pages <= 7) return all;
-  if (page <= 4) return [...all.slice(0, 5), -1, ...all.slice(-1)];
-  if (pages - page < 4) return [...all.slice(0, 1), -1, ...all.slice(-5)];
-  return [1, -1, page - 1, page, page + 1, -2, pages];
-}
 function renderList(sessions) {
   const org = !firstTab();
   const head = `<li class="headers"><div class="column name no-sort${st.order === 'desc' ? ' reverse' : ''}"><span>Ime</span></div>` +
@@ -42,11 +35,7 @@ function renderList(sessions) {
     <div class="column name no-sort"><a href="${url.session(s)}" class="funblue-light-hover">${esc(sessionName(s))}</a></div>
     <div class="column date">${s.start_time ? fmtDate(s.start_time) : ' '}</div>` +
     (org ? `<div class="column organization optional">${esc((s.organizations || []).map(o => o.name).join(', '))}</div>` : '') + '</li>').join('');
-  const pages = Math.ceil(st.count / PER_PAGE);
-  const nav = st.count > PER_PAGE ? `<nav class="pagination-container" aria-label="Strani"><ul class="pagination">
-      <li class="prev${st.page === 1 ? ' disabled' : ''}"><a href="#" aria-label="Prejšnja stran" data-page="${st.page - 1}"><span aria-hidden="true">«</span></a></li>` +
-    pagesDisplay(st.page, pages).map(n => `<li class="${n === st.page ? 'active' : ''}">${n < 0 ? '<span class="separator">...</span>' : `<a href="#" data-page="${n}"${n === st.page ? ' aria-current="page"' : ''}>${n}</a>`}</li>`).join('') +
-    `<li class="next${st.page >= pages ? ' disabled' : ''}"><a href="#" aria-label="Naslednja stran" data-page="${st.page + 1}"><span aria-hidden="true">»</span></a></li></ul></nav>` : '';
+  const nav = PM.pagination(st.page, st.count, PER_PAGE);
   front.innerHTML = (sessions.length ? `<ul class="session-list">${head}${rows}</ul>` : `<div class="empty-container">${empty('Brez zadetkov.')}</div>`) + nav;
 }
 function load(scroll) {

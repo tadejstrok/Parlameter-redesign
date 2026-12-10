@@ -12,9 +12,10 @@ const url = {
   legislation: hash => 'zakonodaja.html' + (hash ? '#' + hash : ''),
   law: id => `zakon.html?id=${encodeURIComponent(id)}`,
   sessions: () => 'seje.html',
-  /* seja: pri nas je za zdaj le zavihek Glasovanja; seje brez glasovanj vodijo na izvirnik */
-  session: s => s && typeof s === 'object' ? (s.has_votes ? `seja.html?id=${encodeURIComponent(s.id)}` : `${SITE}/seja/${s.id}`) : `${SITE}/seja/${s}`,
-  sessionTab: (id, tab) => tab === 'glasovanja' ? `seja.html?id=${encodeURIComponent(id)}` : `${SITE}/seja/${id}/${tab}`,
+  /* seja: pri nas sta zavihka Zakonodaja in Glasovanja (seja.html brez zavihka odpre privzetega, kot izvirnik);
+     seje brez obojega in ostali zavihki vodijo na izvirnik */
+  session: s => s && typeof s === 'object' ? (s.has_votes || s.has_legislation ? `seja.html?id=${encodeURIComponent(s.id)}` : `${SITE}/seja/${s.id}`) : `${SITE}/seja/${s}`,
+  sessionTab: (id, tab) => ['zakonodaja', 'glasovanja'].includes(tab) ? `seja.html?id=${encodeURIComponent(id)}&zavihek=${tab}` : `${SITE}/seja/${id}/${tab}`,
   vote: (sid, vid) => `glasovanje.html?id=${encodeURIComponent(vid)}`,
   member: slug => `${SITE}/poslanec/${slug}`,
   party: slug => `${SITE}/poslanska-skupina/${slug}`,
