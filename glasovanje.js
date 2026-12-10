@@ -17,7 +17,7 @@ const INFO = `<h1>Pregled posameznega glasovanja na seji.</h1>
 <p>Drugi zavihek prikazuje glasove poslanskih skupin. Na koncu vsake vrstice je izpisan večinski glas poslanske skupine, gumbi z vrednostmi glasovnic pa odpirajo sezname poslank in poslancev, ki so oddali tak glas.</p>
 <p>Tretji zavihek rezultat izpiše glede na stran vlade. Ponovno je na koncu vsake vrstice izpisan večinski glas, gumbi z vrednostmi glasovnic pa odpirajo sezname poslank in poslancev, ki so oddali tak glas.</p>
 <p>Za pravilnost rezultatov glasovanja skrbimo po najboljših močeh, a je predvsem pri vzdržanih in odsotnih glasovih ne moremo zagotavljati. Prisotnost poslank in poslancev se na sejah DZ ne preverja na vsakem glasovanju, zato se lahko zgodi, da je bila oseba vzdržana, pa je zaradi manjka podatkov v dokumentu z rezultati glasovanja, ki ga uporabljamo kot vir, na Parlametru ta oseba prikazana kot odsotna (rezultat: ni glasoval oz. glasovala).</p>
-<p>Nabor glasovanj pridobivamo s spletnega mesta DZ RS.</p>`;
+<p>Nabor glasovanj pridobivamo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p>`;
 
 /* ---------- pomožni gradniki ---------- */
 const cls = o => String(o || '').replace(/ /g, '-');

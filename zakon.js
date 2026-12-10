@@ -35,12 +35,28 @@ const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 
 const DOTS = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 49 14" aria-hidden="true"><circle cx="6.667" cy="6.667" r="5.833" stroke-width="1.667"/><circle cx="24.167" cy="6.667" r="5.833" stroke-width="1.667"/><circle cx="41.667" cy="6.667" r="5.833" stroke-width="1.667"/></svg>';
 const CROSS = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 134 134" aria-hidden="true"><path d="M0 21L21 0l46 46 46-46 21 21-47 46 47 46-21 21-46-47-46 47-21-21 46-46z"/></svg>';
 
+/* Besedila Info: parlameter.si ima pri teh petih karticah samo »TODO«, zato so napisana na novo v slogu izvirnika. */
+const DZ = '<a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>';
 const INFO = {
-  'legislation/info': 'Osnovni podatki o predlogu: vrsta akta, številka EPA, predlagatelj, vrsta postopka in datum začetka postopka.',
-  'legislation/procedure': 'Faze zakonodajnega postopka, ki jih je predlog že prestal, in faze, ki ga še čakajo.',
-  'legislation/summary': 'Povzetek je samodejno ustvarjen iz besedila dokumentov predloga z velikim jezikovnim modelom in je lahko nenatančen.',
-  'legislation/votes': 'Vsa glasovanja v državnem zboru in na delovnih telesih, povezana s predlogom.',
-  'legislation/documents': 'Dokumenti predloga, razvrščeni po fazah postopka. Povezave vodijo na spletno stran državnega zbora.'
+  'legislation/info': `<h1>Pregled osnovnih informacij o izbranem zakonu ali aktu.</h1>
+<p>Kartica izpiše vrsto akta, številko EPA (evidenca parlamentarnega akta), predlagatelja, vrsto postopka in datum začetka postopka. Podatek, ki ga za izbrani predlog nimamo, izpustimo.</p>
+<p>Podatke pridobivamo s spletnega mesta ${DZ}.</p>`,
+  'legislation/procedure': `<h1>Potek obravnave izbranega zakona ali akta v DZ.</h1>
+<p>Na vrhu kartice je izpisana vrsta postopka, pod njo pa so po vrsti nanizane faze zakonodajnega postopka. Kljukica označuje faze, ki jih je predlog že prestal; ob njih je datum obravnave. Tri pike označujejo faze, ki ga še čakajo.</p>
+<p>Če je bil predlog zavrnjen, je faza, v kateri se je postopek končal, označena s križcem.</p>
+<p>Podatke pridobivamo s spletnega mesta ${DZ}.</p>`,
+  'legislation/summary': `<h1>Kratek povzetek vsebine izbranega zakona ali akta.</h1>
+<p>Povzetek pripravimo samodejno z velikim jezikovnim modelom iz besedila dokumentov predloga. Pod povzetkom je izpisano, kdaj in s katerim modelom je bil ustvarjen ter iz katerih dokumentov; povezave vodijo do izvirnikov.</p>
+<p>Povzetek je namenjen hitremu pregledu in je lahko nenatančen ali nepopoln, zato ne nadomešča besedila predloga.</p>
+<p>Dokumente pridobivamo s spletnega mesta ${DZ}.</p>`,
+  'legislation/votes': `<h1>Pregled vseh glasovanj, povezanih z izbranim zakonom ali aktom.</h1>
+<p>Za vsako glasovanje preštejemo vse glasove (ZA, PROTI, VZDRŽANI) ter število poslank in poslancev, ki niso glasovali. Nato izpišemo rezultat glede na najpogostejši glas ali odsotnost.</p>
+<p>Z iskalnikom lahko iščeš po naslovu glasovanja, s filtri pa izbereš prikaz samo sprejetih ali samo zavrnjenih glasovanj.</p>
+<p>Nabor glasovanj pridobivamo s spletnega mesta ${DZ}.</p>
+<p>Za pravilnost rezultatov glasovanja skrbimo po najboljših močeh, a je predvsem pri vzdržanih in odsotnih glasovih ne moremo zagotavljati. Prisotnost poslank in poslancev se na sejah DZ ne preverja na vsakem glasovanju, zato se lahko zgodi, da je bila oseba vzdržana, pa je zaradi manjka podatkov v dokumentu z rezultati glasovanja, ki ga uporabljamo kot vir, na Parlametru ta oseba prikazana kot odsotna (rezultat: ni glasoval oz. glasovala).</p>`,
+  'legislation/documents': `<h1>Seznam vseh zbranih dokumentov, vezanih na zakonodajni postopek izbranega zakona ali akta.</h1>
+<p>Dokumenti so združeni po fazah postopka, v katerih so bili objavljeni. Klik na ime dokumenta odpre izvirnik na spletnem mestu DZ RS.</p>
+<p>Podatke pridobivamo s spletnega mesta ${DZ}.</p>`
 };
 
 /* ---------- glava strani ---------- */
@@ -180,12 +196,12 @@ function notFound(msg) {
   $('cards').hidden = true;
 }
 const run = (slot, name, title, load, render, opts = {}) =>
-  PM.run(slot, {name, id, title, info: `<p>${esc(INFO[name])}</p><p>Vir podatkov: <a href="https://data.parlameter.si/v3/cards/${name}/?id=${id}" target="_blank" rel="noopener">data.parlameter.si</a>.</p>`, ...opts}, load, render);
+  PM.run(slot, {name, id, title, info: INFO[name], ...opts}, load, render);
 
 async function main() {
   if (!id || !/^\d+$/.test(id)) { notFound('Predlog ni določen.'); return; }
   let info;
-  const infoFront = PM.card('c-info', {name: 'legislation/info', id, title: 'Osnovne informacije', info: `<p>${esc(INFO['legislation/info'])}</p>`});
+  const infoFront = PM.card('c-info', {name: 'legislation/info', id, title: 'Osnovne informacije', info: INFO['legislation/info']});
   try { info = await get(`/legislation/info/?id=${id}`); }
   catch (e) {
     if (String(e.message) === '404') { notFound('Tega predloga ni v bazi Parlametra.'); return; }

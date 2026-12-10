@@ -90,3 +90,8 @@ Pregledanih 26 vrst strani pri širinah 320, 375, 768, 1024 in 1280 px ter v vse
 - **Namenoma nespremenjeno (kopija izvirnika):** bele številke strani na svetlo modrih krogih (2,2 : 1 in 3,1 : 1), aktivni zavihek (3,1 : 1), izbrani modri gumb (4,3 : 1), napisi pod slikami na strani Za medije (1,5 : 1), poudarjeni naslov vstopne strani (3,1 : 1). Točke sedežnega reda niso dosegljive s tipkovnico (poslanci so na seznamu poslancev).
 - **Hitrost:** strani ne čakajo več na `misc/seats`, preden začnejo nalagati svoje podatke; zgodnja povezava do API-ja in pisav (`preconnect`); portreti v transkriptu se nalagajo leno. Prostor za vsebino je med nalaganjem rezerviran (glavni del je visok vsaj za zaslon, kartice brez stalne višine in vrstice filtrov imajo začasno višino), zato vsebina ne skače: premik postavitve (CLS) je z 0,25–0,79 padel na približno 0.
 - **Mobilni pogled:** koraki zakonodajne sledi se na ozkem zaslonu skrčijo (šest korakov je prej segalo čez rob).
+
+## Besedila Info na hrbtni strani kartic (10. 12. 2026)
+
+Vseh 49 kartic je primerjanih z izvirnimi besedili (`parlacards/cards/_i18n/sl/**.yaml`, pretvorjenimi iz Markdowna): 43 je enakih izvirniku, pri kartici glasovanja je dodana manjkajoča povezava do DZ RS. Pet kartic strani zakona (Osnovne informacije, Obravnava, Povzetek, Glasovanja, Dokumenti) ima v izvirniku samo »TODO«, zato so besedila napisana na novo v slogu izvirnika (`INFO` v `zakon.js`). Kartice lastnega dizajna (vstopna stran, seznam zakonodaje) imajo svoja besedila; seznam zakonodaje je prirejen po izvirnem `misc/legislation`, ker ima drugačne filtre.
+
