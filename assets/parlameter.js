@@ -183,6 +183,28 @@ function stepper(status, proc, opts = {}) {
     `<ol class="stp${big ? ' big' : ''}" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
 }
 
+/* Zakonodajna sled v seznamih zakonov: celica se izriše takoj, postopek (legislation/procedure) se naloži naknadno.
+   fallback: vsebina celice, kadar zakon nima podatkov o postopku ali ima status, ki ga sled ne pozna. */
+const trailCache = new Map();
+const trailHtml = (id, status) => { const p = trailCache.get(id); return p && p.considerations && STATUS[status] ? stepper(status, p) : ''; };
+function trail(law, fallback = '') {
+  const id = law.id, st = law.status === 'adopted' ? 'enacted' : law.status || 'in_procedure';
+  if (trailCache.has(id)) return `<div class="trail">${trailHtml(id, st) || fallback}</div>`;
+  return `<div class="trail" data-trail="${id}" data-status="${esc(st)}"><div class="sk" style="width:50%;margin-bottom:10px"></div><div class="sk" style="width:90%"></div><div hidden>${fallback}</div></div>`;
+}
+function fillTrails(root = document) {
+  root.querySelectorAll('[data-trail]').forEach(el => {
+    const id = +el.dataset.trail;
+    get(`/legislation/procedure/?id=${id}`).then(d => d.results, () => null).then(p => {
+      trailCache.set(id, p);
+      if (!el.isConnected || !el.hasAttribute('data-trail')) return;
+      const h = trailHtml(id, el.dataset.status);
+      if (h) el.innerHTML = h; else { el.querySelectorAll('.sk').forEach(s => s.remove()); el.lastElementChild.hidden = false; }
+      el.removeAttribute('data-trail');
+    });
+  });
+}
+
 /* ---------- glasovanja ---------- */
 const VOTE_COLORS = {for: '#009cd9', against: '#f76144', abstain: '#8fd6f5', absent: '#0c3853'};
 function finalVote(votes) {
@@ -231,5 +253,5 @@ function chrome() {
 chrome();
 
 window.PM = {API, SITE, HOUSE, MANDATE, MANDATES, withMandate, url, $, esc, get, pad, fmtDate, fmtTime, plural, nplural, norm, skelLi, fail, stamp, seats, mandate,
-  PROC, STATUS, phaseKey, PHASE, TEMPLATE, ICON, stepper, VOTE_COLORS, finalVote, voteBlock};
+  PROC, STATUS, phaseKey, PHASE, TEMPLATE, ICON, stepper, trail, fillTrails, VOTE_COLORS, finalVote, voteBlock};
 })();

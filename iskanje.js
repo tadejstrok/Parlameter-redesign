@@ -28,7 +28,7 @@ function paged(wrapCls, listCls, path, html) {
     const st = {items: d.results || [], count: d.count ?? 0, page: 1, busy: false};
     front.innerHTML = `<div class="${wrapCls}"><div class="scroll-shadow-top"><div class="${listCls}"></div>${LOADER}</div></div>`;
     const list = front.querySelector('.scroll-shadow-top > div'), loader = front.querySelector('.nalagalnik__wrapper');
-    const draw = () => { list.innerHTML = st.items.length ? html(st.items) : empty('Brez zadetkov.'); };
+    const draw = () => { list.innerHTML = st.items.length ? html(st.items) : empty('Brez zadetkov.'); PM.fillTrails(list); };
     const more = () => {
       if (st.busy || st.items.length >= st.count) return;
       const page = ++st.page, top = list.scrollTop; st.busy = true; loader.hidden = false;
@@ -43,7 +43,7 @@ function paged(wrapCls, listCls, path, html) {
 const lawItem = law => { const status = law.status || 'in_procedure';
   return `<div class="item"><div class="column name-col"><div><a href="${url.law(law.id)}" class="funblue-light-hover">${esc(law.text)}</a></div></div>` +
     `<div class="column epa-col">${esc(law.epa ?? '')}</div>` +
-    `<div class="column result-col"><div><div class="outcome"><i class="parlaicon ${LAW_STATUS[status] ? 'vote-result--' + esc(status) : ''}"></i><div class="text">${esc(LAW_STATUS[status] || status)}</div></div></div></div></div>`; };
+    `<div class="column result-col trail-col">${PM.trail(law, `<div><div class="outcome"><i class="parlaicon ${LAW_STATUS[status] ? 'vote-result--' + esc(status) : ''}"></i><div class="text">${esc(LAW_STATUS[status] || status)}</div></div></div>`)}</div></div>`; };
 /* glasovanja po dnevih in sejah (cards/search/votes) */
 const voteDays = votes => [...groupBy(votes, v => `${(v.timestamp || v.session?.start_time || '').split('T')[0]}__${v.session?.id}`).values()].map(day =>
   `<div class="date">${fmtDay(day[0].timestamp)}, ${esc(sessionInfo(day[0].session))}</div>${day.map(v => PM.voteItem(v)).join('')}`).join('');

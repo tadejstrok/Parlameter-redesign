@@ -34,7 +34,7 @@ function renderLegislation(front, box) {
   const out = front.querySelector('.legislation-results'), q = front.querySelector('#lq'), filter = front.querySelector('.buttons-filter');
   const path = () => `/session/legislation/?id=${id}&legislation:per_page=${PER_PAGE}&legislation:page=${st.page}&text=${encodeURIComponent(st.text)}` +
     (st.classification ? `&classification=${st.classification}` : '') + `&order_by=${st.order === 'desc' ? '-' : ''}${st.sort}`;
-  const COLS = [['text', 'Ime', 'name-col'], ['epa', 'EPA', 'epa-col'], ['last_consideration', 'Zadnja obravnava', 'date-col'], ['status', 'Status', 'status-col']];
+  const COLS = [['text', 'Ime', 'name-col'], ['epa', 'EPA', 'epa-col'], ['last_consideration', 'Zadnja obravnava', 'date-col'], ['status', 'Status', 'status-col trail-col']];
   function renderFilter(classes) {
     if (st.classes) return;
     st.classes = classes.slice().sort().reverse();
@@ -59,9 +59,10 @@ function renderLegislation(front, box) {
       const status = l.status || 'in_procedure', date = l.last_consideration ? fmtDate(l.last_consideration) : 'N/A';
       return `<li class="item"><div class="column name-col"><div><a href="${url.law(l.id)}" class="funblue-light-hover">${esc(l.text)}</a></div></div>
         <div class="column epa-col">${esc(l.epa)}</div><div class="column date-col">${date}</div>
-        <div class="column status-col"><div><div class="outcome"><i class="parlaicon ${STATUS[status] ? 'vote-result--' + esc(status) : ''}"></i><div class="text">${esc(STATUS[status] || status)}</div></div></div></div></li>`;
+        <div class="column status-col trail-col">${PM.trail(l, `<div><div class="outcome"><i class="parlaicon ${STATUS[status] ? 'vote-result--' + esc(status) : ''}"></i><div class="text">${esc(STATUS[status] || status)}</div></div></div>`)}</div></li>`;
     }).join('');
     out.innerHTML = (items.length ? `<ul class="legislation-list">${head}${rows}</ul>` : `<div class="empty-container legislation-list">${empty('Brez zadetkov.')}</div>`) + PM.pagination(st.page, st.count, PER_PAGE);
+    PM.fillTrails(out);
   }
   function load(scroll) {
     const req = ++st.req;
