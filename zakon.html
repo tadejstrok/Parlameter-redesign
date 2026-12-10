@@ -6,52 +6,10 @@
 <title>Zakonodaja – Parlameter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&family=Roboto+Slab:wght@300;500;700&display=swap">
-<link rel="stylesheet" href="assets/parlameter.css?v=20261210d">
-<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261210d">
-<style>
-/* Stran zakona po zgledu parlameter.si/zakonodaja/new/:id.
-   Slogi kartic so v assets/parlameter-kartice.css (izvlečeni s parlameter.si);
-   tu je le tisto, kar tam prinaša Bootstrap 3, in nekaj prilagoditev. */
-main.bs{font-size:14px;line-height:1.42857;color:#333}
-:where(main.bs) h1,:where(main.bs) h2,:where(main.bs) h3{font-family:inherit;font-weight:500;line-height:1.1;margin:20px 0 10px}
-:where(main.bs) p{margin:0 0 10px}
-:where(main.bs) ul{margin:0 0 10px}
-:where(main.bs) b,:where(main.bs) strong{font-weight:700}
-:where(main.bs) a{color:#197197}
-:where(main.bs) code{padding:2px 4px;font-size:90%;color:#c7254e;background-color:#f9f2f4;border-radius:4px;font-family:Menlo,Monaco,Consolas,"Courier New",monospace}
-:where(main.bs) .row{margin-left:-15px;margin-right:-15px}
-:where(main.bs) .row::after,:where(main.bs) .clearfix::after{content:"";display:table;clear:both}
-:where(main.bs) [class*="col-"]{position:relative;min-height:1px;padding-left:15px;padding-right:15px}
-:where(main.bs) .col-xs-3{float:left;width:25%}
-@media (min-width:992px){
-  :where(main.bs) .col-md-1,:where(main.bs) .col-md-6,:where(main.bs) .col-md-11,:where(main.bs) .col-md-12{float:left}
-  :where(main.bs) .col-md-1{width:8.33333%}:where(main.bs) .col-md-6{width:50%}:where(main.bs) .col-md-11{width:91.66667%}:where(main.bs) .col-md-12{width:100%}
-}
-:where(main.bs) .text-center{text-align:center}
-:where(main.bs) .img-circle{border-radius:50%}
-:where(main.bs) .img-responsive{display:block;max-width:100%;height:auto}
-:where(main.bs) .show{display:block!important}
-:where(main.bs) .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
-:where(main.bs) .progress{display:flex;overflow:hidden;height:20px;margin-bottom:20px}
-:where(main.bs) .progress-bar{height:100%;flex:none}
-:where(main.bs) .form-control{display:block;width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857;color:#555;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.075)}
-:where(main.bs) textarea.form-control{height:auto;font-family:Menlo,Monaco,Consolas,monospace;font-size:12px}
-:where(main.bs) label{display:inline-block;max-width:100%;margin-bottom:5px;font-weight:400}
-/* Glyphicon ok/remove (Bootstrap) kot SVG */
-:where(main.bs) .gi{display:inline-block;width:24px;height:24px;vertical-align:middle;background:no-repeat 50%/contain}
-:where(main.bs) .gi-ok{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 337 258' fill='%23009cdd'%3e%3cpath d='M337 44L293 0 123 169 44 91 0 135l123 123L337 44z'/%3e%3c/svg%3e")}
-:where(main.bs) .gi-remove{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 134' fill='%23ff5e41'%3e%3cpath d='M0 21L21 0l46 46 46-46 21 21-47 46 47 46-21 21-46-47-46 47-21-21 46-46z'/%3e%3c/svg%3e")}
-/* gumbi namesto Vue elementov */
-:where(main.bs) button.card-circle-button-vue{border:0;padding:0}
-:where(main.bs) .card-circle-button-vue.card-exit{background-image:none}
-:where(main.bs) .card-circle-button-vue.card-exit::before{content:"×";font-weight:400}
-:where(main.bs) button.striped-button{font:inherit;color:#333}
-:where(main.bs) .striped-button.binary-for:not(.is-selected):hover{color:#333;background-color:#ccebf8}
-:where(main.bs) .striped-button.binary-against:not(.is-selected):hover{color:#333;background-color:#ffdfd9}
-:where(main.bs) .card-content-share,:where(main.bs) .card-content-embed,:where(main.bs) .card-content-info{padding-top:4px}
-:where(main.bs) .loading{position:absolute;inset:0;display:grid;place-items:center;color:#8a8a8a;font-style:italic}
-:where(main.bs) .state button{margin-left:10px}
-</style>
+<link rel="stylesheet" href="assets/parlameter.css?v=20261210f">
+<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261210f">
+<link rel="stylesheet" href="assets/kartice.css?v=20261210f">
+
 </head>
 <body>
 <div class="topbar" aria-hidden="true"></div>
@@ -81,7 +39,8 @@ main.bs{font-size:14px;line-height:1.42857;color:#333}
   </main>
   <footer class="site"></footer>
 </div>
-<script src="assets/parlameter.js?v=20261210d"></script>
-<script src="zakon.js?v=20261210d"></script>
+<script src="assets/parlameter.js?v=20261210f"></script>
+<script src="assets/kartice.js?v=20261210f"></script>
+<script src="zakon.js?v=20261210f"></script>
 </body>
 </html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seja - Glasovanje – Parlameter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&family=Roboto+Slab:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261210f">
+<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261210f">
+<link rel="stylesheet" href="assets/kartice.css?v=20261210f">
+</head>
+<body>
+<div class="topbar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="site" data-active="seje"></header>
+  <main id="main" class="bs">
+    <div class="session-container" id="session">
+      <div class="row header text-center">
+        <div class="col-lg-12">
+          <div class="media-object img-circle session-logo backgroundblue inverticoncolor">
+            <img id="s-icon" src="assets/icons/seja-neznana.svg" class="img-responsive" alt="">
+          </div>
+          <h1 id="s-name"><span class="sk" style="display:block;width:40%;height:24px;margin:4px auto"></span></h1>
+          <div class="session-extra-info">
+            <h2 id="s-org"></h2>
+            <h3 id="s-date"></h3>
+          </div>
+          <nav class="group-container-menu" aria-label="Seja"><ul class="clearfix" id="s-menu"></ul></nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12" id="c-vote"></div>
+    </div>
+  </main>
+  <footer class="site"></footer>
+</div>
+<script src="assets/parlameter.js?v=20261210f"></script>
+<script src="assets/kartice.js?v=20261210f"></script>
+<script src="glasovanje.js?v=20261210f"></script>
+</body>
+</html>

@@ -2,9 +2,8 @@
    Po zgledu parlameter.si/zakonodaja/new/:id – iste kartice, isti podatki:
    legislation/info, /procedure, /summary, /votes, /documents. */
 (() => {
-const {$, esc, get, url, fmtDate, PROC} = PM;
+const {$, esc, get, url, fmtDate, PROC, empty, failIn} = PM;
 const id = new URLSearchParams(location.search).get('id');
-const KARTICA = 'https://kartica.parlameter.si';
 
 /* prevodi s parlameter.si */
 const CLASSIFICATION = {act: 'Akt', decree: 'Odlok', law: 'Zakon'};
@@ -36,57 +35,6 @@ const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 
 const DOTS = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 49 14" aria-hidden="true"><circle cx="6.667" cy="6.667" r="5.833" stroke-width="1.667"/><circle cx="24.167" cy="6.667" r="5.833" stroke-width="1.667"/><circle cx="41.667" cy="6.667" r="5.833" stroke-width="1.667"/></svg>';
 const CROSS = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 134 134" aria-hidden="true"><path d="M0 21L21 0l46 46 46-46 21 21-47 46 47 46-21 21-46-47-46 47-21-21 46-46z"/></svg>';
 
-const empty = text => `<div class="empty"><div class="circle empty-icon">${esc(text)}</div></div>`;
-
-/* ---------- kartica: glava, vsebina, noga z gumbi Info / Vdelaj / Deli ---------- */
-function card(slot, name, title, {full = true} = {}) {
-  const el = $(slot);
-  el.innerHTML = `<div class="card-container" data-card="${name}">
-    <div class="card-header"><div class="card-header-border"></div><h1>${esc(title)}</h1></div>
-    <div class="card-content${full ? ' full' : ''}"><div class="card-content-front"><div class="loading">Nalagam …</div></div></div>
-    <div class="card-footer">
-      <button type="button" class="card-circle-button-vue card-share" data-back="share" aria-label="Deli"></button>
-      <button type="button" class="card-circle-button-vue card-embed" data-back="embed" aria-label="Vdelaj"></button>
-      <button type="button" class="card-circle-button-vue card-info" data-back="info" aria-label="Info"></button>
-    </div></div>`;
-  const box = el.firstElementChild, h1 = box.querySelector('.card-header h1');
-  const content = box.querySelector('.card-content'), front = content.firstElementChild;
-  let back = null;
-  box.querySelector('.card-footer').addEventListener('click', e => {
-    const b = e.target.closest('button[data-back]'); if (!b) return;
-    const was = b.classList.contains('card-exit');
-    box.querySelectorAll('.card-footer button').forEach(x => { x.classList.remove('card-exit'); x.setAttribute('aria-label', {share: 'Deli', embed: 'Vdelaj', info: 'Info'}[x.dataset.back]); });
-    back?.remove(); back = null; front.hidden = false; h1.textContent = title;
-    if (was) return;
-    b.classList.add('card-exit'); b.setAttribute('aria-label', 'Zapri');
-    const kind = b.dataset.back, link = `${KARTICA}/${name}/?id=${id}&locale=sl&template=`;
-    const uid = name.replace('/', '_') + '__' + id;
-    back = document.createElement('div');
-    if (kind === 'info') {
-      h1.textContent = 'Info';
-      back.className = 'card-content-info';
-      back.innerHTML = `<div class="card-back-content"><div class="card-back-info"><p>${esc(INFO[name] || '')}</p>
-        <p>Vir podatkov: <a href="https://data.parlameter.si/v3/cards/${name}/?id=${id}" target="_blank" rel="noopener">data.parlameter.si</a>.</p></div></div>`;
-    } else {
-      h1.textContent = kind === 'share' ? 'Deli' : 'Vdelaj';
-      const val = kind === 'share' ? link + 'share'
-        : `<iframe id="${uid}" frameborder="0" width="100%" style="max-width:100%;" src="${link}embed"></iframe><script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js"></script><script>iFrameResize({checkOrigin:false},'#${uid}');</script>`;
-      back.className = kind === 'share' ? 'card-content-share' : 'card-content-embed';
-      back.innerHTML = `<div class="card-back-content"><div class="${kind}-content">` +
-        (kind === 'share' ? `<label for="u-${uid}">Neposredna povezava do kartice</label><input id="u-${uid}" type="url" class="form-control share-url" readonly>`
-          : `<textarea id="u-${uid}" class="form-control" rows="5" readonly aria-label="Koda za vdelavo"></textarea>`) +
-        `<button type="button" class="btn-parlameter btn-full-width btn-blue"><span>Kopiraj</span></button></div></div>`;
-      const f = back.querySelector('.form-control'); f.value = val;
-      back.querySelector('.btn-parlameter').onclick = async ev => {
-        const s = ev.currentTarget.firstElementChild;
-        try { await navigator.clipboard.writeText(val); } catch { f.select(); document.execCommand?.('copy'); }
-        s.textContent = 'Skopirano!'; setTimeout(() => { s.textContent = 'Kopiraj'; }, 1500);
-      };
-    }
-    front.hidden = true; content.append(back);
-  });
-  return front;
-}
 const INFO = {
   'legislation/info': 'Osnovni podatki o predlogu: vrsta akta, številka EPA, predlagatelj, vrsta postopka in datum začetka postopka.',
   'legislation/procedure': 'Faze zakonodajnega postopka, ki jih je predlog že prestal, in faze, ki ga še čakajo.',
@@ -94,10 +42,6 @@ const INFO = {
   'legislation/votes': 'Vsa glasovanja v državnem zboru in na delovnih telesih, povezana s predlogom.',
   'legislation/documents': 'Dokumenti predloga, razvrščeni po fazah postopka. Povezave vodijo na spletno stran državnega zbora.'
 };
-function failIn(front, retry) {
-  front.innerHTML = '<div class="state">Podatkov ni bilo mogoče naložiti.<button type="button">Poskusi znova</button></div>';
-  front.querySelector('button').onclick = retry;
-}
 
 /* ---------- glava strani ---------- */
 function renderHead(leg) {
@@ -254,16 +198,13 @@ function notFound(msg) {
   $('result').innerHTML = `<div class="text"><a href="${url.legislation()}">Na seznam zakonodaje</a></div>`;
   $('cards').hidden = true;
 }
-function run(slot, name, title, load, render, opts) {
-  const front = card(slot, name, title, opts);
-  const go = () => { front.innerHTML = '<div class="loading">Nalagam …</div>'; return load().then(d => render(front, d), () => failIn(front, go)); };
-  return go();
-}
+const run = (slot, name, title, load, render, opts = {}) =>
+  PM.run(slot, {name, id, title, info: `<p>${esc(INFO[name])}</p><p>Vir podatkov: <a href="https://data.parlameter.si/v3/cards/${name}/?id=${id}" target="_blank" rel="noopener">data.parlameter.si</a>.</p>`, ...opts}, load, render);
 
 async function main() {
   if (!id || !/^\d+$/.test(id)) { notFound('Predlog ni določen.'); return; }
   let info;
-  const infoFront = card('c-info', 'legislation/info', 'Osnovne informacije');
+  const infoFront = PM.card('c-info', {name: 'legislation/info', id, title: 'Osnovne informacije', info: `<p>${esc(INFO['legislation/info'])}</p>`});
   try { info = await get(`/legislation/info/?id=${id}`); }
   catch (e) {
     if (String(e.message) === '404') { notFound('Tega predloga ni v bazi Parlametra.'); return; }

@@ -5,6 +5,7 @@ Osnutek prenove [Parlametra](https://parlameter.si/). Načrt za celotno stran je
 - **Vstopna stran** (`index.html`) – sestava DZ, kartice *Zadnje sprejeto*, *Zadnje v obravnavi* in *Zadnje seje*.
 - **Seznam zakonodaje** (`zakonodaja.html`) – brez stolpca EPA, status kot indikator faz postopka (v obravnavi, sprejet, zavrnjen), iskanje, filtri in številčenje strani.
 - **Posamezni zakon ali akt** (`zakon.html?id=<id>`) – kopija `parlameter.si/zakonodaja/new/:id`: osnovne informacije, obravnava, povzetek, glasovanja (iskanje, filtra Sprejet/Zavrnjen) in dokumenti.
+- **Posamezno glasovanje** (`glasovanje.html?id=<id>`) – kopija `parlameter.si/seja/:sid/glasovanje/:id`: glava seje in kartica *Glasovanje* z zavihkoma Poslanci (iskanje, filtri po glasu, krožni grafikon) in Poslanske skupine (razširljivi seznami), izvoz v CSV/JSON.
 
 Strani so statične (HTML, CSS, JavaScript brez knjižnic). Podatke ob vsakem odprtju naložijo v živo iz javnega API-ja `https://data.parlameter.si/v3/cards`.
 
@@ -12,6 +13,7 @@ Strani so statične (HTML, CSS, JavaScript brez knjižnic). Podatke ob vsakem od
 
 - `assets/parlameter.css` – skupni slogi (glava, kartice, indikator faz, izid glasovanja, stanja, noga).
 - `assets/parlameter-kartice.css` in `assets/icons/` – slogi in ikone kartic s parlameter.si (Unlicense), za strani, ki so zveste kopije izvirnika.
+- `assets/kartice.css` in `assets/kartice.js` – osnova za kopirane strani: nadomestek za Bootstrap 3 in ogrodje kartice `PM.card` (gumbi Izvozi, Deli, Vdelaj, Info).
 - `assets/parlameter.js` – skupna koda v objektu `PM`: dostop do API-ja s predpomnilnikom, datumi, slovenske množinske oblike, indikator faz, izid glasovanja, glava in noga ter `PM.url` z naslovi vseh strani (strani, ki jih prenova še nima, vodijo na parlameter.si).
 - Vsaka stran ima svoj `.html` in `.js`. Ob spremembi skupnih datotek povečaj oznako `?v=` v vseh `.html`.
 
