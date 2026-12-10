@@ -58,7 +58,7 @@ function renderGenerator() {
       <div class="blue-button-list-mobile"><div class="select"><select aria-label="Vrsta telesa">${st.tabs.map(t => `<option value="${esc(t.id)}"${t.id === st.tab ? ' selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div></div>
     </div></div>${st.bodies.length > 1 ? '<div class="col-md-5 filters"><div class="search-dropdown dropdown-filter"></div></div>' : ''}</div>`;
   const dd = gen.querySelector('.search-dropdown');
-  if (dd) dropdown(dd);
+  if (dd) PM.dropdown(dd, {items: st.bodies, placeholder: 'Izberi delovno telo', label: 'Delovna telesa', onChange: search});
 }
 function selectTab(id) {
   if (id === st.tab) return;
@@ -68,49 +68,6 @@ function selectTab(id) {
   st.sort = 'start_time'; st.order = 'desc';
   renderGenerator(); search();
 }
-function dropdown(el) {
-  const d = {filter: '', active: false, focused: -1};
-  el.innerHTML = `<div class="search-dropdown-clear" role="button" tabindex="0" aria-label="Počisti izbiro" hidden>×</div>
-    <input class="search-dropdown-input" type="text" role="combobox" aria-expanded="false" aria-controls="wb-list" aria-label="Delovna telesa" autocomplete="off">
-    <span class="search-icon-wrapper"></span><ul class="search-dropdown-options" id="wb-list" role="listbox" aria-multiselectable="true"></ul>`;
-  const input = el.querySelector('input'), list = el.querySelector('ul'), clear = el.querySelector('.search-dropdown-clear');
-  const items = () => st.bodies.filter(b => b.selected || b.label.toLowerCase().includes(d.filter.toLowerCase()))
-    .sort((a, b) => a.selected === b.selected ? a.label.localeCompare(b.label, 'sl') : a.selected ? -1 : 1);
-  const mark = label => { const i = d.filter ? label.toLowerCase().indexOf(d.filter.toLowerCase()) : -1;
-    return i < 0 ? esc(label) : `${esc(label.slice(0, i))}<b>${esc(label.slice(i, i + d.filter.length))}</b>${esc(label.slice(i + d.filter.length))}`; };
-  const draw = () => {
-    const shown = items(), n = st.bodies.filter(b => b.selected).length;
-    input.placeholder = n ? `Izbranih: ${n}` : 'Izberi delovno telo';
-    clear.hidden = !n;
-    list.className = `search-dropdown-options${d.active ? ' visible' : ''}${shown.length ? '' : ' empty'}`;
-    input.setAttribute('aria-expanded', d.active);
-    list.innerHTML = shown.map((b, i) => `<li class="${b.selected ? 'selected ' : ''}${i === d.focused ? 'focused' : ''}" data-id="${esc(b.id)}" role="option" aria-selected="${b.selected}">
-      <div class="search-dropdown-label"><span class="label-text"><span class="clamp-lines">${mark(b.label)}</span></span></div></li>`).join('');
-  };
-  const toggle = id => { const b = st.bodies.find(x => x.id === id); if (!b) return; b.selected = !b.selected; draw(); search(); };
-  const open = on => { d.active = on; if (!on) d.focused = -1; draw(); };
-  const focus = (i, kb) => { d.focused = Math.max(Math.min(items().length - 1, i), -1); draw(); if (kb) list.querySelector('.focused')?.scrollIntoView({block: 'nearest'}); };
-  input.addEventListener('input', () => { d.filter = input.value; d.focused = -1; list.scrollTop = 0; draw(); });
-  input.addEventListener('focus', () => open(true));
-  input.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); focus(d.focused + 1, true); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); focus(d.focused - 1, true); }
-    else if (e.key === 'Enter') { e.preventDefault(); const it = items()[d.focused]; if (it) toggle(it.id); }
-    else if (e.key === 'Escape') { open(false); }
-  });
-  list.addEventListener('click', e => { const li = e.target.closest('li[data-id]'); if (li) toggle(li.dataset.id); });
-  list.addEventListener('mouseover', e => { const li = e.target.closest('li[data-id]'); if (!li) return; list.querySelector('.focused')?.classList.remove('focused'); li.classList.add('focused'); d.focused = [...list.children].indexOf(li); });
-  list.addEventListener('mouseleave', () => { list.querySelector('.focused')?.classList.remove('focused'); d.focused = -1; });
-  const clearAll = () => { st.bodies.forEach(b => { b.selected = false; }); draw(); search(); };
-  clear.addEventListener('click', clearAll);
-  clear.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearAll(); input.focus(); } });
-  let downOutside = false;
-  const onDown = e => { downOutside = !el.contains(e.target); };
-  const onClick = e => { if (!el.isConnected) { document.removeEventListener('mousedown', onDown); document.removeEventListener('click', onClick); return; } if (downOutside && !el.contains(e.target)) open(false); };
-  document.addEventListener('mousedown', onDown); document.addEventListener('click', onClick);
-  draw();
-}
-
 /* ---------- nalaganje ---------- */
 async function main() {
   mandate = await PM.mandate();

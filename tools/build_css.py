@@ -9,7 +9,9 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'vir-css')
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'assets', 'parlameter-kartice.css')
 lines = open(src + '/style_split.css', encoding='utf-8').read().split('\n')
-ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567),(404,406),(466,466)]
+ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567),(404,406),(466,466),
+          # stran poslanca: primerjava povprečje/največ, glava, osnovne informacije, ikone, seznam po dnevih
+          (24,26),(261,268),(276,288),(343,345),(407,414),(623,634),(636,650),(697,697),(872,876),(886,891)]
 parts = ['/* Izvlečeno iz https://files.parlameter.si/scss/style.css (Danes je nov dan, Unlicense) */']
 for a,b in ranges:
     parts += lines[a-1:b]
@@ -71,12 +73,22 @@ VOTE = {'6716ac80': '.vote-single .vs-mps', '494b6b0d': '.vote-single .vs-partie
 scoped = [('single-BEtsm7EC', VOTE, '.vote-single'), ('Tabs-DhLzaslh', {}, '.vote-single'),
           # transkript seje: govor (Speech.vue) omejen na .speech-holder, kartica session/speeches na .multiple-speeches,
           # kartica session/tfidf na ovojni razred .session-tfidf
-          ('Speech-D8sCyAe1', {}, '.speech-holder'), ('speeches-C6lFl32h', {}, '.multiple-speeches'), ('tfidf-ql2svan3', {}, '.session-tfidf')]
+          ('Speech-D8sCyAe1', {}, '.speech-holder'), ('speeches-C6lFl32h', {}, '.multiple-speeches'), ('tfidf-ql2svan3', {}, '.session-tfidf'),
+          # seznam poslancev (misc/members): ovojni razred .misc-members
+          ('members-By5bRn9Z', {}, '.misc-members'),
+          # stran poslanca: vsaka kartica ima ovojni razred (PM.card cls)
+          ('ScoreAvgMax-LR5VjX2k', {}, '.score-avg-max'), ('basic-information-aK-xkJWk', {}, '.person-basic-information'),
+          ('memberships-W215Ul-T', {}, '.person-memberships'), ('tfidf-DxNQeXPC', {}, '.person-tfidf'),
+          ('PersonList-CLRAPvN9', {}, '.votes-in-common'), ('QuestionList-B_WBfKjk', {}, '.question-list'),
+          ('Glasovanja-CIPX4xut', {}, '.person-votes'), ('Govori-B1wkr1Ax', {}, '.person-speeches'),
+          ('PrisotnostChart-Cnt0xrNE', {}, '.prisotnost-chart')]
 sc = ['/* Komponente z generičnimi imeni razredov, omejene na korenski razred: kartica vote/single na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine), govor na .speech-holder, session/speeches na .multiple-speeches, session/tfidf na .session-tfidf */']
 for c, scopes, default in scoped:
     t = open(f'{src}/{c}.css', encoding='utf-8').read()
     t = t.replace('url(https://files.parlameter.si/icons/', 'url(icons/')
     t = t.replace('url(https://files.parlameter.si/img/icons/', 'url(icons/')
+    # pravilo cilja notranji element podrejene komponente, ki oznake data-v nima: na izvirniku ne velja
+    t = t.replace('.blue-button-list-item[data-v-0abdc459]{font-size:12px}', '')
     sc.append(scope_rules(t, scopes, default))
 scoped_css = '\n'.join(sc).replace('}', '}\n')
 

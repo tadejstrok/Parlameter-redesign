@@ -6,11 +6,11 @@ const KARTICA = 'https://kartica.parlameter.si';
 const EXPORT = 'https://data.parlameter.si/v3/export';
 const LABEL = {export: 'Izvozi podatke', share: 'Deli', embed: 'Vdelaj', info: 'Info'};
 
-function card(slot, {name, id, title, full = true, buttons = ['share', 'embed', 'info'], info = '', mandate = 4, cls = ''}) {
+function card(slot, {name, id, title, full = true, half = false, buttons = ['share', 'embed', 'info'], info = '', mandate = 4, cls = ''}) {
   const el = typeof slot === 'string' ? $(slot) : slot;
   el.innerHTML = `<div class="${esc(cls)}"><div class="card-container" data-card="${esc(name)}">
     <div class="card-header"><div class="card-header-border"></div><h1>${esc(title)}</h1></div>
-    <div class="card-content${full ? ' full' : ''}"><div class="card-content-front"><div class="loading">Nalagam …</div></div></div>
+    <div class="card-content${half ? ' half' : full ? ' full' : ''}"><div class="card-content-front"><div class="loading">Nalagam …</div></div></div>
     <div class="card-footer">${buttons.map(b => `<button type="button" class="card-circle-button-vue card-${b}" data-back="${b}" aria-label="${LABEL[b]}"></button>`).join('')}</div>
   </div></div>`;
   const box = el.querySelector('.card-container'), h1 = box.querySelector('.card-header h1');
@@ -128,5 +128,60 @@ function pagination(page, count, perPage) {
     `<li class="next${page >= pages ? ' disabled' : ''}"><a href="#" aria-label="Naslednja stran" data-page="${page + 1}"><span aria-hidden="true">»</span></a></li></ul></nav>`;
 }
 
-Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem, pagination});
+/* ---------- izbirnik z iskanjem in več izbirami (parlacards: _components/SearchDropdown.vue) ----------
+   items: [{id, label, selected, color?}] – izbira se zapisuje vanje; onChange se pokliče ob vsaki spremembi */
+let ddCount = 0;
+function dropdown(el, {items, placeholder, label, onChange, alphabetise = true}) {
+  const d = {filter: '', active: false, focused: -1}, listId = `dd-list-${++ddCount}`, large = items.some(b => b.color);
+  el.innerHTML = `<div class="search-dropdown-clear" role="button" tabindex="0" aria-label="Počisti izbiro" hidden>×</div>
+    <input class="search-dropdown-input" type="text" role="combobox" aria-expanded="false" aria-controls="${listId}" aria-label="${esc(label)}" autocomplete="off">
+    <span class="search-icon-wrapper"></span><ul class="search-dropdown-options" id="${listId}" role="listbox" aria-multiselectable="true"></ul>`;
+  const input = el.querySelector('input'), list = el.querySelector('ul'), clear = el.querySelector('.search-dropdown-clear');
+  const shownItems = () => items.filter(b => b.selected || b.label.toLowerCase().includes(d.filter.toLowerCase()))
+    .map((b, i) => [b, i]).sort(([a, i], [b, j]) => !!a.selected === !!b.selected ? (alphabetise ? a.label.localeCompare(b.label, 'sl') : i - j) : a.selected ? -1 : 1).map(([b]) => b);
+  const mark = text => { const i = d.filter ? text.toLowerCase().indexOf(d.filter.toLowerCase()) : -1;
+    return i < 0 ? esc(text) : `${esc(text.slice(0, i))}<b>${esc(text.slice(i, i + d.filter.length))}</b>${esc(text.slice(i + d.filter.length))}`; };
+  const draw = () => {
+    const shown = shownItems(), n = items.filter(b => b.selected).length;
+    input.placeholder = n ? `Izbranih: ${n}` : placeholder;
+    clear.hidden = !n;
+    list.className = `search-dropdown-options${d.active ? ' visible' : ''}${shown.length ? '' : ' empty'}`;
+    input.setAttribute('aria-expanded', d.active);
+    list.innerHTML = shown.map((b, i) => `<li class="${b.selected ? 'selected ' : ''}${i === d.focused ? 'focused ' : ''}${large ? 'large' : ''}" data-id="${esc(b.id)}" role="option" aria-selected="${!!b.selected}">
+      <div class="search-dropdown-label">${b.color ? `<span style="background:${esc(b.color)};" class="color"></span>` : ''}<span class="label-text"><span class="clamp-lines">${mark(b.label)}</span></span></div></li>`).join('');
+  };
+  const toggle = id => { const b = items.find(x => String(x.id) === id); if (!b) return; b.selected = !b.selected; draw(); onChange(); };
+  const open = on => { d.active = on; if (!on) d.focused = -1; draw(); };
+  const focus = (i, kb) => { d.focused = Math.max(Math.min(shownItems().length - 1, i), -1); draw(); if (kb) list.querySelector('.focused')?.scrollIntoView({block: 'nearest'}); };
+  input.addEventListener('input', () => { d.filter = input.value; d.focused = -1; list.scrollTop = 0; draw(); });
+  input.addEventListener('focus', () => open(true));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); focus(d.focused + 1, true); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focus(d.focused - 1, true); }
+    else if (e.key === 'Enter') { e.preventDefault(); const it = shownItems()[d.focused]; if (it) toggle(String(it.id)); }
+    else if (e.key === 'Escape') { open(false); }
+  });
+  list.addEventListener('click', e => { const li = e.target.closest('li[data-id]'); if (li) toggle(li.dataset.id); });
+  list.addEventListener('mouseover', e => { const li = e.target.closest('li[data-id]'); if (!li) return; list.querySelector('.focused')?.classList.remove('focused'); li.classList.add('focused'); d.focused = [...list.children].indexOf(li); });
+  list.addEventListener('mouseleave', () => { list.querySelector('.focused')?.classList.remove('focused'); d.focused = -1; });
+  const clearAll = () => { items.forEach(b => { b.selected = false; }); draw(); onChange(); };
+  clear.addEventListener('click', clearAll);
+  clear.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearAll(); input.focus(); } });
+  let downOutside = false;
+  const onDown = e => { downOutside = !el.contains(e.target); };
+  const onClick = e => { if (!el.isConnected) { document.removeEventListener('mousedown', onDown); document.removeEventListener('click', onClick); return; } if (downOutside && !el.contains(e.target)) open(false); };
+  document.addEventListener('mousedown', onDown); document.addEventListener('click', onClick);
+  draw();
+}
+
+/* število kot na parlameter.si (parlacards: _helpers/numberFormatter.js) */
+function number(n, {precision = 0, percent = false} = {}) {
+  let prefix = '';
+  const min = 10 ** -precision;
+  if (n > 0 && n < min) { n = min; prefix = '< '; }
+  return prefix + new Intl.NumberFormat('sl', {style: percent ? 'percent' : 'decimal', minimumFractionDigits: precision, maximumFractionDigits: precision, useGrouping: false}).format(percent ? n / 100 : n);
+}
+const personName = p => !p?.name ? 'Unknown Name' : [p.honorific_prefix, p.name, p.honorific_suffix].filter(Boolean).join(' ');
+
+Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem, pagination, dropdown, number, personName});
 })();

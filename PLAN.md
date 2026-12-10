@@ -1,6 +1,6 @@
 # Načrt: celoten redesign parlameter.si
 
-Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) in **seznam sej** (`seje.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) **seznam sej** (`seje.html`), **seznam poslancev** (`poslanci.html`) in **stran poslanca z zavihki Pregled, Glasovanja in Govori** (`poslanec.html?id=`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
 
 ## 1. Kaj vse ima parlameter.si
 
@@ -18,10 +18,10 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | | `/seja/:id/zakonodaja` ✅ (`seja.html?id=&zavihek=zakonodaja`; privzeti zavihek, če seja ima zakonodajo) | session/legislation |
 | | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`); citiranja izbranega besedila še ni | session/speeches, session/tfidf |
 | | `/seja/:id/zapisnik` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026) | session/minutes |
-| **Poslanci** | `/poslanci` | misc/members |
-| | `/poslanec/:slug/pregled` | person/basic-information, recent-activity, questions, number-of-questions, vote-attendance, memberships |
-| | `/poslanec/:slug/glasovanja` | person/votes, most-votes-in-common, least-votes-in-common, deviation-from-group |
-| | `/poslanec/:slug/govori` | person/speeches, tfidf, number-of-spoken-words, average-number-of-speeches-per-session, vocabulary-size, style-scores |
+| **Poslanci** | `/poslanci` ✅ (`poslanci.html`) | misc/members |
+| | `/poslanec/:slug/pregled` ✅ (`poslanec.html?id=<slug>`) | person/basic-information, recent-activity, monthly-vote-attendance, questions, number-of-questions, vote-attendance, memberships |
+| | `/poslanec/:slug/glasovanja` ✅ (`poslanec.html?id=<slug>&zavihek=glasovanja`) | person/votes, most-votes-in-common, least-votes-in-common, agreement-with-group |
+| | `/poslanec/:slug/govori` ✅ (`poslanec.html?id=<slug>&zavihek=govori`) | person/speeches, tfidf, number-of-spoken-words, average-number-of-speeches-per-session (vocabulary-size in style-scores na živi strani nista prikazana) |
 | **Poslanske skupine** | `/poslanske-skupine` | misc/groups |
 | | `/poslanska-skupina/:slug/pregled` | group/basic-information, monthly-vote-attendance, number-of-introduced-amendments, number-of-questions, vote-attendance, questions |
 | | `/poslanska-skupina/:slug/glasovanja` | group/votes, most/least-votes-in-common, deviation-from-group, discord |
@@ -54,8 +54,8 @@ Slogi kartic so v `assets/parlameter-kartice.css`, izvlečeni iz `files.parlamet
 |---|---|---|
 | 0 ✅ | Temelji (zgoraj) | brez tega se vsaka nova stran podvaja |
 | 1 ✅ | **Posamezni zakon** (po zgledu `/zakonodaja/new/8729`) | seznam zakonodaje in vstopna stran že vodita nanj |
-| 2 | **Seje**: seznam sej, seja z zavihki, posamezno glasovanje | glasovanje je jedro Parlametra; vstopna stran kaže zadnje seje |
-| 3 | **Poslanci**: seznam in profil (pregled, glasovanja, govori) | glasovanje vodi do poslancev |
+| 2 ✅ | **Seje**: seznam sej, seja z zavihki, posamezno glasovanje | glasovanje je jedro Parlametra; vstopna stran kaže zadnje seje |
+| 3 ✅ | **Poslanci**: seznam in profil (pregled, glasovanja, govori) | glasovanje vodi do poslancev |
 | 4 | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
 | 5 | **Iskanje** | rabi rezultate (govori, glasovanja, zakoni), ki jih do takrat že znamo prikazati |
 | 6 | **Orodja** | najbolj interaktivna, podatkovni dostop še neraziskan |
