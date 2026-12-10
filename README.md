@@ -2,7 +2,7 @@
 
 Osnutek prenove [Parlametra](https://parlameter.si/). Načrt za celotno stran je v [PLAN.md](PLAN.md).
 
-- **Vstopna stran** (`index.html`) – sestava DZ, kartice *Zadnje sprejeto*, *Zadnje v obravnavi* in *Zadnje seje*.
+- **Vstopna stran** (`index.html`) – sestava DZ kot na parlameter.si (vsaka pika je poslanec: namig z imenom in skupino, klik odpre profil), kartice *Zadnje sprejeto*, *Zadnje v obravnavi* in *Zadnje seje*.
 - **Seznam zakonodaje** (`zakonodaja.html`) – brez stolpca EPA, status kot zakonodajna sled: stavek o naslednjem koraku (»Čaka na sejo DZ«), koraki na stalnih mestih po vrsti postopka (Postopek ali 1. obr., Odbor, Seja DZ, 3. obr., Odločitev), preskočen korak označen črtkano, pri fazi, na katero se čaka, je pobarvana le črta do nje (ista sled je namesto ikone statusa tudi v kartici Zakonodaja na strani seje in v kartici zakonov pri iskanju: `PM.trail`, `PM.fillTrails`); iskanje, filtri in številčenje strani.
 - **Posamezni zakon ali akt** (`zakon.html?id=<id>`) – kopija `parlameter.si/zakonodaja/new/:id`: osnovne informacije, obravnava, povzetek, glasovanja (iskanje, filtra Sprejet/Zavrnjen) in dokumenti.
 - **Seznam sej** (`seje.html`) – kopija `parlameter.si/seje`: izbira vrste telesa (Državni zbor, kolegij, komisije, odbori), izbirnik delovnih teles, razvrščanje po datumu, strani po 10 sej, izvoz. Vse seje vodijo na `seja.html`.

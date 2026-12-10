@@ -7,30 +7,69 @@ const todayISO = `${now.getFullYear()}-${PM.pad(now.getMonth() + 1)}-${PM.pad(no
 const GLAS = ['glasovanje', 'glasovanji', 'glasovanja', 'glasovanj'];
 const PRED = ['predlog', 'predloga', 'predlogi', 'predlogov'];
 
-/* ---------- sestava DZ ---------- */
+/* ---------- sestava DZ (parlacards: _components/Seats.vue) ---------- */
+/* sedeži v polkrogu: vsaka pika je en poslanec, od leve proti desni po skupinah */
+function generateSeats(count, {baseRadius = 180, rowGap = 75, seatArcLength = 70, arcDegrees = 320, maxRows = 12} = {}) {
+  const center = 500, arcRad = arcDegrees * Math.PI / 180;
+  const capacity = r => Math.max(1, Math.floor(arcRad * (baseRadius + r * rowGap) / seatArcLength));
+  let rows = 1;
+  while (rows < maxRows) {
+    let total = 0;
+    for (let r = 0; r < rows; r++) total += capacity(r);
+    if (total >= count) break;
+    rows++;
+  }
+  /* sedeže razdelimo po vrstah sorazmerno z dolžino loka, ostanek dobijo vrste z največjim ostankom */
+  const radii = Array.from({length: rows}, (_, r) => baseRadius + r * rowGap);
+  const sum = radii.reduce((x, y) => x + y, 0);
+  const exact = radii.map(radius => count * radius / sum);
+  const allocated = exact.map(Math.floor);
+  let given = allocated.reduce((x, y) => x + y, 0);
+  const rest = exact.map((v, i) => ({i, frac: v - Math.floor(v)})).sort((x, y) => y.frac - x.frac);
+  for (let k = 0; given < count; k++, given++) allocated[rest[k % rows].i]++;
+  const all = [];
+  radii.forEach((radius, r) => {
+    const cap = allocated[r], step = cap > 1 ? arcRad / (cap - 1) : 0, start = -Math.PI / 2 - arcRad / 2;
+    for (let i = 0; i < cap; i++) {
+      const angle = start + i * step;
+      all.push({norm: cap > 1 ? i / (cap - 1) : 0.5, r, cx: Math.round(center + radius * Math.cos(angle)), cy: Math.round(center + radius * Math.sin(angle))});
+    }
+  });
+  return all.sort((x, y) => x.norm - y.norm || x.r - y.r);
+}
 function drawSeats(groups) {
-  const rows = [62, 80, 98, 116, 134], span = 270, start = 225;
-  const total = Math.max(TOTAL_SEATS, groups.reduce((s, g) => s + g.n, 0));
-  const sum = rows.reduce((a, b) => a + b, 0);
-  const counts = rows.map(a => Math.round(total * a / sum));
-  counts[counts.length - 1] += total - counts.reduce((a, b) => a + b, 0);
-  const seats = [];
-  rows.forEach((r, i) => { for (let k = 0; k < counts[i]; k++) seats.push([start - span * k / (counts[i] - 1), r]); });
-  seats.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-  const colors = groups.flatMap(g => Array(g.n).fill(g.color));
-  while (colors.length < total) colors.push('#d4d4d4');
-  $('seats').innerHTML = seats.map(([t, r], i) => {
-    const a = t * Math.PI / 180;
-    return `<circle cx="${(150 + r * Math.cos(a)).toFixed(1)}" cy="${(150 - r * Math.sin(a)).toFixed(1)}" r="7.2" fill="${esc(colors[i])}" stroke="#2b2b2b" stroke-width=".6"/>`;
+  const DOT = 25, svg = $('seats'), fig = svg.parentElement;
+  const members = groups.flatMap(g => g.members.map(m => ({...m, group: g})));
+  const seats = generateSeats(Math.max(TOTAL_SEATS, members.length));
+  const pad = DOT * 1.25, xs = seats.map(c => c.cx), ys = seats.map(c => c.cy);
+  const minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad;
+  svg.setAttribute('viewBox', `${minX} ${minY} ${Math.max(...xs) + pad - minX} ${Math.max(...ys) + pad - minY}`);
+  svg.innerHTML = seats.map((c, i) => {
+    const m = members[i], label = m ? `${m.name} - ${m.group.name}` : '';
+    const dot = `<circle class="clickable-seat" cx="${c.cx}" cy="${c.cy}" r="${DOT}" data-index="${i}" fill="${esc(m ? m.group.color : '#ccc')}"></circle>`;
+    return m ? `<a href="${esc(url.member(m.slug))}" tabindex="-1" aria-label="${esc(label)}">${dot}</a>` : dot;
   }).join('');
-  const free = total - groups.reduce((s, g) => s + g.n, 0);
-  $('seats').setAttribute('aria-label', 'Sestava Državnega zbora: ' + groups.map(g => `${g.name} ${g.n}`).join(', ') + (free ? `, nepovezani ${free}` : ''));
+  svg.setAttribute('aria-label', 'Sestava Državnega zbora: ' + groups.map(g => `${g.name} ${g.n}`).join(', '));
+  /* namig nad piko: ime poslanca in skupina */
+  let tip = fig.querySelector('.seat-tooltip');
+  if (!tip) { tip = document.createElement('div'); tip.className = 'seat-tooltip'; fig.prepend(tip); }
+  svg.onmouseover = e => {
+    const circle = e.target.closest('circle'), m = circle && members[circle.dataset.index];
+    if (!m) return;
+    tip.innerHTML = `<div class="seat-tooltip-name">${esc(m.name)}</div><div class="seat-tooltip-group">${esc(m.group.name)}</div>`;
+    tip.style.left = tip.style.top = '';
+    const t = tip.getBoundingClientRect(), r = circle.getBoundingClientRect(), p = fig.getBoundingClientRect();
+    tip.style.left = `${Math.min(Math.max(r.left + r.width / 2 - t.width / 2, p.left), p.right - t.width) - p.left}px`;
+    tip.style.top = `${r.top - p.top - 4}px`;
+    tip.classList.add('visible');
+  };
+  svg.onmouseout = () => tip.classList.remove('visible');
   $('legend').innerHTML = groups.map(g => `<span><i style="background:${esc(g.color)}"></i><a href="${esc(url.group(g.slug))}">${esc(g.name)}</a> (${g.n})</span>`).join('');
 }
 async function loadSeats() {
   try {
     const d = await PM.seats();
-    drawSeats(d.results.map(g => ({name: g.acronym || g.name, n: g.results.seat_count, color: g.color, slug: g.slug})).sort((a, b) => b.n - a.n));
+    drawSeats(d.results.map(g => ({name: g.acronym || g.name, n: g.results.seat_count, color: g.color, slug: g.slug, members: g.results.members || []})).sort((a, b) => b.n - a.n));
   } catch (e) { $('legend').textContent = 'Sestave ni bilo mogoče naložiti.'; }
 }
 

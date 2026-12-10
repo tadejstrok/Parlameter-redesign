@@ -6,7 +6,7 @@
 <title>Parlameter – vstopna stran</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400&display=swap">
-<link rel="stylesheet" href="assets/parlameter.css?v=20261216h">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261217a">
 <style>
 /* vstopna stran */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 20px 20px}
@@ -14,12 +14,18 @@
 .hero h1{margin:0 0 36px;font:italic 300 25px/1.75 'Roboto Slab',serif}
 .hl{background:#009cd9;color:#fff;padding:2px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero p{margin:0 auto;max-width:390px;line-height:1.65}
-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-#seats{width:300px;max-width:100%;aspect-ratio:300/260}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;max-width:390px;font-size:13px}
-.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.legend i{width:11px;height:11px;border-radius:50%;border:1px solid #555}
-.legend a{font-weight:500;color:#1d6f99}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px;position:relative}
+#seats{width:100%;max-width:415px;height:auto;max-height:280px}
+#seats .clickable-seat{cursor:pointer;stroke:#333;stroke-width:4px}
+#seats .clickable-seat:hover{stroke:#197197;stroke-width:6px}
+.seat-tooltip{position:absolute;top:0;left:0;z-index:1;transform:translateY(-100%);background:#333;color:#fff;padding:4px 8px;border-radius:4px;font-size:14px;line-height:20px;text-align:center;white-space:pre-line;pointer-events:none;opacity:0;transition:opacity .25s ease-out}
+.seat-tooltip.visible{opacity:1}
+.seat-tooltip-name{font-weight:500}
+.seat-tooltip-group{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;max-width:435px;font-size:14px;font-weight:500;line-height:1}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:14px;height:14px;margin-bottom:3px;border-radius:50%;border:1px solid #333;flex:none}
+.legend a{color:#197197}
 .search{text-align:center;padding:56px 0 64px}
 .search h2{margin:0 0 10px;font-size:22px;font-weight:500}
 .search p{margin:0 0 26px;font-size:15px}
@@ -68,7 +74,7 @@ td.num{white-space:nowrap}
       <p>Razišči, kdo so poslanci in kako glasujejo, o čem se pogovarjajo na sejah, kdo zastopa tvoje interese ter katere odloke in akte je Državni zbor sprejel v tem mandatu.</p>
     </div>
     <figure>
-      <svg id="seats" viewBox="0 0 300 260" role="img" aria-label="Sestava Državnega zbora"></svg>
+      <svg id="seats" viewBox="64.75 63.75 870.5 848.5" role="img" aria-label="Sestava Državnega zbora"></svg>
       <figcaption class="legend" id="legend"><div class="sk" style="width:260px"></div></figcaption>
     </figure>
   </section>
@@ -113,7 +119,7 @@ td.num{white-space:nowrap}
   <footer class="site"></footer>
 </div>
 
-<script src="assets/parlameter.js?v=20261216h"></script>
-<script src="vstopna.js?v=20261216h"></script>
+<script src="assets/parlameter.js?v=20261217a"></script>
+<script src="vstopna.js?v=20261217a"></script>
 </body>
 </html>
