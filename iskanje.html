@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Išči seje – Parlameter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&family=Roboto+Slab:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261212d">
+<link rel="stylesheet" href="assets/parlameter-kartice.css?v=20261212d">
+<link rel="stylesheet" href="assets/kartice.css?v=20261212d">
+</head>
+<body>
+<div class="topbar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="site" data-active=""></header>
+  <main id="main" class="bs">
+    <div class="landing">
+      <div class="session-container session-search-container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="narrow-inner-container">
+              <h2>Išči </h2>
+              <div id="about">
+                <p class="public-col">odloke in akte, glasovanja, poslance, poslanske skupine ali njihove govore</p>
+              </div>
+              <div class="search-container" id="search"></div>
+              <button type="button" class="searchinfo" aria-haspopup="dialog" aria-expanded="false" aria-controls="modal-search-how">
+                <span class="sr-only">Informacije o iskanju</span>
+                <span aria-hidden="true">i</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-search-title" id="modal-search-how">
+        <div class="modal-dialog modal-wide modal-center" role="document">
+          <div class="modal-center-wrapper">
+            <div class="modal-content">
+              <div class="modal-header">
+                <div class="modal-logo">
+                  <img class="img-responsive" src="logo-parlameter.svg" alt="parlameter logo">
+                </div>
+                <button type="button" class="close modal-close" aria-label="Zapri"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="modal-search-title">Kako iskati?</h4>
+              </div>
+              <div class="modal-body">
+                <div class="container-fluid">
+                  <p>
+                    Za privzet način iskanja je nastavljeno široko ujemanje (med zadetki se znajdejo vsi govori, ki vsebujejo katero koli od besed v iskalnem nizu). Med rezultati zadetkov se zaradi pregibanja pojavljajo vse slovnične oblike znotraj iste besedne vrste. To ne velja zgolj za iskanje z natančnim ujemanjem ("narekovaji").
+                  </p>
+                  <p>
+                    Če želiš svoj iskalni niz dodatno modificirati, lahko uporabiš naslednje operatorje:
+                  </p>
+                  <div class="row flex-wrap">
+              <div class="col-sm-6">
+                <div class="light-bg">
+                  <h4>! (KLICAJ)</h4>
+                  <p>rezultati iskanja nujno vključujejo s klicajem označeno besedo v iskalnem nizu, druge besede iskalnega niza pa služijo zgolj za rangiranje rezultatov</p>
+                  <div class="row">
+                    <div class="col-xs-6">
+                      <br>
+                      <div><i>Primer iskanja:</i></div>
+                      <div>Poslanska !skupina</div>
+                    </div>
+                    <div class="col-xs-6">
+                      <br>
+                      <div><i>Rezultati iskanja:</i></div>
+                      <div>
+                        Poslanska skupina,<br> skupina poslancev,<br> mednarodna skupina
+                      </div>
+                      <br>
+                      <div><i>Ni rezultat iskanja</i></div>
+                      <div>
+                        Poslanska služba
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="light-bg">
+                  <h4>- (MINUS)</h4>
+                  <p>rezultati iskanja izključujejo zadetke s posamezno besedo v iskalnem nizu, če to besedo predhaja minus (-)</p>
+                  <div class="row">
+                    <div class="col-xs-6">
+                      <br>
+                      <div><i>Primer iskanja:</i></div>
+                      <div>-Poslanska skupina</div>
+                    </div>
+                    <div class="col-xs-6">
+                      <br>
+                      <div><i>Rezultati iskanja:</i></div>
+                      <div>
+                        skupina poslancev,<br> mednarodna skupina
+                      </div>
+                      <br>
+                      <div><i>Ni rezultat iskanja</i></div>
+                      <div>
+                        Poslanska skupina
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                  </div>
+                  <div class="row flex-wrap">
+              <div class="col-sm-6">
+                <div class="light-bg">
+                  <h4>&quot;NAREKOVAJI&quot;</h4>
+                  <p>med rezultati iskanja bodo samo zadetki, ki vključujejo točen nabor znakov</p>
+                  <div class="row">
+                    <div class="col-xs-6">
+                      <br>
+                      <div><i>Primer iskanja:</i></div>
+                      <div>Humanitarna kriza</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="session-search-results" hidden>
+      <div class="row" id="cards"></div>
+    </div>
+  </main>
+  <footer class="site"></footer>
+</div>
+<script src="assets/parlameter.js?v=20261212d"></script>
+<script src="assets/kartice.js?v=20261212d"></script>
+<script src="assets/profil.js?v=20261212d"></script>
+<script src="assets/grafi.js?v=20261212d"></script>
+<script src="iskanje.js?v=20261212d"></script>
+</body>
+</html>

@@ -7,7 +7,10 @@ a{color:#26729a;text-decoration:none}a:hover{color:#174e6b;text-decoration:under
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:10}.skip:focus{left:8px}
 .topbar{height:6px;background:linear-gradient(90deg,#009cd9 0%,#4f8fb0 55%,#f76144 100%)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;box-sizing:border-box;min-height:calc(100vh - 6px);display:flex;flex-direction:column}
+/* noga je pri kratkih straneh na dnu okna (kot na parlameter.si); razmik do noge (najmanj 56px) se zliva z robom zadnjega elementa */
+.wrap>main{flex:1 0 auto}
+.wrap>main::after{content:"";display:block;clear:both;margin-top:56px}
 .muted{color:#888}
 
 /* ---------- glava ---------- */
@@ -60,12 +63,13 @@ nav.main a{color:#333}nav.main a[aria-current]{color:#0a7db3}
 .src{font-size:12px;color:#777;text-align:center;margin:18px 0 0}
 
 /* ---------- noga ---------- */
-footer.site{margin-top:56px;border-top:1px solid #cfcfcf;padding:30px 10px 60px;display:flex;gap:40px;flex-wrap:wrap;font-size:14px;line-height:1.45}
+footer.site{margin-top:0;border-top:1px solid #cfcfcf;padding:30px 10px 60px;display:flex;gap:40px;flex-wrap:wrap;font-size:14px;line-height:1.45}
 footer.site>div{flex:1 1 260px}
 footer.site .dn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 footer.site .dn a,footer.site button{background:#1e6a85;color:#fff;text-align:center;padding:8px;border:0;font:14px Roboto,sans-serif}
 footer.site input{width:100%;height:36px;border:1px solid #8a8a8a;font-size:16px;padding:0 8px;margin:6px 0 8px}
 footer.site .u{color:#333;font-weight:500;text-decoration:underline}
+footer.site .flinks{display:grid;gap:4px;justify-items:start;margin:0 0 18px}
 
 @media (max-width:820px){
   header.site{gap:16px;flex-wrap:wrap}nav.main{order:3;flex-basis:100%;justify-content:flex-start;gap:8px 22px;padding-top:0}

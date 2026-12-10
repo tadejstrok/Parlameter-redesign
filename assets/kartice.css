@@ -47,9 +47,46 @@ main.bs .btn{display:inline-block;text-align:center;vertical-align:middle;cursor
 main.bs input,main.bs button,main.bs select,main.bs textarea{color:inherit;font-family:inherit;font-size:inherit;line-height:inherit}
 main.bs img{vertical-align:middle}
 main.bs .glyphicon{position:relative;top:1px;display:inline-block;font-style:normal;font-weight:400;line-height:1}
-main.bs .glyphicon-ok::before,main.bs .glyphicon-remove::before{content:"";display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--gi) no-repeat 50%/contain;mask:var(--gi) no-repeat 50%/contain}
+main.bs .glyphicon-ok::before,main.bs .glyphicon-remove::before,main.bs .glyphicon-cloud::before{content:"";display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--gi) no-repeat 50%/contain;mask:var(--gi) no-repeat 50%/contain}
 main.bs .glyphicon-ok{--gi:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 337 258'%3e%3cpath d='M337 44L293 0 123 169 44 91 0 135l123 123L337 44z'/%3e%3c/svg%3e")}
 main.bs .glyphicon-remove{--gi:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 134'%3e%3cpath d='M0 21L21 0l46 46 46-46 21 21-47 46 47 46-21 21-46-47-46 47-21-21 46-46z'/%3e%3c/svg%3e")}
+/* oblak je visok kot vrstica (znak pisave na izvirniku) */
+main.bs .glyphicon-cloud::before{height:1lh}
+main.bs .glyphicon-cloud{--gi:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3e%3cpath d='M19.35 6.04A7.49 7.49 0 0 0 12 0C9.11 0 6.6 1.64 5.35 4.04A5.994 5.994 0 0 0 0 10c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/%3e%3c/svg%3e")}
+/* statične strani in okno »Kako iskati?« */
+main.bs #about h2,main.bs .status404 h2{font-size:30px}
+main.bs #about h3{font-size:24px}
+main.bs .status404 h1{font-size:36px}
+main.bs ol{margin:0 0 10px}
+main.bs blockquote{padding:10px 20px;margin:0 0 20px;font-size:17.5px;border-left:5px solid #eee}
+main.bs hr{box-sizing:content-box;height:0;margin:20px 0;border:0;border-top:1px solid #eee}
+main.bs .container-fluid{margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px}
+@media (min-width:768px){main.bs .col-sm-6{float:left;width:50%}}
+@media (min-width:992px){main.bs .col-md-4,main.bs .col-md-10{float:left}main.bs .col-md-4{width:33.33333%}main.bs .col-md-10{width:83.33333%}main.bs .col-md-offset-1{margin-left:8.33333%}}
+main.bs .thumbnail{display:block;padding:4px;margin-bottom:20px;line-height:1.42857;background-color:#fff;border:1px solid #ddd;border-radius:4px}
+main.bs .thumbnail > img,main.bs .thumbnail a > img{display:block;max-width:100%;height:auto;margin-left:auto;margin-right:auto}
+main.bs .thumbnail .caption{padding:9px;color:#333}
+main.bs .fade{opacity:0;transition:opacity .15s linear}
+main.bs .fade.in{opacity:1}
+main.bs .close{float:right;font-size:21px;font-weight:700;line-height:1;color:#000;text-shadow:0 1px 0 #fff;opacity:.2}
+main.bs button.close{padding:0;cursor:pointer;background:0 0;border:0;appearance:none}
+main.bs .modal{display:none;overflow:hidden;position:fixed;inset:0;z-index:1050;outline:0}
+main.bs .modal.fade .modal-dialog{transform:translate(0,-25%);transition:transform .3s ease-out}
+main.bs .modal.in .modal-dialog{transform:translate(0,0)}
+body.modal-open{overflow:hidden}
+body.modal-open main.bs .modal{overflow-x:hidden;overflow-y:auto}
+main.bs .modal-dialog{position:relative;width:auto;margin:10px}
+main.bs .modal-content{position:relative;background-color:#fff;border:1px solid rgba(0,0,0,.2);border-radius:6px;box-shadow:0 3px 9px rgba(0,0,0,.5);background-clip:padding-box;outline:0}
+main.bs .modal-header{padding:15px;border-bottom:1px solid #e5e5e5}
+main.bs .modal-header::before,main.bs .modal-header::after{content:" ";display:table}
+main.bs .modal-header::after{clear:both}
+main.bs .modal-header .close{margin-top:-2px}
+main.bs .modal-title{margin:0;line-height:1.42857}
+main.bs .modal-body{position:relative;padding:15px}
+@media (min-width:768px){main.bs .modal-dialog{width:600px;margin:30px auto}main.bs .modal-content{box-shadow:0 5px 15px rgba(0,0,0,.5)}}
+.modal-backdrop{position:fixed;inset:0;z-index:1040;background-color:#000}
+.modal-backdrop.fade{opacity:0;transition:opacity .15s linear}
+.modal-backdrop.in{opacity:.5}
 }
 /* prilagoditve zunaj plasti */
 :where(main.bs) a{color:#197197}
@@ -75,3 +112,10 @@ main.bs{font-size:14px;line-height:1.42857;color:#333}
 :where(main.bs) .card-content-export{padding-top:4px}
 :where(main.bs) .striped-button:focus-visible,:where(main.bs) .p-tabs-header:focus-visible{outline:2px solid #009cdd;outline-offset:2px}
 :where(main.bs) *{min-width:auto}
+/* stran iskanja: slogi iz predloge strani (parlasite: views/seje/isci/index.ejs) */
+.search-container .global-search{height:0;z-index:3}
+.session-search-container .searchinfo{top:auto;bottom:-49px;right:-20px}
+@media (max-width:767px){.session-search-container .searchinfo{right:-8px}}
+/* lupa iskalnika: na izvirniku znak pisave Glyphicons */
+.global-search .search-dropdown .search-icon-wrapper::after{content:"";width:22px;height:22px;background:#197197;-webkit-mask:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M9.5 0a9.5 9.5 0 0 1 7.6 15.2l6.3 6.3a1.4 1.4 0 0 1 0 2l-.2.1a1.4 1.4 0 0 1-2 0l-6.3-6.3A9.5 9.5 0 1 1 9.5 0zm0 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z'/%3e%3c/svg%3e") no-repeat 50%/contain;mask:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M9.5 0a9.5 9.5 0 0 1 7.6 15.2l6.3 6.3a1.4 1.4 0 0 1 0 2l-.2.1a1.4 1.4 0 0 1-2 0l-6.3-6.3A9.5 9.5 0 1 1 9.5 0zm0 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z'/%3e%3c/svg%3e") no-repeat 50%/contain}
+.global-search .search-dropdown-options .loading{position:static;padding:8px 0}

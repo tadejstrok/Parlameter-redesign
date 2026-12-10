@@ -24,7 +24,9 @@ const url = {
   groups: () => 'skupine.html',
   group: slug => `skupina.html?id=${encodeURIComponent(slug)}`,
   tools: () => `${SITE}/orodja`,
-  search: q => `${SITE}/seje/isci` + (q ? `?q=${encodeURIComponent(q)}` : ''),
+  search: q => 'iskanje.html' + (q ? `?q=${encodeURIComponent(q)}` : ''),
+  legal: () => 'pravno-obvestilo.html',
+  press: () => 'za-medije.html',
   about: () => 'https://parlameter.org/sl/'
 };
 
@@ -174,7 +176,9 @@ function chrome() {
     h.insertAdjacentHTML('beforebegin', '<a class="skip" href="#main">Preskoči na vsebino</a>');
   }
   const f = document.querySelector('footer.site');
-  if (f) f.innerHTML = `<div><p style="margin:0 0 18px">Parlameter je odprtokodno orodje, ki ga razvija in vzdržuje <a class="u" href="https://danesjenovdan.si/">Danes je nov dan, Inštitut za druga vprašanja</a>. Celotna koda je prosto dostopna na <a class="u" href="https://github.com/danesjenovdan/parlameter">GitHub repozitoriju</a>.</p><span>info@parlameter.si</span></div>
+  if (f) f.innerHTML = `<div><p style="margin:0 0 18px">Parlameter je odprtokodno orodje, ki ga razvija in vzdržuje <a class="u" href="https://danesjenovdan.si/">Danes je nov dan, Inštitut za druga vprašanja</a>. Celotna koda je prosto dostopna na <a class="u" href="https://github.com/danesjenovdan/parlameter">GitHub repozitoriju</a>.</p>
+      <nav class="flinks" aria-label="Povezave v nogi"><a class="u" href="${url.about()}">Predstavitev Parlametra</a><a class="u" href="${url.legal()}">Pravno obvestilo in varstvo osebnih podatkov</a><a class="u" href="https://danesjenovdan.si/parlameter/">Finančna podpora</a></nav>
+      <a class="u" href="mailto:info@parlameter.si">info@parlameter.si</a></div>
     <div><p style="margin:0 0 10px"><b style="font-weight:500">Podpri naše delo!</b><br>Izberi višino donacije.</p>
       <div class="dn"><a href="https://danesjenovdan.si/doniraj">11 €</a><a href="https://danesjenovdan.si/doniraj">24 €</a><a href="https://danesjenovdan.si/doniraj">Poljubno</a><a href="https://danesjenovdan.si/doniraj">Mesečno</a></div></div>
     <div><b style="font-weight:500">Te zanima, kaj delamo? Naroči se na Občasnik!</b>

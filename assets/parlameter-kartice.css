@@ -383,6 +383,64 @@
 .group-container .header .group-extra-info{margin-bottom:30px}
 .group-container .header .group-extra-info a{color:#197197}
 .group-container .header .group-extra-info a:focus-visible{border-radius:2px;outline:2px solid #197197;outline-offset:2px}
+.narrow-inner-container{margin:0 auto 40px;max-width:560px;position:relative;text-align:center}
+.narrow-inner-container h2{font-size:24px;font-weight:700;text-transform:uppercase}
+.session-search-container{margin-top:70px;margin-bottom:70px}
+.session-search-container h2{font-weight:500;color:#333}
+.modal-dialog{width:400px;max-width:100%;margin:0 auto;height:100%}
+.modal-dialog.modal-wide{width:800px}
+.modal-dialog .modal-content{width:calc(100% - 20px);margin:21px 10px 10px;border:none;border-radius:0}
+.modal-dialog.modal-center{display:flex}
+.modal-dialog.modal-center>.modal-center-wrapper{margin:auto}
+.modal-header{background:#009cdd}
+.modal-header .modal-title{font-size:20px;line-height:24px;margin-left:15px;color:#fff}
+.modal-header .modal-logo{width:60px;height:60px;background:#fff;border-radius:50%;margin:-35px auto -25px}
+.modal-header .modal-logo img{padding:18px 10px}
+.modal-header .modal-back,.modal-header .modal-close{font-family:Roboto Slab,sans-serif;font-weight:300;font-size:42px;line-height:24px;color:#fff;opacity:1;text-shadow:none;vertical-align:baseline}
+.modal-header .modal-back{float:left;margin-top:-5px}
+.modal-body{padding-top:30px;padding-bottom:15px}
+.modal-body .light-bg{background-color:#d9e7ed;padding:10px 15px;margin-bottom:30px}
+.modal-body .light-bg .row>div{min-width:160px;float:left}
+@media(min-width:768px){.modal-body .flex-wrap{display:flex;flex-wrap:wrap}
+.modal-body .flex-wrap>div{display:flex}
+}
+.searchinfo{background-color:#fff;border-radius:50%;border:none;color:#197197;cursor:pointer;font-family:Roboto Slab,serif;font-weight:700;height:20px;position:absolute;right:-25px;top:54px;width:20px;box-shadow:0 1.5px 4px rgba(0,0,0,.24),0 1.5px 6px rgba(0,0,0,.12)}
+.searchinfo:hover{background-color:#d9e7ed}
+.searchinfo:focus-visible{outline:2px solid #197197;outline-offset:4px}
+.landing .session-search-container{margin-bottom:100px;overflow:initial}
+#about.card-container{padding-bottom:45px;padding-top:20px}
+#about.card-container:before{display:none}
+#about .padded-text{font-size:16px;padding:25px 15px;line-height:1.6}
+#about .public-col{text-align:center;font-size:16px;margin-bottom:20px}
+#about .public-col p{text-align:center;padding:0 15px}
+#about .gradient-title{font-family:Roboto Slab,sans-serif;font-size:24px;font-weight:700;margin-bottom:20px;color:#197197}
+@supports(-webkit-background-clip:text){#about .gradient-title{background:#197197;background:linear-gradient(90deg,#197197,#009cdd 50%,#ff5e41);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr="$color1",endColorstr="$color3",GradientType=1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+}
+#about .title-container{margin-top:45px;margin-bottom:45px}
+#about .post-entry{background:#f0f0f0;padding:20px;font-family:Roboto Slab,sans-serif;font-weight:300;font-size:12px;display:flex;margin-bottom:10px}
+#about .post-entry .post-info{flex-grow:2;color:#c8c8c8}
+#about .post-entry .post-title{font-size:18px}
+#about .post-entry .post-download,#about .thumbnail .caption-icon{font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:20px}
+#about .post-entry .post-download i{vertical-align:middle;color:#197197}
+#about .thumbnail{background:#f0f0f0;border:none;border-radius:0;font-style:italic}
+#about .thumbnail .caption{font-size:16px;line-height:20px;display:flex;margin-bottom:-4px;color:#c8c8c8}
+#about .thumbnail .caption-text{flex-grow:2}
+#about .thumbnail .caption-icon i{font-size:24px;line-height:20px;vertical-align:bottom;color:#197197}
+#about .legal-text-container{max-width:645px;margin:0 auto}
+#about .legal-text-container a{transition:background-color .2s;color:#197197}
+#about .legal-text-container a:hover{background-color:#d9e7ed;text-decoration:underline;color:#197197}
+#about .legal-text-container a:active,#about .legal-text-container a:focus{color:#197197}
+#about .legal-text-container h2,#about .legal-text-container h3{text-align:left}
+#about .legal-text-container h2{font-size:24px}
+#about .legal-text-container h3{font-size:20px}
+#about .legal-text-container hr{border-top-color:#333;margin-top:32px;margin-bottom:32px}
+#about .legal-text-container blockquote,#about .legal-text-container ol,#about .legal-text-container p,#about .legal-text-container ul{font-size:16px;line-height:1.5}
+.wise-iframe-wrapper{position:relative;padding-bottom:56.1%;height:0;overflow:hidden}
+.wise-iframe-wrapper embed,.wise-iframe-wrapper iframe,.wise-iframe-wrapper object{position:absolute;top:0;left:0;width:100%;height:100%}
+.status404 h1 span{font-size:72px;color:transparent;-webkit-background-clip:text;background-clip:text}
+.status404 h1 .fo{background-image:linear-gradient(90deg,#197197,#009cdd)}
+.status404 h1 .oo{background-image:linear-gradient(90deg,#009cdd,#ff5e41)}
+.status404 h1 .of{background-image:linear-gradient(90deg,#ff5e41,#ff5e41)}
 /* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */
 .card-back-info:not([v]){max-width:600px;margin:0 auto}
 :not([v]) .card-back-info h1,:not([v]) .card-back-info h2,:not([v]) .card-back-info h3,:not([v]) .card-back-info h4,:not([v]) .card-back-info h5,:not([v]) .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
@@ -710,6 +768,13 @@ textarea.form-control:not([v]){resize:vertical}
 .legislation-list-container:not([v]) .legislation-list .headers .column.date-col{white-space:normal}
 .legislation-list-container:not([v]) .legislation-list .item .column.name-col{font-family:Roboto Slab,sans-serif;font-size:14px}
 .legislation-list-container:not([v]) .legislation-list .item .column.name-col a{margin-left:-.3em;padding:.15em .3em;display:inline-block}
+
+
+.time-chart:not([v]) svg path{stroke:#197197}
+.time-chart:not([v]) svg text{font-family:Roboto,sans-serif}
+.time-chart:not([v]) svg .dot{fill:#197197}
+.time-chart:not([v]) svg .dot.hovered{fill:#ff5e41}
+.time-bar-chart:not([v]) svg .bar{fill:#197197}
 
 
 /* Komponente z generičnimi imeni razredov, omejene na korenski razred: kartica vote/single na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine), govor na .speech-holder, session/speeches na .multiple-speeches, session/tfidf na .session-tfidf */
@@ -1219,6 +1284,61 @@ textarea.form-control:not([v]){resize:vertical}
 .group-basic-information .contact-container .key{text-overflow:ellipsis;overflow:hidden}
 .group-basic-information .nalagalnik__wrapper{z-index:4;background:#ffffffb3;position:absolute;inset:0}
 .group-basic-information .nalagalnik__wrapper .nalagalnik{position:absolute;top:calc(50% - 50px)}
+
+
+.global-search .card-container.transparent{z-index:1}
+.global-search .search-dropdown:after{display:none}
+.global-search .search-dropdown .search-dropdown-input{background-color:#fff}
+.global-search .search-dropdown .search-icon-wrapper{align-items:center;width:40px;height:100%;display:flex;position:absolute;top:0;right:0}
+.global-search .search-dropdown .search-icon-wrapper:after{content:"";color:#197197;cursor:pointer;border:none;font-family:Glyphicons Halflings;font-size:22px}
+
+
+.global-search .card-container:before{display:none}
+.global-search .card-content{padding:20px;overflow:visible}
+.global-search .transparent{box-shadow:none;background:0 0;border:none;overflow:visible}
+
+
+@media (width<=767px){.search-legislation .item{flex-direction:column}
+}
+.search-legislation .item .column.name-col{flex:3;font-family:Roboto Slab,sans-serif;font-size:14px}
+.search-legislation .item .column.name-col a{-webkit-box-decoration-break:clone;box-decoration-break:clone;margin-left:-.3em;padding:.15em .3em}
+.search-legislation .item .column.epa-col{flex:0 0 80px;margin-left:30px}
+.search-legislation .item .column.result-col{flex:0 0 160px;margin-left:30px}
+.search-legislation .item .column.result-col .outcome .text{min-width:92px}
+@media (width<=767px){.search-legislation .item .column.result-col .outcome .text{min-width:75px;font-size:14px!important}
+.search-legislation .item .column.result-col{margin-top:25px;margin-left:8px}
+}
+.search-legislation .legislation-list .legislation-list-shadow{height:544px;overflow:hidden auto}
+.search-legislation .legislation-list .nalagalnik__wrapper{z-index:4;background:#ffffffb3;position:absolute;inset:0}
+.search-legislation .legislation-list .nalagalnik__wrapper .nalagalnik{position:absolute;top:calc(50% - 50px)}
+
+
+.search-votes .votes-list .votes-list-shadow{height:544px;overflow:hidden auto}
+.search-votes .votes-list .nalagalnik__wrapper{z-index:4;background:#ffffffb3;position:absolute;inset:0}
+.search-votes .votes-list .nalagalnik__wrapper .nalagalnik{position:absolute;top:calc(50% - 50px)}
+
+
+.search-usage .p-tabs{flex-direction:column;display:flex}
+.search-usage .p-tabs .p-tabs-headers{flex-shrink:0;margin:0 0 4px;padding:0;list-style:none;display:flex}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header{cursor:pointer;text-align:center;text-transform:uppercase;-webkit-user-select:none;user-select:none;flex:1;justify-content:center;align-items:center;min-height:51px;margin-right:4px;padding:5px 10px;font-size:13px;font-weight:300;line-height:1.25em;display:flex}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header:last-child{margin-right:0}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.active{cursor:default;pointer-events:none}
+@media (width>=768px){.search-usage .p-tabs .p-tabs-headers .p-tabs-header{font-size:16px}
+}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.dark{color:#fff;background:#197197}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.dark.active{background:#009cdd}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.dark:hover{background:#009cddb3}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.light{color:#c8c8c8;background:#f0f0f0}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.light.active{color:#fff;background:#009cdd}
+.search-usage .p-tabs .p-tabs-headers .p-tabs-header.light:hover{color:#fff;background:#009cddb3}
+.search-usage .p-tabs .p-tabs-content{flex:auto;position:relative}
+.search-usage .p-tabs-2col .p-tabs .p-tabs-headers .p-tabs-header{margin:0}
+.search-usage .p-tabs-2col .p-tabs .p-tabs-headers .p-tabs-header:last-child{margin-left:15px}
+
+
+.search-usage .p-tabs{height:100%}
+.search-usage .p-tabs .p-tabs-content{align-items:center;display:flex}
+.search-usage .p-tabs .p-tabs-content .tab-content{flex-basis:100%}
 
 
 /* Stolpčni graf (BarChart.vue) */

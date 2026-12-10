@@ -6,7 +6,7 @@ const KARTICA = 'https://kartica.parlameter.si';
 const EXPORT = 'https://data.parlameter.si/v3/export';
 const LABEL = {export: 'Izvozi podatke', share: 'Deli', embed: 'Vdelaj', info: 'Info'};
 
-function card(slot, {name, id, title, full = true, half = false, buttons = ['share', 'embed', 'info'], info = '', mandate = 4, cls = ''}) {
+function card(slot, {name, id, title, full = true, half = false, buttons = ['share', 'embed', 'info'], info = '', mandate = 4, cls = '', state = null}) {
   const el = typeof slot === 'string' ? $(slot) : slot;
   el.innerHTML = `<div class="${esc(cls)}"><div class="card-container" data-card="${esc(name)}">
     <div class="card-header"><div class="card-header-border"></div><h1>${esc(title)}</h1></div>
@@ -23,7 +23,9 @@ function card(slot, {name, id, title, full = true, half = false, buttons = ['sha
     back?.remove(); back = null; front.hidden = false; h1.textContent = title;
     if (was) return;
     b.classList.add('card-exit'); b.setAttribute('aria-label', 'Zapri');
-    const kind = b.dataset.back, link = `${KARTICA}/${name}/?id=${id}&locale=sl&template=`;
+    /* stanje kartice (npr. iskalni niz) gre v naslov za id, kot na izvirniku */
+    const stateQ = Object.entries(state || {}).filter(([, v]) => v != null && v !== '').map(([key, v]) => `&${key}=${encodeURIComponent(v)}`).join('');
+    const kind = b.dataset.back, link = `${KARTICA}/${name}/?id=${id}${stateQ}&locale=sl&template=`;
     const uid = name.replace('/', '_') + '__' + id;
     back = document.createElement('div');
     h1.textContent = LABEL[kind];
@@ -174,6 +176,69 @@ function dropdown(el, {items, placeholder, label, onChange, alphabetise = true})
   draw();
 }
 
+/* ---------- splošni iskalnik (parlacards: cards/misc/search, _components/GlobalSearch.vue, SearchDropdown.vue) ----------
+   Med tipkanjem ponudi poslanske skupine in poslance; Enter ali klik na lupo odpre stran z rezultati. */
+function globalSearch(slot, {text = '', mandate = 4} = {}) {
+  const el = typeof slot === 'string' ? $(slot) : slot;
+  el.innerHTML = `<div class="global-search"><div><div class="card-container transparent"><div class="card-content"><div class="card-content-front"><div class="search-dropdown">
+    <input placeholder="Išči" class="search-dropdown-input" type="text" role="combobox" aria-expanded="false" aria-controls="gs-list" aria-label="Išči" autocomplete="off">
+    <span class="search-icon-wrapper" role="button" tabindex="0" aria-label="Išči"></span><ul class="search-dropdown-options empty" id="gs-list" role="listbox" style="margin-top: 0px;"></ul>
+  </div></div></div></div></div></div>`;
+  const box = el.querySelector('.search-dropdown'), input = box.querySelector('input'), list = box.querySelector('ul');
+  const d = {filter: text, active: false, focused: -1, loading: false, people: [], groups: [], req: 0};
+  input.value = text;
+  const byLabel = (a, b) => a.label.localeCompare(b.label, 'sl');
+  /* najprej skupine, nato poslanci po svojih skupinah (vrstni red skupin po prvem zadetku) */
+  const items = () => {
+    const out = d.groups.map(g => ({id: g.slug, label: g.name || '', color: g.color, href: PM.url.group(g.slug)})).sort(byLabel);
+    if (out.length) out[0].groupLabel = 'Poslanske skupine';
+    const seen = new Map();
+    d.people.forEach(p => { const key = p?.group?.slug ?? null; if (!seen.has(key)) seen.set(key, {label: p?.group?.name || ' ', list: []});
+      seen.get(key).list.push({id: p.slug, label: personName(p), image: p.image || 'assets/icons/null.png', border: p?.group ? `2px solid ${p.group.color || '#333'}` : 'none', href: PM.url.member(p.slug)}); });
+    seen.forEach(g => { g.list.sort(byLabel); g.list[0].groupLabel = g.label; out.push(...g.list); });
+    return out;
+  };
+  const mark = t => { const f = d.filter.toLowerCase(), l = t.toLowerCase(); if (!f) return esc(t);
+    let out = '', i = 0, j; while ((j = l.indexOf(f, i)) > -1) { out += `${esc(t.slice(i, j))}<b>${esc(t.slice(j, j + f.length))}</b>`; i = j + f.length; } return out + esc(t.slice(i)); };
+  let shown = [];
+  const draw = () => {
+    shown = items();
+    list.className = `search-dropdown-options${d.active ? ' visible' : ''}${!shown.length && !d.loading ? ' empty' : ''}`;
+    input.setAttribute('aria-expanded', d.active);
+    list.innerHTML = (d.loading ? '<div class="nalagalnik__wrapper"><div class="nalagalnik"></div></div>' : '') + shown.map((b, i) =>
+      (b.groupLabel ? `<li class="search-dropdown-group-label" role="presentation"><span>${esc(b.groupLabel)}</span></li>` : '') +
+      `<li class="${i === d.focused ? 'focused ' : ''}large" data-i="${i}" role="option"><div class="search-dropdown-label">` +
+      (b.image ? `<img src="${esc(b.image)}" class="image" style="border: ${esc(b.border)};" alt="">` : `<span class="color" style="background: ${esc(b.color || '#333')};"></span>`) +
+      `<span class="label-text"><span class="clamp-lines">${mark(b.label)}</span></span></div></li>`).join('');
+  };
+  const load = () => { const req = ++d.req;
+    PM.get(`/misc/search/?id=${mandate}&text=${encodeURIComponent(d.filter)}`).then(r => { if (req !== d.req) return; d.people = r?.results?.people || []; d.groups = r?.results?.groups || []; }, () => {})
+      .then(() => { if (req === d.req) { d.loading = false; draw(); } }); };
+  const search = () => { location.href = PM.url.search(input.value); };
+  const open = on => { d.active = on; if (!on) d.focused = -1; draw(); };
+  const focus = (i, kb) => { d.focused = Math.max(Math.min(shown.length - 1, i), -1); draw(); if (kb) list.querySelector('.focused')?.scrollIntoView({block: 'nearest'}); };
+  let timer;
+  input.addEventListener('input', () => { d.filter = input.value; d.focused = -1; d.loading = true; list.scrollTop = 0; draw(); clearTimeout(timer); timer = setTimeout(load, 750); });
+  input.addEventListener('focus', () => open(true));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); focus(d.focused + 1, true); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focus(d.focused - 1, true); }
+    else if (e.key === 'Enter') { e.preventDefault(); const it = shown[d.focused]; if (it) location.href = it.href; else search(); }
+    else if (e.key === 'Escape') open(false);
+  });
+  const icon = box.querySelector('.search-icon-wrapper');
+  icon.addEventListener('click', search);
+  icon.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); search(); } });
+  list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) location.href = shown[+li.dataset.i].href; });
+  list.addEventListener('mouseover', e => { const li = e.target.closest('li[data-i]'); if (!li) return; list.querySelector('.focused')?.classList.remove('focused'); li.classList.add('focused'); d.focused = +li.dataset.i; });
+  list.addEventListener('mouseleave', () => { list.querySelector('.focused')?.classList.remove('focused'); d.focused = -1; });
+  let downOutside = false;
+  document.addEventListener('mousedown', e => { downOutside = !box.contains(e.target); });
+  document.addEventListener('click', e => { if (downOutside && !box.contains(e.target)) open(false); });
+  draw();
+  load();
+}
+
 /* število kot na parlameter.si (parlacards: _helpers/numberFormatter.js) */
 function number(n, {precision = 0, percent = false} = {}) {
   let prefix = '';
@@ -183,5 +248,5 @@ function number(n, {precision = 0, percent = false} = {}) {
 }
 const personName = p => !p?.name ? 'Unknown Name' : [p.honorific_prefix, p.name, p.honorific_suffix].filter(Boolean).join(' ');
 
-Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem, pagination, dropdown, number, personName});
+Object.assign(PM, {card, empty, failIn, run, percent, sessionHeader, voteItem, pagination, dropdown, globalSearch, number, personName});
 })();

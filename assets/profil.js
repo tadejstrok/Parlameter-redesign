@@ -13,7 +13,8 @@ const SPEECHES_PER_PAGE = 10;
 /* ---------- pomožne funkcije ---------- */
 const form = p => p?.preferred_pronoun === 'she' ? 'f' : 'm';
 const portrait = p => p?.image || 'assets/icons/null.png';
-const border = p => `2px solid ${p?.group?.color || '#333'}`;
+/* brez poslanske skupine slika nima obrobe (links.js: getPersonBorder) */
+const border = p => p?.group ? `2px solid ${p.group.color || '#333'}` : 'none';
 const fmtDay = (iso, missing = 'Invalid Date') => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? `${+m[3]}. ${+m[2]}. ${m[1]}` : missing; };
 const sessionInfo = s => `${s?.name || ''}${s?.organizations?.length ? ` (${s.organizations.map(o => o.name).join(', ')})` : ''}`;
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
@@ -228,32 +229,33 @@ function renderVotes(front, d) {
 }
 
 /* ---------- Največkrat / najmanjkrat glasujejo enako (PersonList.vue) ---------- */
-function peopleCard(most, {party = true, precision = 2} = {}) {
+function peopleCard(most, {party = true, precision = 2, percent = true} = {}) {
   return (front, d) => {
     const people = (d.results || []).slice().sort((a, b) => most ? b.value - a.value : a.value - b.value);
     if (!people.length) { front.innerHTML = empty('Brez zadetkov.'); return; }
     front.innerHTML = `<div class="scroll-shadow-top"><div class="person-list-shadow"><ul class="person-list">${people.map(({person: m, value}) => { const link = url.member(m.slug);
       return `<li class="person"><a href="${link}" class="portrait column" tabindex="-1"><img src="${esc(portrait(m))}" style="border:${esc(border(m))};" alt="" loading="lazy"></a>` +
         `<div class="column name"><div class="person-name"><a href="${link}" class="funblue-light-hover">${esc(personName(m))}</a></div>${party ? `<div class="person-party">${partyLink(m)}</div>` : ''}</div>` +
-        `<div class="column large-number">${number(value, {precision, percent: true})}</div></li>`; }).join('')}</ul></div></div>`;
+        `<div class="column large-number">${number(value, {precision, percent})}</div></li>`; }).join('')}</ul></div></div>`;
     scroller(front.querySelector('.person-list-shadow'));
   };
 }
 
-/* ---------- Govori (Govori.vue, Govor.vue) ---------- */
-function renderSpeeches(front, d) {
+/* ---------- Govori (Govori.vue, Govor.vue) ----------
+   searchPath(stran): različica za iskalnik (search/speeches) brez filtrov */
+function renderSpeeches(front, d, {searchPath} = {}) {
   const st = {items: d.results || [], count: d.count ?? 0, page: 1, text: '', busy: false, req: 0};
   /* meseci od začetka mandata do danes, najnovejši prvi (generateMonths.js) */
   const begin = new Date(d.mandate?.beginning || '2010-01-01T00:00:00Z'), now = new Date(), months = [];
   for (let y = begin.getFullYear(); y <= now.getFullYear(); y++)
     for (let m = y === begin.getFullYear() ? begin.getMonth() + 1 : 1; m <= (y === now.getFullYear() ? now.getMonth() + 1 : 12); m++) months.push({id: `${y}-${m}`, label: `${MONTHS[m - 1]} ${y}`, selected: false});
   months.reverse();
-  front.innerHTML = `<div class="filters">
+  front.innerHTML = (searchPath ? '' : `<div class="filters">
       <div class="filter text-filter"><div class="filter-label">Išči po vsebini govorov</div><input placeholder="" class="search-field search-field--has-icon" type="text" aria-label="Išči po vsebini govorov"></div>
-      <div class="filter"><div class="filter-label">Časovno obdobje</div><div class="search-dropdown"></div></div></div>
-    <div class="speeches"><div class="scroll-shadow-top"><div class="speeches-list-shadow has-filters"></div>${LOADER}</div></div>`;
+      <div class="filter"><div class="filter-label">Časovno obdobje</div><div class="search-dropdown"></div></div></div>`) +
+    `<div class="speeches"><div class="scroll-shadow-top"><div class="speeches-list-shadow${searchPath ? '' : ' has-filters'}"></div>${LOADER}</div></div>`;
   const list = front.querySelector('.speeches-list-shadow'), loader = front.querySelector('.nalagalnik__wrapper'), shadow = front.querySelector('.scroll-shadow-top');
-  const path = () => `/${ctx.kind}/speeches/?id=${ctx.id}&months=${months.filter(m => m.selected).map(m => m.id).join(',')}&text=${encodeURIComponent(st.text)}&page=${st.page}`;
+  const path = () => searchPath ? searchPath(st.page) : `/${ctx.kind}/speeches/?id=${ctx.id}&months=${months.filter(m => m.selected).map(m => m.id).join(',')}&text=${encodeURIComponent(st.text)}&page=${st.page}`;
   /* vsebina je lahko okrnjena in ima ob iskanju označene zadetke (<em>) */
   const content = s => esc(s).replace(/&lt;(\/?)em&gt;/g, '<$1em>');
   const speech = sp => { const m = sp.person || {}, link = m.slug ? url.member(m.slug) : '#';
@@ -276,9 +278,11 @@ function renderSpeeches(front, d) {
     get(path()).then(r => { if (req === st.req && r?.page === page) st.items.push(...(r.results || [])); }, () => { st.page--; })
       .then(() => { if (req === st.req) { busy(false); draw(); list.scrollTop = top; } });
   };
-  PM.dropdown(front.querySelector('.search-dropdown'), {items: months, placeholder: 'Celoten mandat', label: 'Časovno obdobje', onChange: search, alphabetise: false});
-  let timer;
-  front.querySelector('.search-field').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.text = e.target.value; search(); }, 750); });
+  if (!searchPath) {
+    PM.dropdown(front.querySelector('.search-dropdown'), {items: months, placeholder: 'Celoten mandat', label: 'Časovno obdobje', onChange: search, alphabetise: false});
+    let timer;
+    front.querySelector('.search-field').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.text = e.target.value; search(); }, 750); });
+  }
   scroller(list, more);
   draw();
 }
@@ -292,6 +296,6 @@ function renderTfidf(front, d) {
     `<div class="column-bar">${rows.map(r => `<div class="column chart"><div class="progress hugebar"><div style="width:${max > 0 ? r.value / max * 100 : 0}%;" class="progress-bar funblue"></div></div></div>`).join('')}</div></div>`;
 }
 
-PM.profil = {init: o => Object.assign(ctx, o), form, portrait, border, fmtDay, safeUrl, groupBy, partyLink, shortenEmail, scroller, LOADER,
+PM.profil = {init: o => Object.assign(ctx, o), form, portrait, border, fmtDay, sessionInfo, safeUrl, groupBy, partyLink, shortenEmail, scroller, LOADER,
   eventList, renderAttendanceChart, scoreCard, renderVotes, peopleCard, renderSpeeches, renderTfidf};
 })();

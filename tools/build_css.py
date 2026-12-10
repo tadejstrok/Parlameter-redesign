@@ -13,13 +13,15 @@ ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,5
           # stran poslanca: primerjava povprečje/največ, glava, osnovne informacije, ikone, seznam po dnevih
           (24,26),(261,268),(276,288),(343,345),(407,414),(623,634),(636,650),(697,697),(872,876),(886,891),
           # glava poslanske skupine
-          (589,593)]
+          (589,593),
+          # iskanje (glava, gumb in okno »Kako iskati?«), statične strani (#about, pravno obvestilo, za medije), 404
+          (55,55),(307,307),(400,401),(698,709),(723,727),(804,807),(933,934),(947,973),(1002,1005)]
 parts = ['/* Izvlečeno iz https://files.parlameter.si/scss/style.css (Danes je nov dan, Unlicense) */']
 for a,b in ranges:
     parts += lines[a-1:b]
 base = '\n'.join(parts)
 base = base.replace('url(/icons/', 'url(icons/')
-comps = ['common-CFrqyOt_','procedure-CVA6kAPq','summary-CObHJl4z','EmptyState-BSH-3TMs','votes-BUWkloUy','ScrollShadow-DS62bp0F','StripedButton-B8Ic15HJ','SearchField-Qm0XgI8U','VoteListItem-CZts76lr','Documents-C_vLQhR1','documents-D2HdBawR','group-attendance-l-rxNRtv','AttendanceByGroups-Cm2uxlaf','BlueButtonList-DW51FgI5','Pagination-DRcfc2mG','SearchDropdown-DDJ04DpB','SortableTable-C2-_X3bv','sessions-DxdoIUng','Legislation-B0AgIgg4']
+comps = ['common-CFrqyOt_','procedure-CVA6kAPq','summary-CObHJl4z','EmptyState-BSH-3TMs','votes-BUWkloUy','ScrollShadow-DS62bp0F','StripedButton-B8Ic15HJ','SearchField-Qm0XgI8U','VoteListItem-CZts76lr','Documents-C_vLQhR1','documents-D2HdBawR','group-attendance-l-rxNRtv','AttendanceByGroups-Cm2uxlaf','BlueButtonList-DW51FgI5','Pagination-DRcfc2mG','SearchDropdown-DDJ04DpB','SortableTable-C2-_X3bv','sessions-DxdoIUng','Legislation-B0AgIgg4','TimeBarChart-BKudksqS']
 cs = ['/* Komponente kartic (files.parlameter.si/assets/*.css), brez Vue oznak data-v */']
 for c in comps:
     t = open(f'{src}/{c}.css', encoding='utf-8').read()
@@ -88,7 +90,11 @@ scoped = [('info-CSUukZ8R', {}, '.osnovne-informacije-zakona'), ('single-BEtsm7E
           ('PrisotnostChart-Cnt0xrNE', {}, '.prisotnost-chart'),
           # seznam poslanskih skupin (misc/groups) in osnovne informacije skupine (group/basic-information s PersonWithPosition);
           # druge kartice skupine uporabljajo iste komponente in ovojne razrede kot stran poslanca
-          ('groups-p-DCS_tj', {}, '.misc-groups'), ('basic-information-C0U83b2_', {}, '.group-basic-information')]
+          ('groups-p-DCS_tj', {}, '.misc-groups'), ('basic-information-C0U83b2_', {}, '.group-basic-information'),
+          # iskanje: splošni iskalnik (.global-search), zakoni, glasovanja in raba skozi čas (zavihki) z ovojnimi razredi kartic
+          ('GlobalSearch-CCSMAoMg', {}, '.global-search'), ('TransparentWrapper-4-kB6Z7K', {}, '.global-search'),
+          ('legislation-BnIrx-wT', {}, '.search-legislation'), ('votes-BFq5s3qv', {}, '.search-votes'),
+          ('Tabs-DhLzaslh', {}, '.search-usage'), ('usage-through-time-in-speeches-DFSSHGGH', {}, '.search-usage')]
 sc = ['/* Komponente z generičnimi imeni razredov, omejene na korenski razred: kartica vote/single na .vote-single (.vs-mps = zavihek Poslanci, .vs-parties = Poslanske skupine), govor na .speech-holder, session/speeches na .multiple-speeches, session/tfidf na .session-tfidf */']
 for c, scopes, default in scoped:
     t = open(f'{src}/{c}.css', encoding='utf-8').read()
