@@ -25,7 +25,7 @@ function card(slot, {name, id, title, full = true, half = false, buttons = ['sha
     b.classList.add('card-exit'); b.setAttribute('aria-label', 'Zapri');
     /* stanje kartice (npr. iskalni niz) gre v naslov za id, kot na izvirniku */
     const stateQ = Object.entries(state || {}).filter(([, v]) => v != null && v !== '').map(([key, v]) => `&${key}=${encodeURIComponent(v)}`).join('');
-    const kind = b.dataset.back, link = `${KARTICA}/${name}/?id=${id}${stateQ}&locale=sl&template=`;
+    const kind = b.dataset.back, link = `${KARTICA}/${name}/?id=${id}${stateQ}${PM.MANDATE.date ? `&date=${PM.MANDATE.date}` : ''}&locale=sl&template=`;
     const uid = name.replace('/', '_') + '__' + id;
     back = document.createElement('div');
     h1.textContent = LABEL[kind];

@@ -1,6 +1,6 @@
 # Načrt: celoten redesign parlameter.si
 
-Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) **seznam sej** (`seje.html`), **seznam poslancev** (`poslanci.html`), **stran poslanca z zavihki Pregled, Glasovanja in Govori** (`poslanec.html?id=`), **seznam poslanskih skupin** (`skupine.html`) **stran poslanske skupine z zavihki Pregled, Glasovanja in Govori** (`skupina.html?id=`), **iskanje** (`iskanje.html?q=`) in **statične strani** (`pravno-obvestilo.html`, `za-medije.html`, `404.html`, `hvala.html`, `ups.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) **posamezni zakon** (`zakon.html?id=`), **posamezno glasovanje** (`glasovanje.html?id=`) **seja z zavihki Zakonodaja, Glasovanja in Transkript** (`seja.html?id=`) **seznam sej** (`seje.html`), **seznam poslancev** (`poslanci.html`), **stran poslanca z zavihki Pregled, Glasovanja in Govori** (`poslanec.html?id=`), **seznam poslanskih skupin** (`skupine.html`) **stran poslanske skupine z zavihki Pregled, Glasovanja in Govori** (`skupina.html?id=`), **iskanje** (`iskanje.html?q=`) in **statične strani** (`pravno-obvestilo.html`, `za-medije.html`, `404.html`, `hvala.html`, `ups.html`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`). Vse strani delujejo tudi za **starejše sklice** (`?sklic=9`, `8`, `7`), ki jih izbereš v glavi.
 
 ## 1. Kaj vse ima parlameter.si
 
@@ -14,10 +14,10 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | **Seje** | `/seje` ✅ (`seje.html`) | misc/sessions |
 | | `/seja/:id/glasovanja` ✅ (`seja.html?id=&zavihek=glasovanja`) | session/single, session/group-attendance, session/votes |
 | | `/seja/:id/glasovanje/:vid` ✅ (`glasovanje.html?id=`) | vote/single |
-| | `/seja/:id/dnevni-red` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026), zato ga ni s čim primerjati | session/agenda-items |
+| | `/seja/:id/dnevni-red` – nima ga nobena seja v nobenem sklicu (preverjeno 10. 12. 2026), zato ga ni s čim primerjati | session/agenda-items |
 | | `/seja/:id/zakonodaja` ✅ (`seja.html?id=&zavihek=zakonodaja`; privzeti zavihek, če seja ima zakonodajo) | session/legislation |
 | | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`), s citiranjem izbranega besedila (POST `speech/quote`, odpre kartico citata) | session/speeches, session/tfidf |
-| | `/seja/:id/zapisnik` – v sklicu 2026–2030 ga nima nobena seja (preverjeno 10. 12. 2026) | session/minutes |
+| | `/seja/:id/zapisnik` – nima ga nobena seja v nobenem sklicu (preverjeno 10. 12. 2026) | session/minutes |
 | **Poslanci** | `/poslanci` ✅ (`poslanci.html`) | misc/members |
 | | `/poslanec/:slug/pregled` ✅ (`poslanec.html?id=<slug>`) | person/basic-information, recent-activity, monthly-vote-attendance, questions, number-of-questions, vote-attendance, memberships |
 | | `/poslanec/:slug/glasovanja` ✅ (`poslanec.html?id=<slug>&zavihek=glasovanja`) | person/votes, most-votes-in-common, least-votes-in-common, agreement-with-group |
@@ -31,6 +31,19 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | **Statične** | `/pravno-obvestilo` ✅ (`pravno-obvestilo.html`), `/za-medije` ✅ (`za-medije.html`), 404 ✅ (`404.html`, GitHub Pages jo pokaže za neznane naslove), `/hvala` ✅ (`hvala.html`), `/ups` ✅ (`ups.html`); »o projektu« je zunanja stran parlameter.org | – |
 
 Skupaj približno **25 tipov strani** v 8 sklopih. Kartice za poslance, seje, glasovanja, zakone in iskanje sem preizkusil in vračajo podatke. Orodja z mojimi poskusnimi parametri vračajo 404, zato jih je treba posebej raziskati.
+
+### Sklici
+
+Vsi sklici berejo iz istega API-ja. Kartice doma (misc/seats, members, groups, last-session) jemljejo oznako doma, kartice sklica (misc/sessions, legislation, search/*) oznako sklica; končanim sklicem izvirne strani vsaki kartici dodajo `&date=<konec sklica>`. Pri nas to ureja `assets/parlameter.js` (`MANDATES`, `PM.get`, `PM.url`).
+
+| Sklic | Parameter | Dom | Sklic (id) | Datum | Izvirna stran |
+|---|---|---|---|---|---|
+| 2026–2030 (10.) | brez | 590 | 4 | – | parlameter.si |
+| 2022–2026 (9.) | `sklic=9` | 137 | 2 | 2026-04-04 | ix.parlameter.si |
+| 2018–2022 (8.) | `sklic=8` | 1 | 1 | 2022-05-11 | viii.parlameter.si |
+| 2014–2018 (7.) | `sklic=7` | 293 | 3 | 2018-06-20 | vii.parlameter.si |
+
+Dnevnega reda in zapisnika nima nobena seja v nobenem sklicu (preverjeno 10. 12. 2026 za Državni zbor in vsa delovna telesa), zato teh dveh zavihkov ni.
 
 ## 2. Temelji (faza 0), preden gremo naprej
 

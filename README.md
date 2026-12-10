@@ -15,6 +15,8 @@ Osnutek prenove [Parlametra](https://parlameter.si/). Načrt za celotno stran je
 - **Iskanje** (`iskanje.html?q=<niz>`) – kopija `parlameter.si/seje/isci`: iskalno polje z namigi (poslanci in poslanske skupine), okno *Kako iskati?* in šest kartic z rezultati: nastopi, zakoni, glasovanja (vsi se nalagajo sproti ob drsenju), raba skozi čas (celoten mandat ali zadnje leto), kdo je niz največkrat uporabil in raba po poslanskih skupinah. Nanj vodijo lupa v glavi in značilne besede.
 - **Statične strani** – kopije izvirnikov: `pravno-obvestilo.html`, `za-medije.html` (video in slikovno gradivo se nalagata s parlameter.si), `hvala.html`, `ups.html` in `404.html` (z iskalnim poljem; GitHub Pages jo pokaže za neznane naslove).
 
+**Sklici:** vse strani delujejo za sklice 2026–2030 (privzeto), 2022–2026 (`?sklic=9`), 2018–2022 (`?sklic=8`) in 2014–2018 (`?sklic=7`). Sklic izbereš v glavi; izbira odpre vstopno stran tega sklica, vse notranje povezave pa ga nosijo naprej.
+
 Strani so statične (HTML, CSS, JavaScript brez knjižnic). Podatke ob vsakem odprtju naložijo v živo iz javnega API-ja `https://data.parlameter.si/v3/cards`.
 
 ## Zgradba
@@ -24,7 +26,7 @@ Strani so statične (HTML, CSS, JavaScript brez knjižnic). Podatke ob vsakem od
 - `assets/kartice.css` in `assets/kartice.js` – osnova za kopirane strani: nadomestek za Bootstrap 3 (v kaskadni plasti `@layer bootstrap`, da ga slogi Parlametra vedno preglasijo) in ogrodje kartice `PM.card` (gumbi Izvozi, Deli, Vdelaj, Info), glava seje `PM.sessionHeader`, vrstica glasovanja `PM.voteItem`, izbirnik `PM.dropdown`, iskalno polje z namigi `PM.globalSearch`, številčenje strani `PM.pagination` in zapis števil `PM.number`.
 - `assets/profil.js` – gradniki kartic, ki si jih delita strani poslanca in poslanske skupine (`PM.profil`): seznam vprašanj, graf prisotnosti, kartica z rezultatom, povprečjem in največ, seznam glasov, seznami poslancev, govori, značilne besede.
 - `assets/grafi.js` – grafi SVG brez knjižnic (`PM.grafi`): črtni graf skozi čas z oblačkom, stolpčni graf in tortni graf z oznakami.
-- `assets/parlameter.js` – skupna koda v objektu `PM`: dostop do API-ja s predpomnilnikom, datumi, slovenske množinske oblike, indikator faz, izid glasovanja, glava (z izbirnikom sklica: starejši sklici so ločene strani na parlameter.si) in noga ter `PM.url` z naslovi vseh strani (strani, ki jih prenova še nima, vodijo na parlameter.si).
+- `assets/parlameter.js` – skupna koda v objektu `PM`: dostop do API-ja s predpomnilnikom, datumi, slovenske množinske oblike, indikator faz, izid glasovanja, glava (z izbirnikom sklica) in noga, seznam sklicev `MANDATES` (oznaki doma in sklica v API-ju, datum konca; `PM.get` končanim sklicem doda `&date=`) ter `PM.url` z naslovi vseh strani, ki nosijo izbrani sklic (strani, ki jih prenova še nima, vodijo na parlameter.si).
 - Vsaka stran ima svoj `.html` in `.js`. Ob spremembi skupnih datotek povečaj oznako `?v=` v vseh `.html`.
 
 ## Lokalni zagon

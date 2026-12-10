@@ -169,7 +169,7 @@ const INFO_SPEECHES = `<h1>Transkript vseh govorov poslank in poslancev na izbra
 function renderTfidf(front, results) {
   // API vrne nerazvrščene vrednosti; vzamemo največ 10 najvišjih, širina stolpca je glede na najvišjo
   const top = (results || []).slice().sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 10);
-  if (!top.length) { front.innerHTML = empty('Brez podatka'); return; }
+  if (!top.length) { front.innerHTML = empty('Brez zadetkov.'); return; }
   const max = Math.max(...top.map(t => t.value || 0)) * 5000;
   const rows = top.map(t => ({label: t.token, value: Math.round(t.value * 5000)}));
   const chart = list => `<div class="word-list"><div class="column-label">${list.map(r => `<div class="column chart-label"><div class="label-container"><a href="${url.search(r.label)}" class="funblue-light-hover">${esc(r.label)}</a></div></div>`).join('')}</div>` +
@@ -284,7 +284,7 @@ function renderSpeeches(front, box) {
       if (req !== st.req) return;
       st.count = d.count ?? (d.results || []).length; st.perPage = d.per_page || 10; st.page = d.page || 1;
       const speeches = d.results || [], pager = PM.pagination(st.page, st.count, st.perPage);
-      out.innerHTML = pager + (speeches.length ? speeches.map(sp => speechHtml(sp, st.perPage)).join('') + pager : `<div class="empty-container">${empty('Brez podatka')}</div>`);
+      out.innerHTML = pager + (speeches.length ? speeches.map(sp => speechHtml(sp, st.perPage)).join('') + pager : `<div class="empty-container">${empty('Brez zadetkov.')}</div>`);
       if (!toTarget() && scroll) box.scrollIntoView();
     }, () => { if (req === st.req) PM.failIn(out, () => load()); });
   }

@@ -2,8 +2,23 @@
    Podatki v živo z data.parlameter.si/v3/cards. Vse je v globalnem objektu PM. */
 (() => {
 const API = 'https://data.parlameter.si/v3/cards';
-const SITE = 'https://parlameter.si';
-const HOUSE = 590;
+/* Sklici. Vsi berejo iz istega API-ja: kartice doma (misc/seats, members, groups) jemljejo oznako doma (house),
+   kartice sklica (misc/sessions, legislation, search/*) oznako sklica (id). Končanim sklicem izvirne strani
+   (ix., viii., vii.parlameter.si) vsaki kartici dodajo datum konca sklica (date). Izbrani sklic je v naslovu: ?sklic=9 */
+const MANDATES = [
+  {n: 10, name: '2026–2030', id: 4, house: 590, date: null, site: 'https://parlameter.si'},
+  {n: 9, name: '2022–2026', id: 2, house: 137, date: '2026-04-04', site: 'https://ix.parlameter.si'},
+  {n: 8, name: '2018–2022', id: 1, house: 1, date: '2022-05-11', site: 'https://viii.parlameter.si'},
+  {n: 7, name: '2014–2018', id: 3, house: 293, date: '2018-06-20', site: 'https://vii.parlameter.si'}];
+const MANDATE = MANDATES.find(m => String(m.n) === new URLSearchParams(location.search).get('sklic')) || MANDATES[0];
+const SITE = MANDATE.site;
+const HOUSE = MANDATE.house;
+/* notranjim naslovom doda izbrani sklic (pred morebitnim #); trenutni sklic in zunanji naslovi ostanejo nespremenjeni */
+const withMandate = (u, m = MANDATE) => {
+  if (m === MANDATES[0] || /^[a-z][a-z0-9+.-]*:/i.test(u) || /[?&]sklic=/.test(u)) return u;
+  const i = u.indexOf('#'), path = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
+  return `${path}${path.includes('?') ? '&' : '?'}sklic=${m.n}${hash}`;
+};
 
 /* ---------- naslovi strani ----------
    Strani, ki jih prenova že ima, vodijo k nam; ostale (še) na parlameter.si. */
@@ -29,12 +44,14 @@ const url = {
   press: () => 'za-medije.html',
   about: () => 'https://parlameter.org/sl/'
 };
+Object.keys(url).forEach(k => { const f = url[k]; url[k] = (...a) => withMandate(f(...a)); });
 
 /* ---------- pomožne funkcije ---------- */
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const cache = new Map();
 const get = path => {
+  if (MANDATE.date && !/[?&]date=/.test(path)) path += `${path.includes('?') ? '&' : '?'}date=${MANDATE.date}`;
   if (!cache.has(path)) cache.set(path, fetch(API + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .catch(e => { cache.delete(path); throw e; }));
   return cache.get(path);
@@ -62,7 +79,7 @@ const seats = () => seatsP || (seatsP = get(`/misc/seats/?id=${HOUSE}`).then(d =
   const p = $('period'); if (p && d.mandate?.description) p.title = d.mandate.description;
   return d;
 }));
-const mandate = () => seats().then(d => d.mandate?.id || 4, () => 4);
+const mandate = () => seats().then(d => d.mandate?.id || MANDATE.id, () => MANDATE.id);
 
 /* ---------- postopek in faze ---------- */
 const PROC = {redni: 'Redni postopek', 'skrajšani': 'Skrajšani postopek', nujni: 'Nujni postopek', enofazni: 'Enofazni postopek', ratifikacija: 'Ratifikacija'};
@@ -165,17 +182,18 @@ function voteBlock(v, label = 'Končno glasovanje') {
 const SEARCH_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 22 22" stroke-linecap="round"/></svg>';
 const NAV = [['seje', 'Seje', url.sessions()], ['poslanci', 'Poslanci', url.members()], ['skupine', 'Poslanske skupine', url.groups()],
   ['zakonodaja', 'Zakonodaja', url.legislation()], ['orodja', 'Orodja', url.tools()]];
-/* sklici kot v izbirniku na parlameter.si: starejši sklici so ločene strani */
-const MANDATES = [['', '2026–2030'], ['https://ix.parlameter.si', '2022–2026'], ['https://viii.parlameter.si', '2018–2022'], ['https://vii.parlameter.si', '2014–2018']];
 function chrome() {
   const h = document.querySelector('header.site');
   if (h) {
     const active = h.dataset.active;
     h.innerHTML = `<div class="brand"><a href="${url.home()}" aria-label="Parlameter – domov"><img src="logo-parlameter.svg" alt="Parlameter"></a>
-      <div class="period"><select class="mandate-select" id="period" aria-label="Sklic" title="10. sklic DZ">${MANDATES.map(([u, t]) => `<option value="${u}"${u ? '' : ' selected'}>${t}</option>`).join('')}</select></div></div>
+      <div class="period"><select class="mandate-select" id="period" aria-label="Sklic" title="${MANDATE.n}. sklic DZ">${MANDATES.map(m => `<option value="${m.n}"${m === MANDATE ? ' selected' : ''}>${m.name}</option>`).join('')}</select></div></div>
       <nav class="main" aria-label="Glavni meni">${NAV.map(([k, t, u]) => `<a href="${u}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <a class="iconbtn" href="${url.search()}" aria-label="Iskanje">${SEARCH_ICO}</a>`;
-    h.querySelector('.mandate-select').addEventListener('change', e => { if (e.target.value) location.href = e.target.value; });
+    /* izbira sklica odpre vstopno stran tega sklica (kot izvirnik, kjer je vsak sklic svoja stran) */
+    h.querySelector('.mandate-select').addEventListener('change', e => { location.href = withMandate('index.html', MANDATES.find(m => String(m.n) === e.target.value)); });
+    /* povezave, zapisane v HTML strani, dobijo izbrani sklic */
+    if (MANDATE !== MANDATES[0]) document.querySelectorAll('a[href]').forEach(a => { const u = a.getAttribute('href'); if (/^[\w-]+\.html/.test(u)) a.setAttribute('href', withMandate(u)); });
     h.insertAdjacentHTML('beforebegin', '<a class="skip" href="#main">Preskoči na vsebino</a>');
   }
   const f = document.querySelector('footer.site');
@@ -191,6 +209,6 @@ function chrome() {
 }
 chrome();
 
-window.PM = {API, SITE, HOUSE, url, $, esc, get, pad, fmtDate, fmtTime, plural, nplural, norm, skelLi, fail, stamp, seats, mandate,
+window.PM = {API, SITE, HOUSE, MANDATE, MANDATES, withMandate, url, $, esc, get, pad, fmtDate, fmtTime, plural, nplural, norm, skelLi, fail, stamp, seats, mandate,
   PROC, STATUS, phaseLabel, phaseLong, TEMPLATE, ICON, sortConsiderations, stepper, VOTE_COLORS, finalVote, voteBlock};
 })();
