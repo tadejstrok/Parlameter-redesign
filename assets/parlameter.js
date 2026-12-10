@@ -154,7 +154,7 @@ function stepper(status, proc, opts = {}) {
   const ended = final && final.c;
   const kind = i => items[i].c ? (status === 'rejected' && i === last ? 'rejected' : 'done')
     : i < last ? 'skipped' : status === 'in_procedure' && i === last + 1 ? 'next' : 'future';
-  const line = k => k === 'future' ? '#dadada' : k === 'rejected' ? '#d9381e' : '#0a8fc7';
+  const line = k => k === 'future' ? '#dadada' : '#0a8fc7'; // tudi do zavrnjene faze je črta modra, rdeča je le pika
   const full = it => it.c ? it.c.name : it.key ? PHASE[it.key][1] : it.name;
   const label = (it, k) => {
     if (it.key === 'konec') return k === 'done' ? (/^konec/i.test(it.c.name) ? (big ? 'Konec postopka' : 'Konec') : 'Sprejet') : k === 'rejected' ? 'Zavrnjen' : 'Odločitev';
