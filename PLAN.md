@@ -1,0 +1,66 @@
+# Načrt: celoten redesign parlameter.si
+
+Stanje (10. 12. 2026): narejene so **vstopna stran** (`index.html`), **seznam zakonodaje** (`zakonodaja.html`) in **posamezni zakon** (`zakon.html?id=`), vse z živimi podatki. Faza 0 (skupna plast v `assets/`) je končana; naslovi strani so s parametrom (`?id=`).
+
+## 1. Kaj vse ima parlameter.si
+
+Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih kartic, ki jih vsaka stran kliče (`data.parlameter.si/v3/cards/...`).
+
+| Sklop | Stran (URL) | Podatkovne kartice |
+|---|---|---|
+| **Vstopna** ✅ | `/` | misc/seats, misc/sessions, misc/legislation, legislation/procedure, legislation/votes |
+| **Zakonodaja** | `/zakonodaja` ✅ | misc/legislation |
+| | `/zakonodaja/:id` ✅ (`zakon.html?id=`) | legislation/single, legislation/procedure, legislation/votes, legislation/documents |
+| **Seje** | `/seje` | misc/sessions |
+| | `/seja/:id` (glasovanja) | session/votes |
+| | `/seja/:id/glasovanje/:vid` | vote/single |
+| | `/seja/:id/dnevni-red` | session/agenda-items |
+| | `/seja/:id/zakonodaja` | session/legislation |
+| | `/seja/:id/transkript` | session/speeches, session/tfidf |
+| | `/seja/:id/zapisnik` | session/minutes |
+| **Poslanci** | `/poslanci` | misc/members |
+| | `/poslanec/:slug/pregled` | person/basic-information, recent-activity, questions, number-of-questions, vote-attendance, memberships |
+| | `/poslanec/:slug/glasovanja` | person/votes, most-votes-in-common, least-votes-in-common, deviation-from-group |
+| | `/poslanec/:slug/govori` | person/speeches, tfidf, number-of-spoken-words, average-number-of-speeches-per-session, vocabulary-size, style-scores |
+| **Poslanske skupine** | `/poslanske-skupine` | misc/groups |
+| | `/poslanska-skupina/:slug/pregled` | group/basic-information, monthly-vote-attendance, number-of-introduced-amendments, number-of-questions, vote-attendance, questions |
+| | `/poslanska-skupina/:slug/glasovanja` | group/votes, most/least-votes-in-common, deviation-from-group, discord |
+| | `/poslanska-skupina/:slug/govori` | group/speeches, tfidf, vocabulary-size, style-scores |
+| **Iskanje** | `/seje/isci?q=` | misc/search, search/speeches, search/legislation, search/votes, search/usage-through-time, search/most-used-by-people, search/usage-by-group |
+| **Orodja** | `/orodja` + 5 orodij | tool/comparator (primerjalnik glasovanj), tool/discord (raziskovalec neenotnosti), tool/compass (parlamentarni kompas), tool/word-groups (skupine besed), tool/notifications (obvestila) |
+| **Statične** | o projektu, pravno obvestilo, za medije, 404 | – |
+
+Skupaj približno **25 tipov strani** v 8 sklopih. Kartice za poslance, seje, glasovanja, zakone in iskanje sem preizkusil in vračajo podatke. Orodja z mojimi poskusnimi parametri vračajo 404, zato jih je treba posebej raziskati.
+
+## 2. Temelji (faza 0), preden gremo naprej
+
+Zdaj ima vsaka od obeh strani svoj CSS in JS. Pri 25 straneh to ne bo vzdržno, zato najprej:
+
+1. **Skupna plast**: `assets/parlameter.css` (barve, tipografija, kartice, gumbi, oznake) in `assets/parlameter.js` (dostop do API s predpomnilnikom, datumi, slovenske množinske oblike, napake in ponovni poskus, skeletoni).
+2. **Skupni gradniki**: glava z navigacijo (Poslanci, Poslanske skupine, Seje, Zakonodaja, Orodja) in iskalnikom, noga, indikator faz, vrstica izida glasovanja, oznaka poslanske skupine, kartica poslanca z
+   fotografijo, zavihki, paginacija, filtri.
+3. **Naslovi strani**: GitHub Pages ne zna prepisovati poti, zato `/poslanec/123/pregled` ne deluje brez trika. Predlog: strani kot `poslanec.html?id=...&tab=pregled`, ali en sam `404.html`, ki prebere pot in naloži pravo stran (pravi URL-ji, a več zapletov). Odločitev potrebna.
+4. **Notranje povezave**: vstopna stran in seznam zakonodaje naj vodita na naše nove strani, ne več na parlameter.si.
+
+## 3. Vrstni red faz
+
+Vsaka faza gre po istem postopku: **osnutek na platnu Claude Design (namizje + mobilno) → tvoj pregled → izvedba z živimi podatki → preverjanje v brskalniku (namizje, mobilno) → objava na Pages.**
+
+| Faza | Kaj | Zakaj v tem vrstnem redu |
+|---|---|---|
+| 0 ✅ | Temelji (zgoraj) | brez tega se vsaka nova stran podvaja |
+| 1 ✅ | **Posamezni zakon** | seznam zakonodaje in vstopna stran že vodita nanj; indikator faz in vrstica glasovanja sta že narejena |
+| 2 | **Seje**: seznam sej, seja z zavihki, posamezno glasovanje | glasovanje je jedro Parlametra; vstopna stran kaže zadnje seje |
+| 3 | **Poslanci**: seznam in profil (pregled, glasovanja, govori) | glasovanje vodi do poslancev |
+| 4 | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
+| 5 | **Iskanje** | rabi rezultate (govori, glasovanja, zakoni), ki jih do takrat že znamo prikazati |
+| 6 | **Orodja** | najbolj interaktivna, podatkovni dostop še neraziskan |
+| 7 | Statične strani, 404, deljenje (OG slike), dostopnost, hitrost, končni pregled na mobilnih | zaključek |
+
+## 4. Odprta vprašanja
+
+- **Tehnologija**: ostati pri čistem HTML/JS s skupno plastjo (preprosto, brez gradnje) ali preiti na manjše ogrodje (npr. Vite), ko strani postane veliko. Predlog: čisti HTML/JS, dokler gre.
+- **Naslovi strani** (glej 2.3).
+- **Transkripti** so dolgi: potrebno postopno nalaganje.
+- **Fotografije poslancev**: od kod (parlassets / files.parlameter.si) in v kateri velikosti.
+- **Orodja**: preveriti pravilne parametre kartic `tool/*`.

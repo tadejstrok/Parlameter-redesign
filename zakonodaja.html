@@ -5,25 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parlameter – seznam zakonodaje</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400&display=swap">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261210b">
 <style>
-/* Seznam zakonodaje: brez stolpca EPA, status kot faze postopka; podatki v živo z data.parlameter.si/v3/cards */
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f0f0f0;color:#333;font:16px/1.5 Roboto,sans-serif}
-a{color:#26729a;text-decoration:none}a:hover{color:#174e6b;text-decoration:underline}
-:focus-visible{outline:2px solid #009cd9;outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.topbar{height:6px;background:linear-gradient(90deg,#009cd9 0%,#4f8fb0 55%,#f76144 100%)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:flex-start;gap:40px;padding:30px 0 18px;border-bottom:1px solid #dcdcdc}
-.brand{display:flex;flex-direction:column;gap:14px}.brand img{width:92px;display:block}
-.period{font:13px Roboto,sans-serif;background:#fff;border:1px solid #555;padding:5px 8px}
-nav.main{flex:1;display:flex;gap:40px;justify-content:center;padding-top:34px;font-weight:500;flex-wrap:wrap}
-nav.main a{color:#333}nav.main a[aria-current]{color:#0a7db3}
-.iconbtn{margin-top:26px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#333}
-.card{margin-top:20px;background:#fff;box-shadow:0 1.5px 4px rgba(0,0,0,.24),0 1.5px 6px rgba(0,0,0,.12)}
-.card-h{display:flex;gap:14px;padding:20px 20px 6px}
-.card-h::before{content:"";width:3px;background:linear-gradient(180deg,#f76144 0%,#009cd9 100%)}
-.card-h h1{margin:0;padding:14px 0;font-size:24px;font-weight:500}
+/* seznam zakonodaje: brez stolpca EPA, status kot faze postopka */
+main.card{margin-top:20px}
+.card-h h1{padding:14px 0;font-size:24px}
 .tools{padding:16px 20px 0;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
 .q{flex:1 1 320px;max-width:460px;display:flex;flex-direction:column;gap:4px;font-size:13px}
 .qbox{display:flex;align-items:center;border:1px solid #8a8a8a;height:40px;padding:0 10px}
@@ -32,7 +18,7 @@ nav.main a{color:#333}nav.main a[aria-current]{color:#0a7db3}
 .fg{display:flex;gap:3px}
 .fg button{font:11px Roboto,sans-serif;letter-spacing:.3px;min-height:44px;padding:9px 10px 7px;background:#fff;color:#333;border:1px solid #9a9a9a;border-top:4px solid var(--c);cursor:pointer}
 .fg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.count{padding:14px 20px 0;font-size:13px;color:#666;min-height:34px}
+.count{padding:14px 20px 0;font-size:13px;color:#666;min-height:34px;margin:0}
 .tbl{padding:4px 20px 0}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:13px;font-weight:500;padding:12px 16px 12px 0;border-bottom:1px solid #d6d6d6}
@@ -42,39 +28,14 @@ td.t{padding:18px 24px 18px 0;font:300 14.5px/1.4 'Roboto Slab',serif}
 td.d{padding:18px 16px 18px 0;font-size:17px;font-weight:300;white-space:nowrap}
 td.s{padding:14px 0;width:330px}
 .kind{display:inline-block;margin-top:5px;font:500 10.5px Roboto,sans-serif;letter-spacing:.05em;color:#777}
-.stp-h{display:flex;gap:8px;font-size:12px;line-height:1.2;flex-wrap:wrap;margin-bottom:7px}
-.stp-h span{color:#5f5f5f}
-.stp{display:flex;list-style:none;margin:0;padding:0}
-.stp li{width:66px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
-.stp .dot{position:relative;width:100%;height:18px;display:flex;justify-content:center}
-.stp .ln{position:absolute;top:8px;height:2px;width:50%}
-.stp svg{position:relative}
-.stp small{font-size:11px;line-height:1.2;white-space:nowrap}
-.sk{height:14px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:2px}
-@keyframes sk{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.state{padding:28px 0;color:#666;font-size:14px;text-align:center}
-.state button{margin-left:8px;font:500 14px Roboto,sans-serif;color:#26729a;background:none;border:1px solid #26729a;padding:6px 12px;cursor:pointer}
+#rows .state{padding:28px 0;text-align:center}
 .pages{display:flex;justify-content:center;align-items:center;gap:6px;padding:22px 0 18px;font-size:12px;flex-wrap:wrap}
 .pages button{width:28px;height:28px;border-radius:50%;border:1px solid #0a8fc7;color:#0a6f9c;background:#fff;font:12px Roboto,sans-serif;cursor:pointer}
 .pages button[aria-current]{background:#0a8fc7;color:#fff}
 .pages .arr{border:0;font-size:20px;color:#333;width:36px}
 .pages .arr:disabled{color:#bbb;cursor:default}
-.card-f{position:relative;display:flex;justify-content:flex-end;gap:8px;padding:14px 20px}
-.card-f::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1e6a85 0%,#009cd9 60%,#f76144 100%)}
-.card-f a{width:30px;height:30px;border-radius:50%;background:#1e6a85;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px 'Roboto Slab',serif}
-.src{font-size:12px;color:#777;text-align:center;margin:18px 0 0}
-footer{margin-top:56px;border-top:1px solid #cfcfcf;padding:30px 10px 60px;display:flex;gap:40px;flex-wrap:wrap;font-size:14px;line-height:1.45}
-footer>div{flex:1 1 260px}
-footer .dn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-footer .dn a,footer button{background:#1e6a85;color:#fff;text-align:center;padding:8px;border:0;font:14px Roboto,sans-serif}
-footer input{width:100%;height:36px;border:1px solid #8a8a8a;font-size:16px;padding:0 8px;margin:6px 0 8px}
-@media (max-width:820px){
-  header{gap:16px;flex-wrap:wrap}nav.main{order:3;flex-basis:100%;justify-content:flex-start;gap:8px 22px;padding-top:0}
-  .iconbtn{margin-left:auto}
-}
 @media (max-width:760px){
-  .card{margin:16px -12px 0}.card-h,.tools,.count,.tbl{padding-left:14px;padding-right:14px}
+  main.card{margin:16px -12px 0}.card-h,.tools,.count,.tbl{padding-left:14px;padding-right:14px}
   .q{max-width:none;flex-basis:100%}.filters{width:100%;gap:8px}
   .fg{flex:1 1 100%}.fg button{flex:1}
   thead{display:none}
@@ -88,24 +49,9 @@ footer input{width:100%;height:36px;border:1px solid #8a8a8a;font-size:16px;padd
 <body>
 <div class="topbar" aria-hidden="true"></div>
 <div class="wrap">
-  <header>
-    <div class="brand">
-      <a href="index.html" aria-label="Parlameter – domov"><img src="logo-parlameter.svg" alt="Parlameter"></a>
-      <span class="period" id="period">10. sklic DZ</span>
-    </div>
-    <nav class="main" aria-label="Glavni meni">
-      <a href="https://parlameter.si/seje">Seje</a>
-      <a href="https://parlameter.si/poslanci">Poslanci</a>
-      <a href="https://parlameter.si/poslanske-skupine">Poslanske skupine</a>
-      <a href="zakonodaja.html" aria-current="page">Zakonodaja</a>
-      <a href="https://parlameter.si/orodja">Orodja</a>
-    </nav>
-    <a class="iconbtn" href="https://parlameter.si/seje/isci" aria-label="Iskanje">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 22 22" stroke-linecap="round"/></svg>
-    </a>
-  </header>
+  <header class="site" data-active="zakonodaja"></header>
 
-  <main class="card">
+  <main class="card" id="main">
     <div class="card-h"><h1>Seznam zakonodaje</h1></div>
     <div class="tools">
       <div class="q">
@@ -141,182 +87,10 @@ footer input{width:100%;height:36px;border:1px solid #8a8a8a;font-size:16px;padd
   </main>
   <p class="src" id="src">Podatki: data.parlameter.si</p>
 
-  <footer>
-    <div>
-      <p style="margin:0 0 18px">Parlameter je odprtokodno orodje, ki ga razvija in vzdržuje <a href="https://danesjenovdan.si/" style="color:#333;font-weight:500;text-decoration:underline">Danes je nov dan, Inštitut za druga vprašanja</a>. Celotna koda je prosto dostopna na <a href="https://github.com/danesjenovdan/parlameter" style="color:#333;font-weight:500;text-decoration:underline">GitHub repozitoriju</a>.</p>
-      <span>info@parlameter.si</span>
-    </div>
-    <div>
-      <p style="margin:0 0 10px"><b style="font-weight:500">Podpri naše delo!</b><br>Izberi višino donacije.</p>
-      <div class="dn"><a href="https://danesjenovdan.si/doniraj">11 €</a><a href="https://danesjenovdan.si/doniraj">24 €</a><a href="https://danesjenovdan.si/doniraj">Poljubno</a><a href="https://danesjenovdan.si/doniraj">Mesečno</a></div>
-    </div>
-    <div>
-      <b style="font-weight:500">Te zanima, kaj delamo? Naroči se na Občasnik!</b>
-      <label for="mail" style="display:block;font-size:13px;margin-top:8px">Vpiši svoj e-naslov</label>
-      <input id="mail" type="email">
-      <button type="button" disabled title="V osnutku ne deluje">Naroči se</button>
-    </div>
-  </footer>
+  <footer class="site"></footer>
 </div>
 
-<script>
-{
-const API = 'https://data.parlameter.si/v3/cards', SITE = 'https://parlameter.si';
-const HOUSE = 590, PER = 10;
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const get = path => fetch(API + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-const fmtDate = iso => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d}. ${+m}. ${y}`; };
-const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const plural = (n, f) => { const r = n % 100; return r === 1 ? f[0] : r === 2 ? f[1] : (r === 3 || r === 4) ? f[2] : f[3]; };
-
-const PROC = {redni: 'Redni postopek', 'skrajšani': 'Skrajšani postopek', nujni: 'Nujni postopek', enofazni: 'Enofazni postopek', ratifikacija: 'Ratifikacija'};
-function phaseLabel(name) {
-  const n = (name || '').toLowerCase();
-  if (n.startsWith('prva obravnava')) return '1. obr.';
-  if (n.startsWith('obravnava postopka')) return 'Postopek';
-  if (n.startsWith('druga obravnava')) return n.includes('mdt') ? '2. obr. MDT' : '2. obr. DZ';
-  if (n.startsWith('tretja obravnava')) return '3. obr.';
-  if (n.startsWith('obravnava')) return n.includes('mdt') ? 'Obr. MDT' : n.includes('dz') ? 'Obr. DZ' : 'Obravnava';
-  if (n.startsWith('sprejet')) return 'Sprejet';
-  if (n.startsWith('konec')) return 'Konec';
-  return name.length > 10 ? name.slice(0, 9) + '…' : name;
-}
-const ICON = {
-  done: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0a8fc7"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  current: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#0a8fc7" stroke-width="3"/><circle cx="9" cy="9" r="3" fill="#0a8fc7"/></svg>',
-  future: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#bdbdbd" stroke-width="2"/></svg>',
-  rejected: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9381e"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
-};
-const WORD = {done: 'opravljena', current: 'naslednja faza', future: 'še ni na vrsti', rejected: 'postopek se je ustavil'};
-const STATE = {in_procedure: ['V obravnavi', '#0a6f9c'], enacted: ['Sprejet', '#1e6a85'], rejected: ['Zavrnjen', '#b52a12']};
-
-/* faze iz API-ja: opravljene (considerations) + prihodnje (future_considerations) */
-/* kadar API ne vrne prihodnjih faz (npr. pri enofaznih aktih), jih dopolnimo po vzorcu postopka */
-const TEMPLATE = {
-  redni: ['prva obravnava', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  'skrajšani': ['obravnava postopka', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  nujni: ['obravnava postopka', 'druga obravnava - MDT', 'druga obravnava - DZ', 'tretja obravnava', 'sprejet predlog'],
-  enofazni: ['obravnava - MDT', 'obravnava - DZ', 'sprejet predlog']
-};
-function stepper(status, proc) {
-  let names = [...proc.considerations, ...proc.future_considerations].map(c => c.name);
-  let done = proc.considerations.length;
-  const tpl = TEMPLATE[proc.procedure_type];
-  if (status === 'in_procedure' && !proc.future_considerations.length && tpl) {
-    const have = new Set(names.map(phaseLabel));
-    names = names.concat(tpl.filter(t => !have.has(phaseLabel(t))));
-  }
-  if (!names.length) names = ['Obravnava'];
-  const n = names.length;
-  const stop = status === 'rejected' ? Math.max(0, done - 1) : -1;
-  const kind = i => status === 'enacted' ? 'done' : status === 'rejected' ? (i < stop ? 'done' : i === stop ? 'rejected' : 'future')
-    : i < done ? 'done' : i === done ? 'current' : 'future';
-  const line = k => k === 'future' ? '#dadada' : k === 'rejected' ? '#d9381e' : '#0a8fc7';
-  const lis = names.map((nm, i) => {
-    const k = kind(i);
-    return `<li title="${esc(nm)}" aria-label="${esc(nm)} – ${WORD[k]}"><div class="dot">` +
-      (i ? `<span class="ln" style="left:0;background:${line(k)}"></span>` : '') +
-      (i < n - 1 ? `<span class="ln" style="right:0;background:${line(kind(i + 1))}"></span>` : '') +
-      `${ICON[k]}</div><small style="color:${k === 'future' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'current' || k === 'rejected' ? 700 : 400}">${esc(phaseLabel(nm))}</small></li>`;
-  }).join('');
-  const [lbl, col] = STATE[status] || STATE.in_procedure;
-  return `<div class="stp-h"><b style="color:${col}">${lbl}</b><span>${esc(PROC[proc.procedure_type] || '')}</span></div><ol class="stp" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
-}
-
-const st = {all: [], status: new Set(), kind: new Set(), q: '', asc: false, page: 1};
-const procCache = new Map();
-
-/* stanje filtrov v naslovu (#sprejet, #v-obravnavi, #zavrnjen) */
-const HASH = {'v-obravnavi': 'in_procedure', sprejet: 'enacted', zavrnjen: 'rejected'};
-function fromHash() {
-  const v = HASH[location.hash.slice(1)];
-  st.status = new Set(v ? [v] : []);
-  document.querySelectorAll('#fStatus button').forEach(b => b.setAttribute('aria-pressed', st.status.has(b.dataset.v)));
-}
-
-function filtered() {
-  const q = norm(st.q);
-  return st.all.filter(x => (!st.status.size || st.status.has(x.status)) && (!st.kind.size || st.kind.has(x.classification)) && (!q || norm(x.text).includes(q)))
-    .sort((a, b) => {
-      if (!a.last_consideration !== !b.last_consideration) return a.last_consideration ? -1 : 1;
-      const c = (a.last_consideration || '').localeCompare(b.last_consideration || '') || a.id - b.id;
-      return st.asc ? c : -c;
-    });
-}
-
-function render() {
-  const list = filtered(), pages = Math.max(1, Math.ceil(list.length / PER));
-  st.page = Math.min(st.page, pages);
-  const slice = list.slice((st.page - 1) * PER, st.page * PER);
-  $('count').textContent = list.length ? `Prikazano ${(st.page - 1) * PER + 1}–${(st.page - 1) * PER + slice.length} od ${list.length} ${plural(list.length, ['predloga', 'predlogov', 'predlogov', 'predlogov'])}` : '';
-  $('rows').innerHTML = slice.length ? slice.map(x => `<tr>
-      <td class="t"><a href="${SITE}/zakonodaja/${x.id}">${esc(x.text)}</a><br><span class="kind">${x.classification === 'law' ? 'ZAKON' : 'AKT'}</span></td>
-      <td class="d">${fmtDate(x.last_consideration)}</td>
-      <td class="s" id="s${x.id}">${procCache.has(x.id) ? cell(x) : '<div class="sk" style="width:50%;margin-bottom:10px"></div><div class="sk" style="width:90%"></div>'}</td></tr>`).join('')
-    : '<tr><td colspan="3" class="state">Ni predlogov, ki bi ustrezali iskanju.</td></tr>';
-  renderPages(pages);
-  slice.filter(x => !procCache.has(x.id)).forEach(x => {
-    get(`/legislation/procedure/?id=${x.id}`).then(d => d.results, () => null).then(p => {
-      procCache.set(x.id, p);
-      const el = $('s' + x.id); if (el) el.innerHTML = cell(x);
-    });
-  });
-}
-function cell(x) {
-  const p = procCache.get(x.id);
-  if (!p || !p.considerations) { const [l, c] = STATE[x.status] || STATE.in_procedure; return `<b style="color:${c};font-size:12px">${l}</b>`; }
-  return stepper(x.status, p);
-}
-function renderPages(n) {
-  const p = st.page, show = new Set([1, n, p - 1, p, p + 1].filter(i => i >= 1 && i <= n));
-  let h = `<button type="button" class="arr" data-p="${p - 1}" aria-label="Prejšnja stran" ${p === 1 ? 'disabled' : ''}>«</button>`, last = 0;
-  [...show].sort((a, b) => a - b).forEach(i => {
-    if (i - last > 1) h += '<span style="color:#777" aria-hidden="true">…</span>';
-    h += `<button type="button" data-p="${i}" ${i === p ? 'aria-current="page"' : ''} aria-label="Stran ${i}">${i}</button>`; last = i;
-  });
-  $('pages').innerHTML = h + `<button type="button" class="arr" data-p="${p + 1}" aria-label="Naslednja stran" ${p === n ? 'disabled' : ''}>»</button>`;
-}
-
-$('pages').addEventListener('click', e => {
-  const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return;
-  st.page = +b.dataset.p; render(); $('count').scrollIntoView({block: 'nearest'});
-});
-const toggle = (grp, set) => $(grp).addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const on = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', on); on ? set().add(b.dataset.v) : set().delete(b.dataset.v);
-  st.page = 1; render();
-});
-toggle('fStatus', () => st.status); toggle('fKind', () => st.kind);
-let t; $('q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; st.page = 1; render(); }, 200); });
-$('sort').addEventListener('click', () => {
-  st.asc = !st.asc; st.page = 1;
-  $('thDate').setAttribute('aria-sort', st.asc ? 'ascending' : 'descending');
-  $('sortIco').style.transform = st.asc ? 'rotate(180deg)' : '';
-  render();
-});
-addEventListener('hashchange', () => { fromHash(); st.page = 1; render(); });
-
-async function load() {
-  $('rows').innerHTML = Array.from({length: PER}, () => '<tr><td colspan="3" style="padding:18px 0"><div class="sk" style="width:70%"></div></td></tr>').join('');
-  try {
-    const seats = await get(`/misc/seats/?id=${HOUSE}`).catch(() => null);
-    const m = seats?.mandate;
-    if (m?.description) $('period').textContent = m.description;
-    const d = await get(`/misc/legislation/?id=${m?.id || 4}&legislation:per_page=2000`);
-    st.all = d.results.legislation;
-    const now = new Date();
-    $('src').textContent = `Podatki v živo z data.parlameter.si · naloženo ${now.getDate()}. ${now.getMonth() + 1}. ${now.getFullYear()} ob ${now.getHours()}.${String(now.getMinutes()).padStart(2, '0')}`;
-    render();
-  } catch (e) {
-    $('rows').innerHTML = '<tr><td colspan="3" class="state">Podatkov ni bilo mogoče naložiti.<button type="button" id="retry">Poskusi znova</button></td></tr>';
-    $('retry').onclick = load;
-  }
-}
-fromHash();
-load();
-}
-</script>
+<script src="assets/parlameter.js?v=20261210b"></script>
+<script src="zakonodaja.js?v=20261210b"></script>
 </body>
 </html>
