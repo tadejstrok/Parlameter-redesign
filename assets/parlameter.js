@@ -252,6 +252,18 @@ function chrome() {
 }
 chrome();
 
+/* gumb Info na karticah lastnega dizajna: zamenja vsebino kartice z opisom (.card-i) in nazaj */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.card-i-btn'); if (!b) return;
+  const card = b.closest('.card'), h = card.querySelector('.card-h h1, .card-h h2'), on = !card.classList.contains('info-open');
+  if (on) h.dataset.title = h.textContent;
+  card.classList.toggle('info-open', on);
+  h.textContent = on ? 'Info' : h.dataset.title;
+  b.textContent = on ? '×' : 'i';
+  b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Zapri info' : 'Info');
+  card.scrollIntoView({block: 'nearest'}); // kartica se skrči ali razširi: gumb in opis naj ostaneta na zaslonu
+});
+
 window.PM = {API, SITE, HOUSE, MANDATE, MANDATES, withMandate, url, $, esc, get, pad, fmtDate, fmtTime, plural, nplural, norm, skelLi, fail, stamp, seats, mandate,
   PROC, STATUS, phaseKey, PHASE, TEMPLATE, ICON, stepper, trail, fillTrails, VOTE_COLORS, finalVote, voteBlock};
 })();

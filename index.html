@@ -6,7 +6,7 @@
 <title>Parlameter – vstopna stran</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400&display=swap">
-<link rel="stylesheet" href="assets/parlameter.css?v=20261217b">
+<link rel="stylesheet" href="assets/parlameter.css?v=20261217d">
 <style>
 /* vstopna stran */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 20px 20px}
@@ -95,13 +95,15 @@ td.num{white-space:nowrap}
       <div class="card-h"><h2 id="h-pass">Zadnje sprejeto ali zavrnjeno</h2></div>
       <ul id="passed"></ul>
       <a class="more" href="zakonodaja.html#sprejet+zavrnjen">Vsa sprejeta in zavrnjena zakonodaja →</a>
-      <div class="card-f"><a href="https://parlameter.org/sl/" aria-label="O Parlametru">i</a></div>
+      <div class="card-i"><div><h1>Zadnji štirje zakoni in akti, ki jih je DZ sprejel ali zavrnil.</h1><p>Predloge razvrstimo po datumu končnega glasovanja. Ob vsakem je izid tega glasovanja: število glasov ZA, PROTI in VZDRŽANIH ter število poslank in poslancev, ki niso glasovali.</p><p>Podatke pridobivamo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p></div></div>
+      <div class="card-f"><button type="button" class="card-i-btn" aria-expanded="false" aria-label="Info">i</button></div>
     </section>
     <section class="card" aria-labelledby="h-pend">
       <div class="card-h"><h2 id="h-pend">Zadnje v obravnavi</h2></div>
       <ul id="pending"></ul>
       <a class="more" href="zakonodaja.html#v-obravnavi">Vsa zakonodaja v obravnavi →</a>
-      <div class="card-f"><a href="https://parlameter.org/sl/" aria-label="O Parlametru">i</a></div>
+      <div class="card-i"><div><h1>Zadnji štirje zakoni, ki jih DZ še obravnava.</h1><p>Zakone razvrstimo po datumu zadnje obravnave. Zakonodajna sled pod naslovom kaže faze postopka, ki jih je predlog že prestal, in fazo, ki ga čaka.</p><p>Podatke pridobivamo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p></div></div>
+      <div class="card-f"><button type="button" class="card-i-btn" aria-expanded="false" aria-label="Info">i</button></div>
     </section>
   </div>
 
@@ -111,8 +113,9 @@ td.num{white-space:nowrap}
       <thead><tr><th scope="col">SEJA</th><th scope="col" style="width:170px">ZAČETEK</th><th scope="col" style="width:140px">GLASOVANJA</th><th scope="col" style="width:150px">ZAKONI IN AKTI</th><th scope="col" style="width:20px"><span class="sr">Odpri</span></th></tr></thead>
       <tbody id="ses"></tbody>
     </table>
-    <a class="more" href="https://parlameter.si/seje">Vse seje →</a>
-    <div class="card-f"><a href="https://parlameter.org/sl/" aria-label="O Parlametru">i</a></div>
+    <a class="more" href="seje.html">Vse seje →</a>
+    <div class="card-i"><div><h1>Zadnjih pet sej v tem sklicu DZ.</h1><p>Seje razvrstimo po začetku seje; če ta ni znan, po prvem glasovanju na seji. Ob vsaki seji sta število glasovanj ter število zakonov in aktov, o katerih se je glasovalo.</p><p>Podatke pridobivamo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p></div></div>
+      <div class="card-f"><button type="button" class="card-i-btn" aria-expanded="false" aria-label="Info">i</button></div>
   </section>
   <p class="src" id="src">Podatki: data.parlameter.si</p>
 
@@ -120,7 +123,7 @@ td.num{white-space:nowrap}
   <footer class="site"></footer>
 </div>
 
-<script src="assets/parlameter.js?v=20261217b"></script>
-<script src="vstopna.js?v=20261217b"></script>
+<script src="assets/parlameter.js?v=20261217d"></script>
+<script src="vstopna.js?v=20261217d"></script>
 </body>
 </html>
