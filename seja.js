@@ -1,4 +1,4 @@
-/* Seja: seja.html?id=<id seje>[&zavihek=zakonodaja|glasovanja|transkript][&page=<stran transkripta>][#<id govora>]
+/* Seja: seja.html?id=<id seje>[&zavihek=zakonodaja|dnevni-red|glasovanja|transkript|zapisnik][&page=<stran transkripta ali zapisnika>][#<id govora>]
    Kopija parlameter.si/seja/:id/zakonodaja, /glasovanja in /transkript – glava seje ter kartice session/legislation,
    session/group-attendance, session/votes, session/tfidf in session/speeches (parlacards: _components/Legislation.vue,
    cards/session/votes/card.vue, _components/AttendanceByGroups.vue, cards/session/tfidf/card.vue, _components/BarChart.vue,
@@ -273,11 +273,6 @@ function renderSpeeches(front, box) {
   front.innerHTML = '<div class="multiple-speeches"></div>';
   const out = front.firstChild;
   document.body.style.overflowAnchor = 'none';
-  const toTarget = () => {            // dinamično naložen govor: ponastavi :target in se pomakni nanj
-    const hash = location.hash;
-    if (hash.length > 1 && document.getElementById(hash.slice(1))) { location.hash = ''; location.hash = hash; return true; }
-    return false;
-  };
   function load(scroll) {
     const req = ++st.req, nav = PM.pagination(st.page, st.count, st.perPage);
     out.innerHTML = nav + '<div class="nalagalnik" style="position:relative"><div class="loading">Nalagam …</div></div>';
@@ -290,6 +285,110 @@ function renderSpeeches(front, box) {
     }, () => { if (req === st.req) PM.failIn(out, () => load()); });
   }
   quotable(out);
+  out.addEventListener('click', e => {
+    const a = e.target.closest('.pagination a');
+    if (!a) return;
+    e.preventDefault();
+    if (a.parentElement.classList.contains('disabled') || a.parentElement.classList.contains('active')) return;
+    st.page = Number(a.dataset.page); box.scrollIntoView(); load(true);
+  });
+  load();
+}
+
+/* ---------- Dnevni red (parlacards: cards/session/agenda-items) ---------- */
+const INFO_AGENDA = `<h1>Dnevni red izbrane seje</h1>
+<p>Prikažemo točke dnevnega reda izbrane seje s povezavami na obravnavane dokumente in zapisnik seje. Podatke pridobimo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p>`;
+const INFO_MINUTES = `<h1>Zapisnik izbrane seje</h1>
+<p>Zapisnik seje, razdeljen na posamezne točke dnevnega reda. V zapisnik avtomatsko ali ročno dodamo pripadajoča glasovanja. Podatke pridobimo s spletnega mesta <a href="https://www.dz-rs.si/" target="_blank" rel="noopener">DZ RS</a>.</p>`;
+const webUrl = u => /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#';     // povezave iz podatkov: samo spletni naslovi
+/* dinamično naložena vsebina: ponastavi :target in se pomakni na element iz naslova (#id) */
+function toTarget() {
+  const hash = location.hash;
+  if (hash.length > 1 && document.getElementById(hash.slice(1))) { location.hash = ''; location.hash = hash; return true; }
+  return false;
+}
+function renderAgenda(front, results) {
+  const doc = (d, cls) => `<div class="link"><a href="${webUrl(d.url)}" class="${cls}" target="_blank" rel="noopener">${esc(d.name)}</a></div>`;
+  front.innerHTML = `<div class="agenda-items"><div class="agenda-item-headers"><div>Točke dnevnega reda</div><div>Gradivo</div></div>` +
+    (results.agenda_items || []).map(a => `<div id="${esc(a.id)}" class="agenda-item"><div class="name">${esc(a.name)}</div><div class="material">${(a.documents || []).map(d => doc(d, 'funblue-light-hover')).join('')}</div></div>`).join('') +
+    `</div><div class="agenda-links">${(results.documents || []).map(d => doc(d, 'nav-icon nav-icon-transcripts')).join('')}</div>`;
+  toTarget();
+}
+
+/* ---------- Zapisnik (parlacards: cards/session/minutes, _components/MinutesItem.vue) ---------- */
+/* Markdown v HTML za besedilo točke zapisnika (izvirnik: Remarkable s privzetimi nastavitvami, brez HTML-ja v viru):
+   naslovi, odstavki, seznami, citati, koda, črte, krepko, ležeče in povezave */
+function markdown(src) {
+  const inline = t => esc(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, '<strong>$2</strong>')
+    .replace(/(^|[^\w*])(\*|_)(?=\S)(.+?)(?<=\S)\2(?![\w*])/g, '$1<em>$3</em>');
+  const lines = String(src || '').replace(/\r\n?/g, '\n').split('\n'), out = [];
+  const item = /^\s{0,3}(?:[-*+]|(\d+)[.)])\s+(.*)$/;
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    let m;
+    if (!l.trim()) { i++; continue; }
+    if (/^\s{0,3}```/.test(l)) {
+      const code = []; i++;
+      while (i < lines.length && !/^\s{0,3}```/.test(lines[i])) code.push(lines[i++]);
+      i++; out.push(`<pre><code>${esc(code.join('\n'))}\n</code></pre>`); continue;
+    }
+    if ((m = l.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/))) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+    if (/^\s{0,3}>/.test(l)) {
+      const q = [];
+      while (i < lines.length && /^\s{0,3}>/.test(lines[i])) q.push(lines[i++].replace(/^\s{0,3}>\s?/, ''));
+      out.push(`<blockquote>${markdown(q.join('\n'))}</blockquote>`); continue;
+    }
+    if ((m = l.match(item))) {
+      const ordered = m[1] != null, items = [];
+      while (i < lines.length && (m = lines[i].match(item)) && (m[1] != null) === ordered) {
+        const text = [m[2]]; i++;
+        while (i < lines.length && lines[i].trim() && !item.test(lines[i]) && /^\s+/.test(lines[i])) text.push(lines[i++].trim());
+        items.push(`<li>${inline(text.join('\n'))}</li>`);
+        while (i < lines.length && !lines[i].trim() && item.test(lines[i + 1] || '')) i++;
+      }
+      out.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
+    }
+    const par = [];
+    while (i < lines.length && lines[i].trim() && !/^\s{0,3}(#{1,6}\s|```|>)/.test(lines[i]) && !(par.length && item.test(lines[i]))) par.push(lines[i++].trim());
+    out.push(`<p>${inline(par.join('\n'))}</p>`);
+  }
+  return out.join('');
+}
+function minutesItemHtml(a) {
+  const agendaLink = `${url.sessionTab(id, 'dnevni-red')}#${esc(a.id)}`;
+  const votes = a.votes?.length ? `<div class="votes">${a.votes.map(v => {
+    const passed = v.result?.passed;
+    return `<div class="vote"><div class="title-col"><div class="vote-title">${esc(v.title)}</div><div class="vote-link"><a href="${url.vote(id, v.id)}" class="funblue-light-hover">Poimensko glasovanje &gt;&gt;&gt;</a></div></div><div class="result-col">` +
+      (passed === true ? '<i class="accepted glyphicon glyphicon-ok"></i><div class="text">Sprejet</div>'
+        : passed === false ? '<i class="not-accepted glyphicon glyphicon-remove"></i><div class="text">Zavrnjen</div>'
+        : '<i class="glyphicon parlaicon-unknown"></i><div class="text">Neznano</div>') + '</div></div>';
+  }).join('')}</div>` : '';
+  return `<div id="${esc(a.id)}" class="speech-holder"><div class="person-session"><div class="person"><a href="${agendaLink}" tabindex="-1" aria-hidden="true"><div class="portrait agenda-item-icon"></div></a></div></div>` +
+    `<div class="everything"><div class="title">${esc(a.name)}</div><div class="speech-text markdown-content">${markdown(a.text)}</div>${votes}</div>` +
+    `<div class="links"><a href="${agendaLink}" class="link" title="Povezava do dnevnega reda" aria-label="Povezava do dnevnega reda"></a>` +
+    `<a href="https://kartica.parlameter.si/minutes/single/?id=${encodeURIComponent(a.id)}&locale=sl&template=share" class="share" title="Povezava do kartice točke zapisnika" aria-label="Povezava do kartice točke zapisnika"></a></div></div>`;
+}
+function renderMinutes(front, box) {
+  const st = {page: Math.max(1, Number(params.get('page')) || 1), count: 0, perPage: 10, req: 0};
+  front.innerHTML = '<div class="multiple-speeches"></div>';
+  const out = front.firstChild;
+  document.body.style.overflowAnchor = 'none';
+  function load(scroll) {
+    const req = ++st.req, nav = PM.pagination(st.page, st.count, st.perPage);
+    out.innerHTML = nav + '<div class="nalagalnik" style="position:relative"><div class="loading">Nalagam …</div></div>';
+    get(`/session/minutes/?id=${id}&page=${st.page}`).then(d => {
+      if (req !== st.req) return;
+      st.count = d.count ?? (d.results || []).length; st.perPage = d.per_page || 10; st.page = d.page || 1;
+      const items = d.results || [], pager = PM.pagination(st.page, st.count, st.perPage);
+      out.innerHTML = pager + (items.length ? items.map(minutesItemHtml).join('') + pager : `<div class="empty-container">${empty('Brez zadetkov.')}</div>`);
+      if (!toTarget() && scroll) box.scrollIntoView();
+    }, () => { if (req === st.req) PM.failIn(out, () => load()); });
+  }
   out.addEventListener('click', e => {
     const a = e.target.closest('.pagination a');
     if (!a) return;
@@ -313,10 +412,12 @@ async function main() {
     notFound(['400', '404'].includes(String(e.message)) ? 'Te seje ni v bazi Parlametra.' : 'Seje ni bilo mogoče naložiti.');
     return;
   }
-  /* zavihek: zahtevani, če ga seja ima, sicer privzeti (vrstni red kot parlasite: routes/seja.js) */
-  const TABS = {zakonodaja: ['Zakonodaja', s.has_legislation], glasovanja: ['Glasovanja', s.has_votes], transkript: ['Transkript', s.has_transcript]};
+  /* zavihek: zahtevani, če ga seja ima, sicer privzeti (vrstni red kot parlasite: routes/seja.js).
+     Dnevni red in zapisnik se na neposredni naslov odpreta vedno, kot na izvirniku; zapisnik ni nikoli privzet. */
+  const TABS = {zakonodaja: ['Zakonodaja', s.has_legislation], 'dnevni-red': ['Dnevni red', s.has_agenda_items], glasovanja: ['Glasovanja', s.has_votes],
+    transkript: ['Transkript', s.has_transcript], zapisnik: ['Zapisnik', false]};
   const wanted = params.get('zavihek');
-  const tab = TABS[wanted]?.[1] ? wanted : Object.keys(TABS).find(t => TABS[t][1]) || null;
+  const tab = TABS[wanted]?.[1] || ['dnevni-red', 'zapisnik'].includes(wanted) ? wanted : Object.keys(TABS).find(t => TABS[t][1]) || null;
   document.title = `${s.joint_data?.length ? 'Skupna seja' : s.name}${tab ? ' - ' + TABS[tab][0] : ''} – Parlameter`;
   PM.sessionHeader({...s, id}, tab);
   if (!tab) {      // seja brez podatkov (parlasite: views/seja/ni-podatkov.ejs)
@@ -327,6 +428,17 @@ async function main() {
   if (tab === 'zakonodaja') {
     const slot = $('c-legislation'); slot.hidden = false;
     renderLegislation(PM.card(slot.id, {name: 'session/legislation', id, title: 'Zakonodaja', full: false, buttons: ['export', 'share', 'embed', 'info'], info: INFO_LEGISLATION}), slot);
+    return;
+  }
+  if (tab === 'dnevni-red') {
+    $('c-agenda').hidden = false;
+    PM.run('c-agenda', {name: 'session/agenda-items', id, title: 'Dnevni red', full: false, info: INFO_AGENDA},
+      () => get(`/session/agenda-items/?id=${id}`).then(d => d.results || {}), renderAgenda);
+    return;
+  }
+  if (tab === 'zapisnik') {
+    const slot = $('c-minutes'); slot.hidden = false;
+    renderMinutes(PM.card(slot.id, {name: 'session/minutes', id, title: 'Zapisnik', full: false, info: INFO_MINUTES, cls: 'session-minutes'}), slot);
     return;
   }
   if (tab === 'transkript') {

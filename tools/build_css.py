@@ -9,7 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'vir-css')
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'assets', 'parlameter-kartice.css')
 lines = open(src + '/style_split.css', encoding='utf-8').read().split('\n')
-ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,664),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567),(404,406),(466,480),
+ranges = [(6,9),(47,51),(57,59),(70,83),(21,23),(38,40),(85,93),(116,117),(481,506),(594,615),(136,140),(269,275),(289,299),(337,342),(370,388),(396,398),(622,622),(635,635),(651,658),(663,665),(670,675),(817,821),(66,69),(312,312),(420,447),(459,465),(507,534),(568,588),(535,567),(404,406),(466,480),
           # stran poslanca: primerjava povprečje/največ, glava, osnovne informacije, ikone, seznam po dnevih
           (24,26),(261,268),(276,288),(343,345),(407,414),(623,634),(636,650),(697,697),(872,876),(886,891),
           # glava poslanske skupine
@@ -84,6 +84,10 @@ scoped = [('info-CSUukZ8R', {}, '.osnovne-informacije-zakona'), ('single-BEtsm7E
           # transkript seje: govor (Speech.vue) omejen na .speech-holder, kartica session/speeches na .multiple-speeches,
           # kartica session/tfidf na ovojni razred .session-tfidf
           ('Speech-D8sCyAe1', {}, '.speech-holder'), ('speeches-C6lFl32h', {}, '.multiple-speeches'), ('tfidf-ql2svan3', {}, '.session-tfidf'),
+          # dnevni red in zapisnik seje: kartica session/agenda-items je že omejena na .agenda-items in .agenda-links;
+          # točka zapisnika (MinutesItem.vue) uporablja ista imena razredov kot govor, zato je omejena na ovojni razred
+          # kartice .session-minutes in mora biti za govorom (kartica session/minutes ima enaka pravila kot session/speeches)
+          ('agenda-items-0NkyWwA8', {}, '.agenda-'), ('MinutesItem-5_QH0bfd', {}, '.session-minutes'),
           # seznam poslancev (misc/members): ovojni razred .misc-members
           ('members-By5bRn9Z', {}, '.misc-members'),
           # stran poslanca: vsaka kartica ima ovojni razred (PM.card cls)
@@ -108,6 +112,9 @@ for c, scopes, default in scoped:
     t = t.replace('.blue-button-list-item[data-v-0abdc459]{font-size:12px}', '')
     # .zakon je isti element kot .osnovne-informacije-zakona
     t = t.replace('.zakon h3[data-v-fac733d4]', '.osnovne-informacije-zakona.zakon h3[data-v-fac733d4]')
+    if c.startswith('MinutesItem'):
+        # govor ima white-space: pre-line (pravilo .speech-holder .speech-text), točka zapisnika na izvirniku ne
+        t += '.speech-text[data-v-8de57565]{white-space:normal}'
     sc.append(scope_rules(t, scopes, default))
 scoped_css = '\n'.join(sc).replace('}', '}\n')
 

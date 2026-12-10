@@ -27,9 +27,9 @@ const url = {
   legislation: hash => 'zakonodaja.html' + (hash ? '#' + hash : ''),
   law: id => `zakon.html?id=${encodeURIComponent(id)}`,
   sessions: () => 'seje.html',
-  /* seja: seja.html brez zavihka odpre privzetega, kot izvirnik; dnevnega reda in zapisnika pri nas ni */
+  /* seja: seja.html brez zavihka odpre privzetega, kot izvirnik */
   session: s => `seja.html?id=${encodeURIComponent(s && typeof s === 'object' ? s.id : s)}`,
-  sessionTab: (id, tab) => ['zakonodaja', 'glasovanja', 'transkript'].includes(tab) ? `seja.html?id=${encodeURIComponent(id)}&zavihek=${tab}` : `${SITE}/seja/${id}/${tab}`,
+  sessionTab: (id, tab) => ['zakonodaja', 'dnevni-red', 'glasovanja', 'transkript', 'zapisnik'].includes(tab) ? `seja.html?id=${encodeURIComponent(id)}&zavihek=${tab}` : `${SITE}/seja/${id}/${tab}`,
   vote: (sid, vid) => `glasovanje.html?id=${encodeURIComponent(vid)}`,
   member: slug => `poslanec.html?id=${encodeURIComponent(slug)}`,
   memberTab: (slug, tab) => `poslanec.html?id=${encodeURIComponent(slug)}` + (tab && tab !== 'pregled' ? `&zavihek=${tab}` : ''),

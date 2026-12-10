@@ -14,10 +14,10 @@ Popis iz predlog v repozitoriju `parlasite` (`views/*.ejs`) in podatkovnih karti
 | **Seje** | `/seje` ✅ (`seje.html`) | misc/sessions |
 | | `/seja/:id/glasovanja` ✅ (`seja.html?id=&zavihek=glasovanja`) | session/single, session/group-attendance, session/votes |
 | | `/seja/:id/glasovanje/:vid` ✅ (`glasovanje.html?id=`) | vote/single |
-| | `/seja/:id/dnevni-red` – nima ga nobena seja v nobenem sklicu (preverjeno 10. 12. 2026), zato ga ni s čim primerjati | session/agenda-items |
+| | `/seja/:id/dnevni-red` ✅ (`seja.html?id=&zavihek=dnevni-red[#<id točke>]`); zavihek je v meniju le, če ima seja točke dnevnega reda (v DZ jih zdaj nima nobena, neposredni naslov pa pokaže dokumente seje); preverjeno s sejo mestnega sveta Ljubljana | session/agenda-items |
 | | `/seja/:id/zakonodaja` ✅ (`seja.html?id=&zavihek=zakonodaja`; privzeti zavihek, če seja ima zakonodajo) | session/legislation |
 | | `/seja/:id/transkript` ✅ (`seja.html?id=&zavihek=transkript[&page=]`), s citiranjem izbranega besedila (POST `speech/quote`, odpre kartico citata) | session/speeches, session/tfidf |
-| | `/seja/:id/zapisnik` – nima ga nobena seja v nobenem sklicu (preverjeno 10. 12. 2026) | session/minutes |
+| | `/seja/:id/zapisnik` ✅ (`seja.html?id=&zavihek=zapisnik[&page=]`); zavihek je v meniju le, če seja nima transkripta in ima zapisnik; besedilo točk je Markdown | session/minutes |
 | **Poslanci** | `/poslanci` ✅ (`poslanci.html`) | misc/members |
 | | `/poslanec/:slug/pregled` ✅ (`poslanec.html?id=<slug>`) | person/basic-information, recent-activity, monthly-vote-attendance, questions, number-of-questions, vote-attendance, memberships |
 | | `/poslanec/:slug/glasovanja` ✅ (`poslanec.html?id=<slug>&zavihek=glasovanja`) | person/votes, most-votes-in-common, least-votes-in-common, agreement-with-group |
