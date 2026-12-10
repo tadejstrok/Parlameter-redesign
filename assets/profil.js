@@ -259,7 +259,7 @@ function renderSpeeches(front, d, {searchPath} = {}) {
   /* vsebina je lahko okrnjena in ima ob iskanju označene zadetke (<em>) */
   const content = s => esc(s).replace(/&lt;(\/?)em&gt;/g, '<$1em>');
   const speech = sp => { const m = sp.person || {}, link = m.slug ? url.member(m.slug) : '#';
-    return `<li class="person-speech"><div class="person-container"><a href="${link}" class="portrait" tabindex="-1"><img src="${esc(portrait(m))}" style="border:${esc(border(m))};" alt=""></a>` +
+    return `<li class="person-speech"><div class="person-container"><a href="${link}" class="portrait" tabindex="-1"><img src="${esc(portrait(m))}" style="border:${esc(border(m))};" alt="" loading="lazy" decoding="async"></a>` +
       `<div class="name"><a href="${link}" class="funblue-light-hover">${esc(personName(m))}</a></div></div><div class="speech"><a href="${speechLink(sp)}" class="funblue-light-hover">${content(sp.content)}</a></div></li>`; };
   const draw = () => {
     if (!st.busy && !st.items.length) { list.innerHTML = empty('Brez zadetkov.'); return; }

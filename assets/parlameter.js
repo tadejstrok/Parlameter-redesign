@@ -79,7 +79,8 @@ const seats = () => seatsP || (seatsP = get(`/misc/seats/?id=${HOUSE}`).then(d =
   const p = $('period'); if (p && d.mandate?.description) p.title = d.mandate.description;
   return d;
 }));
-const mandate = () => seats().then(d => d.mandate?.id || MANDATE.id, () => MANDATE.id);
+/* oznaka mandata je znana iz tabele sklicev: strani zato ne čakajo na misc/seats, preden začnejo nalagati svoje podatke */
+const mandate = () => MANDATE.id ? Promise.resolve(MANDATE.id) : seats().then(d => d.mandate?.id, () => undefined);
 
 /* ---------- postopek in faze ---------- */
 const PROC = {redni: 'Redni postopek', 'skrajšani': 'Skrajšani postopek', nujni: 'Nujni postopek', enofazni: 'Enofazni postopek', ratifikacija: 'Ratifikacija'};

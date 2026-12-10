@@ -8,8 +8,10 @@ const LABEL = {export: 'Izvozi podatke', share: 'Deli', embed: 'Vdelaj', info: '
 
 function card(slot, {name, id, title, full = true, half = false, buttons = ['share', 'embed', 'info'], info = '', mandate = 4, cls = '', state = null}) {
   const el = typeof slot === 'string' ? $(slot) : slot;
+  /* naslov kartice je <h1> kot na izvirniku; če stran že ima naslov prve ravni, je za bralnike zaslona druga raven */
+  const level = document.querySelector('main h1') ? ' aria-level="2"' : '';
   el.innerHTML = `<div class="${esc(cls)}"><div class="card-container" data-card="${esc(name)}">
-    <div class="card-header"><div class="card-header-border"></div><h1>${esc(title)}</h1></div>
+    <div class="card-header"><div class="card-header-border"></div><h1${level}>${esc(title)}</h1></div>
     <div class="card-content${half ? ' half' : full ? ' full' : ''}"><div class="card-content-front"><div class="loading">Nalagam …</div></div></div>
     <div class="card-footer">${buttons.map(b => `<button type="button" class="card-circle-button-vue card-${b}" data-back="${b}" aria-label="${LABEL[b]}"></button>`).join('')}</div>
   </div></div>`;

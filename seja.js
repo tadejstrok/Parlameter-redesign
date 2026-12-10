@@ -182,7 +182,7 @@ function renderTfidf(front, results) {
 const personName = p => !p?.name ? 'Unknown Name' : [p.honorific_prefix, p.name, p.honorific_suffix].filter(Boolean).join(' ');
 function speechHtml(sp, perPage) {
   const p = sp.person || {}, link = p.slug ? url.member(p.slug) : null;
-  const img = `<img src="${esc(p.image || 'assets/icons/null.png')}" class="portrait" alt=""${p.group ? ` style="border:2px solid ${esc(p.group.color || '#333')};"` : ''}>`;
+  const img = `<img src="${esc(p.image || 'assets/icons/null.png')}" class="portrait" alt="" loading="lazy" decoding="async"${p.group ? ` style="border:2px solid ${esc(p.group.color || '#333')};"` : ''}>`;
   const person = link ? `<a href="${link}" tabindex="-1" aria-hidden="true">${img}</a><a href="${link}" class="funblue-light-hover"><span class="name">${esc(personName(p))}</span></a>`
     : `${img}<span class="name">${esc(personName(p))}</span>`;
   const votes = sp.votes?.length ? `<div class="votes">${sp.votes.map(v => {

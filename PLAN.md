@@ -72,7 +72,7 @@ Slogi kartic so v `assets/parlameter-kartice.css`, izvlečeni iz `files.parlamet
 | 4 ✅ | **Poslanske skupine**: seznam in profil | ponovno uporabi gradnike iz faze 3 |
 | 5 ✅ | **Iskanje** | rabi rezultate (govori, glasovanja, zakoni), ki jih do takrat že znamo prikazati |
 | 6 | **Orodja** | najbolj interaktivna, podatkovni dostop še neraziskan |
-| 7 | Statične strani ✅, 404 ✅, deljenje (OG slike), dostopnost, hitrost, končni pregled na mobilnih | zaključek |
+| 7 | Statične strani ✅, 404 ✅, zaključni pregled ✅ (dostopnost, hitrost, mobilni pogled v vseh sklicih; 10. 12. 2026); deljenje (OG slike) še ne | zaključek |
 
 ## 4. Odprta vprašanja
 
@@ -81,3 +81,12 @@ Slogi kartic so v `assets/parlameter-kartice.css`, izvlečeni iz `files.parlamet
 - **Transkripti** so dolgi: potrebno postopno nalaganje.
 - **Fotografije poslancev**: od kod (parlassets / files.parlameter.si) in v kateri velikosti.
 - **Orodja**: preveriti pravilne parametre kartic `tool/*`.
+
+## Zaključni pregled (10. 12. 2026)
+
+Pregledanih 26 vrst strani pri širinah 320, 375, 768, 1024 in 1280 px ter v vseh štirih sklicih: brez napak v skriptah, brez vodoravnega prelivanja, nič ne štrli iz kartic.
+
+- **Dostopnost:** vsaka stran ima natanko en naslov prve ravni (naslovi kartic so `<h1 aria-level="2">`, kadar stran že ima svoj naslov), brez preskočenih ravni, povezava »Preskoči na vsebino«, viden obroč fokusa, imena vseh povezav in gumbov. Kontrast besedila lastnega dizajna je vsaj 4,5 : 1.
+- **Namenoma nespremenjeno (kopija izvirnika):** bele številke strani na svetlo modrih krogih (2,2 : 1 in 3,1 : 1), aktivni zavihek (3,1 : 1), izbrani modri gumb (4,3 : 1), napisi pod slikami na strani Za medije (1,5 : 1), poudarjeni naslov vstopne strani (3,1 : 1). Točke sedežnega reda niso dosegljive s tipkovnico (poslanci so na seznamu poslancev).
+- **Hitrost:** strani ne čakajo več na `misc/seats`, preden začnejo nalagati svoje podatke; zgodnja povezava do API-ja in pisav (`preconnect`); portreti v transkriptu se nalagajo leno. Prostor za vsebino je med nalaganjem rezerviran (glavni del je visok vsaj za zaslon, kartice brez stalne višine in vrstice filtrov imajo začasno višino), zato vsebina ne skače: premik postavitve (CLS) je z 0,25–0,79 padel na približno 0.
+- **Mobilni pogled:** koraki zakonodajne sledi se na ozkem zaslonu skrčijo (šest korakov je prej segalo čez rob).

@@ -119,3 +119,10 @@ main.bs{font-size:14px;line-height:1.42857;color:#333}
 /* lupa iskalnika: na izvirniku znak pisave Glyphicons */
 .global-search .search-dropdown .search-icon-wrapper::after{content:"";width:22px;height:22px;background:#197197;-webkit-mask:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M9.5 0a9.5 9.5 0 0 1 7.6 15.2l6.3 6.3a1.4 1.4 0 0 1 0 2l-.2.1a1.4 1.4 0 0 1-2 0l-6.3-6.3A9.5 9.5 0 1 1 9.5 0zm0 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z'/%3e%3c/svg%3e") no-repeat 50%/contain;mask:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M9.5 0a9.5 9.5 0 0 1 7.6 15.2l6.3 6.3a1.4 1.4 0 0 1 0 2l-.2.1a1.4 1.4 0 0 1-2 0l-6.3-6.3A9.5 9.5 0 1 1 9.5 0zm0 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z'/%3e%3c/svg%3e") no-repeat 50%/contain}
 .global-search .search-dropdown-options .loading{position:static;padding:8px 0}
+/* med nalaganjem: prostor za vsebino je rezerviran, da se stran ob prihodu podatkov ne premakne.
+   Kartice brez stalne višine so med prvim nalaganjem visoke za zaslon; meni zavihkov v glavi ima višino ene vrstice. */
+main.bs .card-content:not(.full):not(.half):has(>.card-content-front>.loading:only-child,>.card-content-front>.nalagalnik:only-child,>.card-content-front>:only-child>.nalagalnik:only-child){min-height:calc(100vh - 260px)}
+main.bs .group-container-menu>ul:empty{min-height:50px}
+main.bs .session-extra-info:empty{min-height:52px}
+main.bs .session-list-generator:empty{min-height:54px}
+main.bs .party-list-generator:empty{min-height:108px}

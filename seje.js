@@ -52,7 +52,8 @@ const search = () => { st.page = 1; st.count = 0; load(); };
 
 /* ---------- izbira vrste telesa (BlueButtonList) in delovnih teles (SearchDropdown) ---------- */
 function renderGenerator() {
-  if (st.tabs.length < 2) { gen.innerHTML = ''; return; }
+  if (st.tabs.length < 2) { gen.innerHTML = ''; gen.hidden = true; return; }
+  gen.hidden = false;
   gen.innerHTML = `<div class="row filters-row"><div class="col-md-7"><div>
       <ul class="blue-button-list">${st.tabs.map(t => `<li class="blue-button-list-item${t.id === st.tab ? ' is-selected' : ''}" data-tab="${esc(t.id)}" role="button" tabindex="0" aria-pressed="${t.id === st.tab}">${esc(t.title)}</li>`).join('')}</ul>
       <div class="blue-button-list-mobile"><div class="select"><select aria-label="Vrsta telesa">${st.tabs.map(t => `<option value="${esc(t.id)}"${t.id === st.tab ? ' selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div></div>
