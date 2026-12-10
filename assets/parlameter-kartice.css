@@ -108,7 +108,7 @@
 .card-back-info{max-width:600px;margin:0 auto}
  .card-back-info h1, .card-back-info h2, .card-back-info h3, .card-back-info h4, .card-back-info h5, .card-back-info h6{margin-top:0;margin-bottom:10px;font-size:16px;font-weight:500}
 textarea.form-control{resize:vertical}
-.session-logo{margin-left:0}
+.card-header .session-logo{margin-left:0}
 .card-footer>a{background:#fff;border-radius:2px;margin:-3px;padding:3px;display:inline-block}
 .card-footer>a img{width:auto;height:32px}
 .card-info:not(.card-exit):before{content:"i";font-weight:100}
