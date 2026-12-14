@@ -108,7 +108,7 @@ const PHASE = {
   konec: ['Odločitev', 'Odločitev', 'odločitev']
 };
 const PHASE_ORDER = ['postopek', '1', 'mdt', 'dz', '3', 'konec'];
-/* stalna mesta po vrsti postopka; faza, ki je zakon ni imel, se pokaže kot preskočena */
+/* stalna mesta po vrsti postopka; faza brez zapisa, ki leži pred že opravljeno fazo, se izpusti (glej stepper) */
 const TEMPLATE = {
   redni: ['1', 'mdt', 'dz', '3', 'konec'],
   'skrajšani': ['postopek', 'mdt', 'dz', '3', 'konec'],
@@ -119,12 +119,11 @@ const TEMPLATE = {
 const ICON = {
   done: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="currentColor"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   future: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#bdbdbd" stroke-width="2"/></svg>',
-  skipped: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="3.2 3.08"/></svg>',
   rejected: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9381e"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 ICON.next = ICON.future; // faza, na katero se čaka, ni pobarvana: pobarvana je le črta do nje
 /* opravljena faza je v barvi statusa (currentColor); napredek kaže oblika: poln krog s kljukico, prazen krog, črtkan krog, križec */
-const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrsti', skipped: 'preskočena', rejected: 'postopek se je ustavil'};
+const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrsti', rejected: 'postopek se je ustavil'};
 
 /** Indikator faz (zakonodajna sled). status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
     opts.big: velika različica s polnimi imeni faz in datumi; opts.head: pokaži vrstico z naslednjim korakom in postopkom. */
@@ -153,11 +152,12 @@ function stepper(status, proc, opts = {}) {
   if (status === 'enacted' && final && !final.c) final.c = {name: 'sprejet predlog'};
   const lastDone = () => items.reduce((l, it, i) => it.c ? i : l, -1);
   let last = lastDone();
-  /* manjka več kot ena faza: postopek ni tekel po vzorcu, zato pokažemo le to, kar se je zgodilo */
-  if (items.filter((it, i) => !it.c && i < last).length > 1) { items = items.filter((it, i) => it.c || i > last); last = lastDone(); }
+  /* Faza brez zapisa pred že opravljeno fazo ni bila »preskočena«: akt je v postopku ni imel (sklepi o imenovanjih, interpelacije
+     in poročila preiskovalnih komisij gredo naravnost na sejo DZ; API pri enofaznem postopku predvidenih faz ne pove). Zato jo izpustimo. */
+  items = items.filter((it, i) => it.c || i > last); last = lastDone();
   const ended = final && final.c;
   const kind = i => items[i].c ? (status === 'rejected' && i === last ? 'rejected' : 'done')
-    : i < last ? 'skipped' : status === 'in_procedure' && i === last + 1 ? 'next' : 'future';
+    : status === 'in_procedure' && i === last + 1 ? 'next' : 'future';
   const path = (STATUS[status] || STATUS.in_procedure)[2];
   const line = k => k === 'future' ? '#dadada' : path; // tudi do zavrnjene faze je črta v barvi poti, rdeča je le pika
   const full = it => it.c ? it.c.name : it.key ? PHASE[it.key][1] : it.name;
@@ -170,11 +170,11 @@ function stepper(status, proc, opts = {}) {
   const n = items.length;
   const lis = items.map((it, i) => {
     const k = kind(i), d = it.c && it.c.timestamp ? fmtDate(it.c.timestamp) : '';
-    const sub = k === 'skipped' ? 'preskočeno' : big && d ? d : '';
+    const sub = big && d ? d : '';
     return `<li title="${esc(full(it))}" aria-label="${esc(full(it))}${d ? ', ' + d : ''} – ${WORD[k]}"><div class="dot" style="color:${path}">` +
       (i ? `<span class="ln ln-a" style="background:${line(k)}"></span>` : '') +
       (i < n - 1 ? `<span class="ln ln-b" style="background:${line(kind(i + 1))}"></span>` : '') +
-      `${ICON[k]}</div><small style="color:${k === 'future' || k === 'skipped' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
+      `${ICON[k]}</div><small style="color:${k === 'future' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
       `${sub ? `<span class="when">${sub}</span>` : ''}</small></li>`;
   }).join('');
   let [lbl, col] = STATUS[status] || STATUS.in_procedure;
