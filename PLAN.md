@@ -95,3 +95,7 @@ Pregledanih 26 vrst strani pri širinah 320, 375, 768, 1024 in 1280 px ter v vse
 
 Vseh 49 kartic je primerjanih z izvirnimi besedili (`parlacards/cards/_i18n/sl/**.yaml`, pretvorjenimi iz Markdowna): 43 je enakih izvirniku, pri kartici glasovanja je dodana manjkajoča povezava do DZ RS. Pet kartic strani zakona (Osnovne informacije, Obravnava, Povzetek, Glasovanja, Dokumenti) ima v izvirniku samo »TODO«, zato so besedila napisana na novo v slogu izvirnika (`INFO` v `zakon.js`). Kartice lastnega dizajna (vstopna stran, seznam zakonodaje) imajo svoja besedila; seznam zakonodaje je prirejen po izvirnem `misc/legislation`, ker ima drugačne filtre.
 
+## Barve zakonodajne sledi (14. 12. 2026)
+
+Barva pomeni samo status zakona in je enaka kot na gumbih filtra na seznamu zakonodaje: siva (`#5f6368`) = v obravnavi, modra (`#0a7db3`) = sprejet, rdeča (`#d9381e`) = faza, v kateri je bil predlog zavrnjen (pot do nje je siva). Napredek kaže oblika: poln krog s kljukico, prazen krog, črtkan krog (preskočeno), križec. Barva sledi statusu iz podatkov, zato je predlog z napisom »Sprejet v DZ«, ki ima v podatkih še status »v obravnavi«, siv. Gumba Zakon in Akt sta nevtralna (`#333`), ker nista status. Določeno v `STATUS` in `stepper` (`assets/parlameter.js`).
+

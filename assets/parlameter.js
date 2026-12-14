@@ -84,7 +84,9 @@ const mandate = () => MANDATE.id ? Promise.resolve(MANDATE.id) : seats().then(d 
 
 /* ---------- postopek in faze ---------- */
 const PROC = {redni: 'Redni postopek', 'skrajšani': 'Skrajšani postopek', nujni: 'Nujni postopek', enofazni: 'Enofazni postopek', ratifikacija: 'Ratifikacija'};
-const STATUS = {in_procedure: ['V obravnavi', '#0a6f9c'], enacted: ['Sprejet', '#1e6a85'], rejected: ['Zavrnjen', '#b52a12']};
+/* Barva pomeni status zakona, enako kot gumbi filtra na seznamu zakonodaje: siva = v obravnavi, modra = sprejet, rdeča = zavrnjen.
+   status: [ime, barva napisa, barva prehojene poti v sledi] */
+const STATUS = {in_procedure: ['V obravnavi', '#4a4f54', '#5f6368'], enacted: ['Sprejet', '#0a6f9c', '#0a7db3'], rejected: ['Zavrnjen', '#b52a12', '#5f6368']};
 /* Faza postopka -> stalno mesto v sledi (postopek | 1 | mdt | dz | 3 | konec); neznane faze vrnejo null. */
 function phaseKey(name) {
   const n = (name || '').toLowerCase();
@@ -115,12 +117,13 @@ const TEMPLATE = {
   ratifikacija: ['mdt', 'dz', 'konec']
 };
 const ICON = {
-  done: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0a8fc7"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  done: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="currentColor"/><path d="M5 9.4l2.6 2.4L13 6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   future: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#bdbdbd" stroke-width="2"/></svg>',
   skipped: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="3.2 3.08"/></svg>',
   rejected: '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9381e"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 ICON.next = ICON.future; // faza, na katero se čaka, ni pobarvana: pobarvana je le črta do nje
+/* opravljena faza je v barvi statusa (currentColor); napredek kaže oblika: poln krog s kljukico, prazen krog, črtkan krog, križec */
 const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrsti', skipped: 'preskočena', rejected: 'postopek se je ustavil'};
 
 /** Indikator faz (zakonodajna sled). status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
@@ -155,7 +158,8 @@ function stepper(status, proc, opts = {}) {
   const ended = final && final.c;
   const kind = i => items[i].c ? (status === 'rejected' && i === last ? 'rejected' : 'done')
     : i < last ? 'skipped' : status === 'in_procedure' && i === last + 1 ? 'next' : 'future';
-  const line = k => k === 'future' ? '#dadada' : '#0a8fc7'; // tudi do zavrnjene faze je črta modra, rdeča je le pika
+  const path = (STATUS[status] || STATUS.in_procedure)[2];
+  const line = k => k === 'future' ? '#dadada' : path; // tudi do zavrnjene faze je črta v barvi poti, rdeča je le pika
   const full = it => it.c ? it.c.name : it.key ? PHASE[it.key][1] : it.name;
   const label = (it, k) => {
     if (it.key === 'konec') return k === 'done' ? (/^konec/i.test(it.c.name) ? (big ? 'Konec postopka' : 'Konec') : 'Sprejet') : k === 'rejected' ? 'Zavrnjen' : 'Odločitev';
@@ -167,7 +171,7 @@ function stepper(status, proc, opts = {}) {
   const lis = items.map((it, i) => {
     const k = kind(i), d = it.c && it.c.timestamp ? fmtDate(it.c.timestamp) : '';
     const sub = k === 'skipped' ? 'preskočeno' : big && d ? d : '';
-    return `<li title="${esc(full(it))}" aria-label="${esc(full(it))}${d ? ', ' + d : ''} – ${WORD[k]}"><div class="dot">` +
+    return `<li title="${esc(full(it))}" aria-label="${esc(full(it))}${d ? ', ' + d : ''} – ${WORD[k]}"><div class="dot" style="color:${path}">` +
       (i ? `<span class="ln ln-a" style="background:${line(k)}"></span>` : '') +
       (i < n - 1 ? `<span class="ln ln-b" style="background:${line(kind(i + 1))}"></span>` : '') +
       `${ICON[k]}</div><small style="color:${k === 'future' || k === 'skipped' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
