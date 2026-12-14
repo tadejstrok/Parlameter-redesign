@@ -127,7 +127,7 @@ const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrs
 
 /** Indikator faz (zakonodajna sled). status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
     Mala različica (seznami): nad krogi stavek o naslednjem koraku, krogi brez napisov (ime faze je v title in aria-label),
-    pod njimi vrsta postopka in zaporedna številka koraka (x / y). opts.big: velika različica s polnimi imeni faz in datumi;
+    pod njimi vrsta postopka in v oklepaju zaporedna številka koraka, npr. »Enofazni postopek (2/2)«. opts.big: velika različica s polnimi imeni faz in datumi;
     opts.head: pokaži vrstici nad in pod krogi. */
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function stepper(status, proc, opts = {}) {
@@ -191,10 +191,10 @@ function stepper(status, proc, opts = {}) {
     `<ol class="stp big" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
   /* korak, pri katerem je predlog: v obravnavi naslednja faza, zavrnjen faza zavrnitve, sprejet zadnja */
   const at = status === 'in_procedure' ? (ended ? n : Math.min(last + 2, n)) : status === 'rejected' ? last + 1 : n;
-  const step = `korak ${at} / ${n}`;
+  const step = `${at}/${n}`;
   return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b></div>` : '') +
     `<ol class="stp" aria-label="Faze postopka: ${lbl}">${lis}</ol>` +
-    (head ? `<div class="stp-f">${procName ? procName + ' · ' + step : cap(step)}</div>` : '');
+    (head ? `<div class="stp-f">${procName ? `${procName} (${step})` : step}</div>` : '');
 }
 
 /* Zakonodajna sled v seznamih zakonov: celica se izriše takoj, postopek (legislation/procedure) se naloži naknadno.
