@@ -126,7 +126,9 @@ ICON.next = ICON.future; // faza, na katero se čaka, ni pobarvana: pobarvana je
 const WORD = {done: 'opravljena', next: 'naslednja faza', future: 'še ni na vrsti', rejected: 'postopek se je ustavil'};
 
 /** Indikator faz (zakonodajna sled). status: in_procedure | enacted | rejected; proc: odgovor legislation/procedure.
-    opts.big: velika različica s polnimi imeni faz in datumi; opts.head: pokaži vrstico z naslednjim korakom in postopkom. */
+    Mala različica (seznami): nad krogi stavek o naslednjem koraku, krogi brez napisov (ime faze je v title in aria-label),
+    pod njimi vrsta postopka in zaporedna številka koraka (x / y). opts.big: velika različica s polnimi imeni faz in datumi;
+    opts.head: pokaži vrstici nad in pod krogi. */
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function stepper(status, proc, opts = {}) {
   const {big = false, head = true} = opts;
@@ -174,8 +176,8 @@ function stepper(status, proc, opts = {}) {
     return `<li title="${esc(full(it))}" aria-label="${esc(full(it))}${d ? ', ' + d : ''} – ${WORD[k]}"><div class="dot" style="color:${path}">` +
       (i ? `<span class="ln ln-a" style="background:${line(k)}"></span>` : '') +
       (i < n - 1 ? `<span class="ln ln-b" style="background:${line(kind(i + 1))}"></span>` : '') +
-      `${ICON[k]}</div><small style="color:${k === 'future' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
-      `${sub ? `<span class="when">${sub}</span>` : ''}</small></li>`;
+      `${ICON[k]}</div>` + (big ? `<small style="color:${k === 'future' ? '#6e6e6e' : k === 'rejected' ? '#b52a12' : '#222'};font-weight:${k === 'rejected' ? 700 : 400}">${esc(label(it, k))}` +
+      `${sub ? `<span class="when">${sub}</span>` : ''}</small>` : '') + '</li>';
   }).join('');
   let [lbl, col] = STATUS[status] || STATUS.in_procedure;
   if (status === 'in_procedure') {
@@ -184,8 +186,15 @@ function stepper(status, proc, opts = {}) {
     if (ended) lbl = /^konec/i.test(final.c.name) ? 'Postopek končan' : 'Sprejet v DZ';
     else if (nx && nx.key) lbl = 'Čaka na ' + PHASE[nx.key][2];
   }
-  return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b><span>${esc(PROC[proc.procedure_type] || cap(proc.procedure_type || ''))}</span></div>` : '') +
-    `<ol class="stp${big ? ' big' : ''}" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
+  const procName = esc(PROC[proc.procedure_type] || cap(proc.procedure_type || ''));
+  if (big) return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b><span>${procName}</span></div>` : '') +
+    `<ol class="stp big" aria-label="Faze postopka: ${lbl}">${lis}</ol>`;
+  /* korak, pri katerem je predlog: v obravnavi naslednja faza, zavrnjen faza zavrnitve, sprejet zadnja */
+  const at = status === 'in_procedure' ? (ended ? n : Math.min(last + 2, n)) : status === 'rejected' ? last + 1 : n;
+  const step = `korak ${at} / ${n}`;
+  return (head ? `<div class="stp-h"><b style="color:${col}">${lbl}</b></div>` : '') +
+    `<ol class="stp" aria-label="Faze postopka: ${lbl}">${lis}</ol>` +
+    (head ? `<div class="stp-f">${procName ? procName + ' · ' + step : cap(step)}</div>` : '');
 }
 
 /* Zakonodajna sled v seznamih zakonov: celica se izriše takoj, postopek (legislation/procedure) se naloži naknadno.
